@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/7.0-proposed/schemas/document-open-input.schema.json",
+  "title": "document-open-input",
+  "type": "object",
+  "properties": {
+    "access_token": {
+      "type": "string",
+      "maxLength": 100,
+      "minLength": 20
+    }
+  },
+  "required": [
+    "access_token"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/7.0-proposed/schemas/client-export.schema.json",
+  "title": "client-export",
+  "type": "object",
+  "properties": {
+    "olip_version": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/olip_version"
+    },
+    "principal_id": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/id"
+    },
+    "note": {
+      "type": "string",
+      "maxLength": 300
+    },
+    "relay_keys": {
+      "type": "object"
+    },
+    "payment_requests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "payment_request_id": {
+            "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/id"
+          },
+          "revision": {
+            "type": "integer"
+          },
+          "firm_id": {
+            "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/id"
+          },
+          "state": {
+            "type": "string",
+            "maxLength": 30
+          },
+          "purpose": {
+            "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/purpose"
+          },
+          "currency": {
+            "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/currency"
+          },
+          "total_minor": {
+            "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/minor"
+          },
+          "created_at": {
+            "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/time"
+          }
+        },
+        "required": [
+          "payment_request_id",
+          "revision",
+          "firm_id",
+          "state",
+          "purpose",
+          "currency",
+          "total_minor",
+          "created_at"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "receipts": {
+      "type": "array",
+      "items": {
+        "$ref": "https://olip.ai/spec/7.0-proposed/schemas/payment-receipt.schema.json"
+      }
+    }
+  },
+  "required": [
+    "olip_version",
+    "principal_id",
+    "note",
+    "relay_keys",
+    "payment_requests",
+    "receipts"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:olip:spec:6.0-proposed:schema:review-manifest",
+  "title": "ReviewManifest",
+  "description": "Exact set of facts a person approves in the secure client. The server rebuilds it from its own records (never from the caller's claims) and the approval signature covers SHA-256(JCS(manifest)). display_digest binds what the secure client displayed (names, sizes) without sending those names to the server.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "task_id",
+    "proposal_id",
+    "matter_id",
+    "tenant_id",
+    "principal_id",
+    "authority_set",
+    "executor_id",
+    "execution_mode",
+    "operation",
+    "inputs",
+    "limits",
+    "output_audience",
+    "egress_policy",
+    "retention",
+    "policy_version",
+    "v5_binding",
+    "request_binding",
+    "display_digest",
+    "engine",
+    "expires_at"
+  ],
+  "properties": {
+    "schema": {
+      "const": "olip-cte/review-manifest/6.0-draft"
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^[a-z][A-Za-z0-9_-]{4,100}$"
+    },
+    "proposal_id": {
+      "type": "string",
+      "pattern": "^[a-z][A-Za-z0-9_-]{4,100}$"
+    },
+    "matter_id": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 128
+    },
+    "tenant_id": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 128
+    },
+    "principal_id": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 128
+    },
+    "authority_set": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "client",
+          "firm"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 2,
+      "uniqueItems": true
+    },
+    "executor_id": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 128
+    },
+    "execution_mode": {
+      "enum": [
+        "local_client",
+        "firm_local"
+      ]
+    },
+    "operation": {
+      "enum": [
+        "classify_documents",
+        "extract_dates",
+        "build_chronology",
+        "identify_missing_documents",
+        "draft_response",
+        "source_citation_validation"
+      ]
+    },
+    "inputs": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "items": {
+        "$ref": "urn:olip:spec:6.0-proposed:schema:authorized-input"
+      }
+    },
+    "limits": {
+      "$ref": "urn:olip:spec:6.0-proposed:schema:task-limits"
+    },
+    "output_audience": {
+      "enum": [
+        "client_only",
+        "firm_only",
+        "joint_workspace"
+      ]
+    },
+    "egress_policy": {
+      "const": "none"
+    },
+    "retention": {
+      "const": "local_encrypted_until_deleted"
+    },
+    "policy_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "v5_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "thread_ref",
+        "recipient_binding_digest"
+      ],
+      "properties": {
+        "thread_ref": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 128
+        },
+        "recipient_binding_digest": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 128
+        }
+      }
+    },
+    "request_binding": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "display_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "engine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "engine_id",
+        "engine_version"
+      ],
+      "properties": {
+        "engine_id": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 128
+        },
+        "engine_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      }
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

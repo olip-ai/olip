@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:olip:spec:6.0-proposed:schema:task-status",
+  "title": "TaskStatus",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "task_id",
+    "state",
+    "operation",
+    "result_visibility",
+    "requires_secure_review",
+    "plaintext_exposed_to_model",
+    "updated_at",
+    "no_automatic_transmission"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "6.0-draft"
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^[a-z][A-Za-z0-9_-]{4,100}$"
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "proposed",
+        "awaiting_approval",
+        "authorized",
+        "queued",
+        "running",
+        "paused_offline",
+        "output_ready",
+        "awaiting_private_review",
+        "completed_private",
+        "disclosure_pending",
+        "disclosed_to_named_destination",
+        "cancelled",
+        "expired",
+        "failed",
+        "security_blocked",
+        "stale_sources",
+        "revoked"
+      ]
+    },
+    "operation": {
+      "type": "string",
+      "enum": [
+        "classify_documents",
+        "extract_dates",
+        "build_chronology",
+        "identify_missing_documents",
+        "draft_response",
+        "source_citation_validation"
+      ]
+    },
+    "result_visibility": {
+      "const": "secure_client_only"
+    },
+    "requires_secure_review": {
+      "type": "boolean"
+    },
+    "plaintext_exposed_to_model": {
+      "const": false
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "safe_message": {
+      "type": "string",
+      "maxLength": 240
+    },
+    "error_code": {
+      "type": "string",
+      "enum": [
+        "none",
+        "approval_required",
+        "grant_expired",
+        "permission_denied",
+        "source_version_changed",
+        "security_blocked",
+        "unsupported_operation",
+        "trusted_client_unavailable",
+        "policy_changed",
+        "grant_revoked"
+      ]
+    },
+    "no_automatic_transmission": {
+      "const": true
+    },
+    "pending_user_review": {
+      "type": "boolean"
+    },
+    "stale": {
+      "type": "boolean"
+    },
+    "revoked": {
+      "type": "boolean"
+    },
+    "security_blocked": {
+      "type": "boolean"
+    },
+    "action_label": {
+      "type": "string",
+      "enum": [
+        "review_and_approve_in_secure_client",
+        "processing_on_your_device",
+        "review_private_result_in_secure_client",
+        "approve_exact_reply_in_secure_client",
+        "nothing_to_do",
+        "start_a_new_task"
+      ]
+    }
+  }
+}

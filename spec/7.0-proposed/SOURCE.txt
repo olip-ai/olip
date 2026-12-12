@@ -1,0 +1,23 @@
+OLIP 7.0 (proposed) machine-readable files, copied from the reference build folder PAY-V7 at commit 4eaed3b.
+Changes on copy: the sponsor's product name in descriptions is replaced with "assistant plugin". Nothing else changed.
+
+bda2e081fdece7a401dc154b6548d31553a69a664de784c54f91cc9a9ace66a5  schemas/approval-input.schema.json  (from PAY-V7/schemas/approval-input.schema.json)
+5c93057b560805f12cc99394f4fd3260267cd832662b402c557c71b9bd4d2e91  schemas/capabilities.schema.json  (from PAY-V7/schemas/capabilities.schema.json)
+935e84b840c08d60acee0aa165bef24e083b333d4f2b6b97853ad68991beb9ea  schemas/checkout-handoff.schema.json  (from PAY-V7/schemas/checkout-handoff.schema.json)
+9b5397109e03c4b1dc03d90132b58b2dcc17e3a85f1953dfba6ab43531962aa5  schemas/client-payment-approval.schema.json  (from PAY-V7/schemas/client-payment-approval.schema.json)
+5e9f68f394cd8dd612d31177f965caff354ecac945303e2b9bb1cd18ed45f54c  schemas/common.schema.json  (from PAY-V7/schemas/common.schema.json)
+c7109b9e7b46b4ef018b56b57316c2b1c212a2592cc1aec0cd6321fcd3040f8a  schemas/draft-input.schema.json  (from PAY-V7/schemas/draft-input.schema.json)
+6c109bd54fc1e6d5ddb7eaf30f65ec4779322685fa8c7e1cf3def8f818e811c3  schemas/error.schema.json  (from PAY-V7/schemas/error.schema.json)
+365331f015e4198407e541a826522ea040388711f7997b597b44b29f76d720f4  schemas/firm-payee-binding.schema.json  (from PAY-V7/schemas/firm-payee-binding.schema.json)
+8669169086adf613c6c9e155f565aa53713e6cfc24c88fac420af9b1d2de9125  schemas/journal-event.schema.json  (from PAY-V7/schemas/journal-event.schema.json)
+5f711f583d44199912308184d57f2e22076b049ffba6fc74b184f3c51f909d87  schemas/legal-payment-request.schema.json  (from PAY-V7/schemas/legal-payment-request.schema.json)
+50aef9d28efa9f2a51fd80f34875e62b60b1cfd5b31bc23c469612a35bcf70ba  schemas/payee-summary.schema.json  (from PAY-V7/schemas/payee-summary.schema.json)
+0a58e1330f1074ae32f47ca7814198b8ec261f2d8142de9df27ce2122a0cbfe1  schemas/payment-attempt.schema.json  (from PAY-V7/schemas/payment-attempt.schema.json)
+6515018c8c7f1de5288b4544a468ab5aed6dc129ca29b300ffad2864869cda36  schemas/payment-receipt.schema.json  (from PAY-V7/schemas/payment-receipt.schema.json)
+fc78a125bcc865ca3961621b85a455331f14121e64f3e4383de51c68c23952b7  schemas/payment-status.schema.json  (from PAY-V7/schemas/payment-status.schema.json)
+74321831a66f47a10e3a66b237823d5a7f2646cdc6f4bd950046183df019178b  schemas/provider-evidence.schema.json  (from PAY-V7/schemas/provider-evidence.schema.json)
+b78c765b302beacc146032e188a7b3c550041fa48cb3b6bd55f8804cbc24f877  schemas/refund-preview-input.schema.json  (from PAY-V7/schemas/refund-preview-input.schema.json)
+032eb49e4e2c216c3aafea22afd8c2a51a55ee9df8db41c558409b8df52c12a4  schemas/refund-preview.schema.json  (from PAY-V7/schemas/refund-preview.schema.json)
+063b8edcdbfa128864cce06b320d84389c41a7cc1e17a3526e941f1f6e4a1b7f  schemas/request-summary.schema.json  (from PAY-V7/schemas/request-summary.schema.json)
+7e7491e2c65962818dd5f80e3d2eead9aebf04eea345613228a32bf437114373  openapi/olip-v7.openapi.json  (from PAY-V7/openapi/olip-v7.openapi.json)
+345f2816c223ccd708a10d81066b1a6c2f4083d6862e50e8093ceb2e08b629d7  vectors/golden-vectors.json  (from PAY-V7/vectors/golden-vectors.json)

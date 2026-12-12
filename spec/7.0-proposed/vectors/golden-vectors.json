@@ -1,0 +1,454 @@
+{
+  "olip_version": "7.0",
+  "status": "proposed",
+  "fictional": true,
+  "statement": "Golden vectors for the proposed OLIP 7.0 verified-payments profile. Keys, firms, people and amounts are fictional. Canonical JSON is OLIP 1.0 section 9.1; signatures are OLIP 2.0 section 10.2; journal hashing is OLIP 2.0 section 12.",
+  "keys": [
+    {
+      "label": "vectors/firm-billing",
+      "seed_rule": "seed = SHA-256( UTF-8('olip-7.0 fictional test key: ' + label) ); Ed25519 private key = seed (RFC 8032)",
+      "public_jwk": {
+        "kty": "OKP",
+        "crv": "Ed25519",
+        "x": "9nuawWYxIiKf-3tLN3PiaY9CTSUzG7bJHy_ZzlPJ9sA",
+        "kid": "kid_v7_0f1df074ffde",
+        "alg": "EdDSA",
+        "use": "sig",
+        "key_ops": [
+          "verify"
+        ],
+        "olip_key_purpose": "payment_statements"
+      }
+    },
+    {
+      "label": "vectors/firm-billing-old",
+      "seed_rule": "seed = SHA-256( UTF-8('olip-7.0 fictional test key: ' + label) ); Ed25519 private key = seed (RFC 8032)",
+      "public_jwk": {
+        "kty": "OKP",
+        "crv": "Ed25519",
+        "x": "bVwQAhQShQhgJUH8fPeu_7uZHLFMyZLmt0P1iSrmmKg",
+        "kid": "kid_v7_ee2591a9161e",
+        "alg": "EdDSA",
+        "use": "sig",
+        "key_ops": [
+          "verify"
+        ],
+        "olip_key_purpose": "payment_statements"
+      }
+    },
+    {
+      "label": "vectors/relay",
+      "seed_rule": "seed = SHA-256( UTF-8('olip-7.0 fictional test key: ' + label) ); Ed25519 private key = seed (RFC 8032)",
+      "public_jwk": {
+        "kty": "OKP",
+        "crv": "Ed25519",
+        "x": "u5UaVfGLFZOh724ALSP-qHFPiWYF2axaBCq7a0m-GbY",
+        "kid": "kid_v7_8384c258dd88",
+        "alg": "EdDSA",
+        "use": "sig",
+        "key_ops": [
+          "verify"
+        ],
+        "olip_key_purpose": "relay_statements"
+      }
+    }
+  ],
+  "revoked_kids": [
+    "kid_v7_ee2591a9161e"
+  ],
+  "payment_request": {
+    "canonical_sha256": "sha256:59289f320ef212004c96db3a231f5780843a4516b8343003917c81f83219d3f1",
+    "canonical_json": "{\"allowed_provider\":\"mock\",\"classification\":\"operating_eligible\",\"consultation_independent\":true,\"currency\":\"USD\",\"discount_minor\":0,\"engagement_independent\":true,\"expires_at\":\"2026-11-21T18:00:00.000Z\",\"fictional\":true,\"firm_id\":\"firm_vector_harbor\",\"invoice_digest\":\"sha256:c26b415ad3f23ac47c8931245dda567e9550d9cc30dfb0a40a2ea884e118e9fb\",\"issued_at\":\"2026-11-18T18:00:00.000Z\",\"issued_by\":\"stf_vector_issuer\",\"jurisdiction\":\"US-CA\",\"line_items\":[{\"description\":\"Initial consultation, 60 minutes\",\"quantity\":1,\"unit_amount_minor\":25000}],\"matter_id\":\"mat_vector000001\",\"olip_version\":\"7.0\",\"payee\":{\"display_name\":\"Vector Harbor Law LLP (fictional)\",\"legal_entity_id\":\"le_vector_harbor\",\"processor_account_ref\":\"par_vector000000001\"},\"payee_binding_id\":\"pbd_vector000000001\",\"payer_ref\":\"cli_vector_client\",\"payment_request_id\":\"lpr_vector000000001\",\"policy_version\":\"p0-fictional-2026-11-18\",\"purpose\":\"consultation_fee\",\"refund_policy_ref\":\"fictional-refund-policy-v1\",\"revision\":1,\"schema\":\"olip.ai/spec/7.0-proposed/schemas/legal-payment-request\",\"subtotal_minor\":25000,\"tax_minor\":0,\"terms\":{\"cancellation_terms\":\"Cancel at least 24 hours before for a full refund.\",\"consent_statement_version\":\"pay-consent-2026-11-18\",\"refund_policy_ref\":\"fictional-refund-policy-v1\"},\"terms_digest\":\"sha256:33409d60f9ca7bccf30f00945be56326af200fb02485addd6f01e9ebf054efe3\",\"total_minor\":25000}",
+    "signed": {
+      "olip_version": "7.0",
+      "schema": "olip.ai/spec/7.0-proposed/schemas/legal-payment-request",
+      "payment_request_id": "lpr_vector000000001",
+      "revision": 1,
+      "matter_id": "mat_vector000001",
+      "firm_id": "firm_vector_harbor",
+      "payee_binding_id": "pbd_vector000000001",
+      "payee": {
+        "display_name": "Vector Harbor Law LLP (fictional)",
+        "legal_entity_id": "le_vector_harbor",
+        "processor_account_ref": "par_vector000000001"
+      },
+      "payer_ref": "cli_vector_client",
+      "issued_by": "stf_vector_issuer",
+      "issued_at": "2026-11-18T18:00:00.000Z",
+      "expires_at": "2026-11-21T18:00:00.000Z",
+      "purpose": "consultation_fee",
+      "classification": "operating_eligible",
+      "policy_version": "p0-fictional-2026-11-18",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Initial consultation, 60 minutes",
+          "unit_amount_minor": 25000,
+          "quantity": 1
+        }
+      ],
+      "subtotal_minor": 25000,
+      "discount_minor": 0,
+      "tax_minor": 0,
+      "total_minor": 25000,
+      "terms": {
+        "cancellation_terms": "Cancel at least 24 hours before for a full refund.",
+        "refund_policy_ref": "fictional-refund-policy-v1",
+        "consent_statement_version": "pay-consent-2026-11-18"
+      },
+      "terms_digest": "sha256:33409d60f9ca7bccf30f00945be56326af200fb02485addd6f01e9ebf054efe3",
+      "invoice_digest": "sha256:c26b415ad3f23ac47c8931245dda567e9550d9cc30dfb0a40a2ea884e118e9fb",
+      "jurisdiction": "US-CA",
+      "allowed_provider": "mock",
+      "refund_policy_ref": "fictional-refund-policy-v1",
+      "engagement_independent": true,
+      "consultation_independent": true,
+      "fictional": true,
+      "signature": {
+        "alg": "EdDSA",
+        "kid": "kid_v7_0f1df074ffde",
+        "value": "91IZlGRv2RIHRQPnFyY-Dnz_-k6B65iBpujW8DwypHRsB4glUyHctqO8BmKwyyi33S2-7O0gVGsD8GDecuW4Bg"
+      }
+    },
+    "expect": "valid"
+  },
+  "negative": [
+    {
+      "name": "amount changed after signing",
+      "object": {
+        "olip_version": "7.0",
+        "schema": "olip.ai/spec/7.0-proposed/schemas/legal-payment-request",
+        "payment_request_id": "lpr_vector000000001",
+        "revision": 1,
+        "matter_id": "mat_vector000001",
+        "firm_id": "firm_vector_harbor",
+        "payee_binding_id": "pbd_vector000000001",
+        "payee": {
+          "display_name": "Vector Harbor Law LLP (fictional)",
+          "legal_entity_id": "le_vector_harbor",
+          "processor_account_ref": "par_vector000000001"
+        },
+        "payer_ref": "cli_vector_client",
+        "issued_by": "stf_vector_issuer",
+        "issued_at": "2026-11-18T18:00:00.000Z",
+        "expires_at": "2026-11-21T18:00:00.000Z",
+        "purpose": "consultation_fee",
+        "classification": "operating_eligible",
+        "policy_version": "p0-fictional-2026-11-18",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Initial consultation, 60 minutes",
+            "unit_amount_minor": 25100,
+            "quantity": 1
+          }
+        ],
+        "subtotal_minor": 25100,
+        "discount_minor": 0,
+        "tax_minor": 0,
+        "total_minor": 25100,
+        "terms": {
+          "cancellation_terms": "Cancel at least 24 hours before for a full refund.",
+          "refund_policy_ref": "fictional-refund-policy-v1",
+          "consent_statement_version": "pay-consent-2026-11-18"
+        },
+        "terms_digest": "sha256:33409d60f9ca7bccf30f00945be56326af200fb02485addd6f01e9ebf054efe3",
+        "invoice_digest": "sha256:c26b415ad3f23ac47c8931245dda567e9550d9cc30dfb0a40a2ea884e118e9fb",
+        "jurisdiction": "US-CA",
+        "allowed_provider": "mock",
+        "refund_policy_ref": "fictional-refund-policy-v1",
+        "engagement_independent": true,
+        "consultation_independent": true,
+        "fictional": true,
+        "signature": {
+          "alg": "EdDSA",
+          "kid": "kid_v7_0f1df074ffde",
+          "value": "91IZlGRv2RIHRQPnFyY-Dnz_-k6B65iBpujW8DwypHRsB4glUyHctqO8BmKwyyi33S2-7O0gVGsD8GDecuW4Bg"
+        }
+      },
+      "expect": "bad_signature"
+    },
+    {
+      "name": "payee account substituted after signing",
+      "object": {
+        "olip_version": "7.0",
+        "schema": "olip.ai/spec/7.0-proposed/schemas/legal-payment-request",
+        "payment_request_id": "lpr_vector000000001",
+        "revision": 1,
+        "matter_id": "mat_vector000001",
+        "firm_id": "firm_vector_harbor",
+        "payee_binding_id": "pbd_vector000000001",
+        "payee": {
+          "display_name": "Vector Harbor Law LLP (fictional)",
+          "legal_entity_id": "le_vector_harbor",
+          "processor_account_ref": "par_attacker0000001"
+        },
+        "payer_ref": "cli_vector_client",
+        "issued_by": "stf_vector_issuer",
+        "issued_at": "2026-11-18T18:00:00.000Z",
+        "expires_at": "2026-11-21T18:00:00.000Z",
+        "purpose": "consultation_fee",
+        "classification": "operating_eligible",
+        "policy_version": "p0-fictional-2026-11-18",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Initial consultation, 60 minutes",
+            "unit_amount_minor": 25000,
+            "quantity": 1
+          }
+        ],
+        "subtotal_minor": 25000,
+        "discount_minor": 0,
+        "tax_minor": 0,
+        "total_minor": 25000,
+        "terms": {
+          "cancellation_terms": "Cancel at least 24 hours before for a full refund.",
+          "refund_policy_ref": "fictional-refund-policy-v1",
+          "consent_statement_version": "pay-consent-2026-11-18"
+        },
+        "terms_digest": "sha256:33409d60f9ca7bccf30f00945be56326af200fb02485addd6f01e9ebf054efe3",
+        "invoice_digest": "sha256:c26b415ad3f23ac47c8931245dda567e9550d9cc30dfb0a40a2ea884e118e9fb",
+        "jurisdiction": "US-CA",
+        "allowed_provider": "mock",
+        "refund_policy_ref": "fictional-refund-policy-v1",
+        "engagement_independent": true,
+        "consultation_independent": true,
+        "fictional": true,
+        "signature": {
+          "alg": "EdDSA",
+          "kid": "kid_v7_0f1df074ffde",
+          "value": "91IZlGRv2RIHRQPnFyY-Dnz_-k6B65iBpujW8DwypHRsB4glUyHctqO8BmKwyyi33S2-7O0gVGsD8GDecuW4Bg"
+        }
+      },
+      "expect": "bad_signature"
+    },
+    {
+      "name": "signed by a revoked firm key",
+      "object": {
+        "olip_version": "7.0",
+        "schema": "olip.ai/spec/7.0-proposed/schemas/legal-payment-request",
+        "payment_request_id": "lpr_vector000000001",
+        "revision": 1,
+        "matter_id": "mat_vector000001",
+        "firm_id": "firm_vector_harbor",
+        "payee_binding_id": "pbd_vector000000001",
+        "payee": {
+          "display_name": "Vector Harbor Law LLP (fictional)",
+          "legal_entity_id": "le_vector_harbor",
+          "processor_account_ref": "par_vector000000001"
+        },
+        "payer_ref": "cli_vector_client",
+        "issued_by": "stf_vector_issuer",
+        "issued_at": "2026-11-18T18:00:00.000Z",
+        "expires_at": "2026-11-21T18:00:00.000Z",
+        "purpose": "consultation_fee",
+        "classification": "operating_eligible",
+        "policy_version": "p0-fictional-2026-11-18",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Initial consultation, 60 minutes",
+            "unit_amount_minor": 25000,
+            "quantity": 1
+          }
+        ],
+        "subtotal_minor": 25000,
+        "discount_minor": 0,
+        "tax_minor": 0,
+        "total_minor": 25000,
+        "terms": {
+          "cancellation_terms": "Cancel at least 24 hours before for a full refund.",
+          "refund_policy_ref": "fictional-refund-policy-v1",
+          "consent_statement_version": "pay-consent-2026-11-18"
+        },
+        "terms_digest": "sha256:33409d60f9ca7bccf30f00945be56326af200fb02485addd6f01e9ebf054efe3",
+        "invoice_digest": "sha256:c26b415ad3f23ac47c8931245dda567e9550d9cc30dfb0a40a2ea884e118e9fb",
+        "jurisdiction": "US-CA",
+        "allowed_provider": "mock",
+        "refund_policy_ref": "fictional-refund-policy-v1",
+        "engagement_independent": true,
+        "consultation_independent": true,
+        "fictional": true,
+        "signature": {
+          "alg": "EdDSA",
+          "kid": "kid_v7_ee2591a9161e",
+          "value": "p4D04bFpFSBeFACzNbCsJunYPTD0MHbv-sas7i26w16S2SrXUjThQljUQAawAEk0WGwB8VVAkcJ6BPnk9KRXAg"
+        }
+      },
+      "expect": "key_revoked"
+    },
+    {
+      "name": "float amount refused by canonical JSON",
+      "input": {
+        "total_minor": 250.5
+      },
+      "expect": "canonical_error"
+    }
+  ],
+  "approval_binding": {
+    "binding": {
+      "firm_id": "firm_vector_harbor",
+      "verified_payee_binding_id": "pbd_vector000000001",
+      "payee_binding_version": 1,
+      "processor_account_ref": "par_vector000000001",
+      "payment_request_id": "lpr_vector000000001",
+      "request_revision": 1,
+      "request_digest": "sha256:59289f320ef212004c96db3a231f5780843a4516b8343003917c81f83219d3f1",
+      "total_minor": 25000,
+      "currency": "USD",
+      "purpose": "consultation_fee",
+      "policy_version": "p0-fictional-2026-11-18",
+      "invoice_digest": "sha256:c26b415ad3f23ac47c8931245dda567e9550d9cc30dfb0a40a2ea884e118e9fb",
+      "terms_digest": "sha256:33409d60f9ca7bccf30f00945be56326af200fb02485addd6f01e9ebf054efe3",
+      "expiry": "2026-11-18T18:30:00.000Z",
+      "payer_principal": "cli_vector_client",
+      "allowed_processor": "mock"
+    },
+    "binding_digest": "sha256:365a61abe3a2013fd31097b91dc86925b9c12f3381221876b34c73b5207a68df",
+    "changed_by_one_dollar_digest": "sha256:f9d6aefdec26ba5c322308b791f7f4e2628f222a57d68761dbfd2f607caa15c7"
+  },
+  "receipt": {
+    "olip_version": "7.0",
+    "schema": "olip.ai/spec/7.0-proposed/schemas/payment-receipt",
+    "receipt_id": "rcpt_vector_1",
+    "revision": 1,
+    "request_digest": "sha256:59289f320ef212004c96db3a231f5780843a4516b8343003917c81f83219d3f1",
+    "payment_request_id": "lpr_vector000000001",
+    "attempt_id": "att_vector000000001",
+    "firm_id": "firm_vector_harbor",
+    "currency": "USD",
+    "amount_minor": 25000,
+    "refunded_minor": 0,
+    "provider": "mock",
+    "provider_ref_masked": "pi_…0001",
+    "provider_status": "succeeded",
+    "financial_status": "settlement_pending",
+    "facets": {
+      "dispute": "none",
+      "settlement": "pending"
+    },
+    "evidence_refs": [],
+    "issued_at": "2026-11-18T18:00:00.000Z",
+    "signer_role": "olip_relay_evidence",
+    "protection": "server_protected_not_e2ee",
+    "statement": "Evidence reference from provider-verified records. Not the firm's books. It does not confirm a consultation or representation.",
+    "fictional": true,
+    "signature": {
+      "alg": "EdDSA",
+      "kid": "kid_v7_8384c258dd88",
+      "value": "CV0QWI_tTWl6-YWzIDCulaEEgEHdCQ2b0lMjhR1p9RhbsSq_fuW3OECVazvcCm1UUTsfzU7t9ap7Hn2l-bGhBw"
+    }
+  },
+  "journal_chain": {
+    "rule": "entry_hash = sha256(canonical({seq, recorded_at, prev_hash, event})); first prev_hash is sha256: followed by 64 zeros",
+    "entries": [
+      {
+        "seq": 1,
+        "recorded_at": "2026-11-18T18:00:00.000Z",
+        "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "event": {
+          "olip_version": "7.0",
+          "schema": "olip.ai/spec/7.0-proposed/schemas/journal-event",
+          "firm_id": "firm_vector_harbor",
+          "event_type": "payment_authorized",
+          "attempt_id": "att_vector000000001",
+          "amount_minor": 25000,
+          "engagement_effect": "none",
+          "signature": {
+            "alg": "EdDSA",
+            "kid": "kid_v7_8384c258dd88",
+            "value": "L24Hiwq63C1W622K9x8S74vg4SQwGGgufsW_MAzBtG8W4ZRR2CctKJZE7gqppRrUd9gNJZ--i4K1BRZVIB8KAg"
+          }
+        },
+        "entry_hash": "sha256:7f634b0025f4960780be8155b75ae19102d4472ef379d4ac14f133dca544ff62"
+      },
+      {
+        "seq": 2,
+        "recorded_at": "2026-11-18T18:01:00.000Z",
+        "prev_hash": "sha256:7f634b0025f4960780be8155b75ae19102d4472ef379d4ac14f133dca544ff62",
+        "event": {
+          "olip_version": "7.0",
+          "schema": "olip.ai/spec/7.0-proposed/schemas/journal-event",
+          "firm_id": "firm_vector_harbor",
+          "event_type": "payment_succeeded",
+          "attempt_id": "att_vector000000001",
+          "amount_minor": 25000,
+          "engagement_effect": "none",
+          "signature": {
+            "alg": "EdDSA",
+            "kid": "kid_v7_8384c258dd88",
+            "value": "FCCaOQBtvtS0eMfGiZ9diPfNQBoyBwaTkuf3F72qm9gabqAqZTVVUaol2CxiF4HH56fWG_cSti60fCFwqfdYAQ"
+          }
+        },
+        "entry_hash": "sha256:820cf748f711a39834d0822c56709872508c41828f50246d376926aaac93f923"
+      },
+      {
+        "seq": 3,
+        "recorded_at": "2026-11-18T18:02:00.000Z",
+        "prev_hash": "sha256:820cf748f711a39834d0822c56709872508c41828f50246d376926aaac93f923",
+        "event": {
+          "olip_version": "7.0",
+          "schema": "olip.ai/spec/7.0-proposed/schemas/journal-event",
+          "firm_id": "firm_vector_harbor",
+          "event_type": "refund_succeeded",
+          "attempt_id": "att_vector000000001",
+          "amount_minor": 5000,
+          "engagement_effect": "none",
+          "signature": {
+            "alg": "EdDSA",
+            "kid": "kid_v7_8384c258dd88",
+            "value": "ZmubpUIJWQE6Td3KvSZcX8mkRtq07X9VZy1Q93dN5iJRoPGa6otQD7kqY5gFU3VdDct9CWlBMtC_dFiK3SZeAA"
+          }
+        },
+        "entry_hash": "sha256:d044c9eee173d29c590627854dbd4cfe94de610765b7d7c5d9afd3acfddca7b7"
+      }
+    ]
+  },
+  "idempotency_key": {
+    "rule": "'olip7-' + first 48 hex chars of sha256(canonical({olip_version:'7.0', payment_request_id, revision, approval_id, attempt_kind, attempt_seq}))",
+    "input": {
+      "payment_request_id": "lpr_vector000000001",
+      "revision": 1,
+      "approval_id": "apv_vector000000001",
+      "attempt_kind": "initial",
+      "attempt_seq": 1
+    },
+    "key": "olip7-0d625bfdc35e5a47863fd95d2999af6fd57426294a130984"
+  },
+  "provider_webhook_signature": {
+    "scheme": "Stripe-style: t=<unix>,v1=hex(HMAC-SHA256(secret, t + '.' + raw_body))",
+    "secret": "whsec_FICTIONALvectorOnly0000",
+    "t": 1795543200,
+    "raw_body": "{\"id\":\"evt_vector_0001\",\"object\":\"event\",\"account\":\"acct_vector_0001\",\"type\":\"checkout.session.completed\",\"data\":{\"object\":{\"id\":\"cs_test_vector\"}},\"livemode\":false}",
+    "header": "t=1795543200,v1=e75b9e5c3eb819d631cd6001cd66d35fff93d52a54a294511e7177861db18552"
+  },
+  "money": [
+    {
+      "line_items": [
+        {
+          "unit_amount_minor": 25000,
+          "quantity": 1
+        }
+      ],
+      "discount_minor": 0,
+      "tax_minor": 0,
+      "total_minor": 25000
+    },
+    {
+      "line_items": [
+        {
+          "unit_amount_minor": 12500,
+          "quantity": 2
+        },
+        {
+          "unit_amount_minor": 999,
+          "quantity": 3
+        }
+      ],
+      "discount_minor": 1000,
+      "tax_minor": 250,
+      "total_minor": 27247
+    }
+  ]
+}

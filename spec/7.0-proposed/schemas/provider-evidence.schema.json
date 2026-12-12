@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/7.0-proposed/schemas/provider-evidence.schema.json",
+  "title": "provider-evidence",
+  "type": "object",
+  "properties": {
+    "provider_event_id": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "provider_account_context": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "provider_object_id": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "event_type": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "event_created": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/time"
+    },
+    "signature_verified": {
+      "const": true
+    },
+    "retrieved_at": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/time"
+    },
+    "reconciliation_result": {
+      "enum": [
+        "applied",
+        "duplicate",
+        "quarantined",
+        "ignored",
+        "dead_letter"
+      ]
+    },
+    "raw_event_digest": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/digest"
+    }
+  },
+  "required": [
+    "provider_event_id",
+    "provider_account_context",
+    "provider_object_id",
+    "event_type",
+    "event_created",
+    "signature_verified",
+    "retrieved_at",
+    "reconciliation_result",
+    "raw_event_digest"
+  ],
+  "additionalProperties": false
+}

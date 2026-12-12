@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:olip:spec:6.0-proposed:schema:authorized-input",
+  "title": "AuthorizedInput",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "resource_ref",
+    "version",
+    "owner",
+    "content_commitment",
+    "sensitivity"
+  ],
+  "properties": {
+    "resource_ref": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 128
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "owner": {
+      "type": "string",
+      "enum": [
+        "client",
+        "firm",
+        "joint"
+      ]
+    },
+    "sensitivity": {
+      "type": "string",
+      "enum": [
+        "client_restricted",
+        "firm_restricted",
+        "shared_restricted"
+      ]
+    },
+    "content_commitment": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "HMAC-SHA-256 of the exact document bytes under a per-matter commitment key held only by the owning secure client (ADR-004). Binds the exact version without giving the server a plain hash it could match against guessed documents."
+    }
+  }
+}

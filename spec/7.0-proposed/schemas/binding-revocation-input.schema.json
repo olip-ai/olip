@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/7.0-proposed/schemas/binding-revocation-input.schema.json",
+  "title": "binding-revocation-input",
+  "type": "object",
+  "properties": {
+    "olip_version": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/olip_version"
+    },
+    "type": {
+      "const": "payee_binding_revocation"
+    },
+    "binding_id": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/id"
+    },
+    "revoked_at": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/time"
+    },
+    "reason": {
+      "enum": [
+        "account_change",
+        "compromised",
+        "firm_closed",
+        "superseded",
+        "other"
+      ]
+    },
+    "signature": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/signature"
+    }
+  },
+  "required": [
+    "olip_version",
+    "type",
+    "binding_id",
+    "revoked_at",
+    "reason",
+    "signature"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/7.0-proposed/schemas/draft-result.schema.json",
+  "title": "draft-result",
+  "type": "object",
+  "properties": {
+    "payment_request_id": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/id"
+    },
+    "request_digest": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/digest"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "state": {
+      "const": "draft"
+    },
+    "to_sign": {
+      "type": "object",
+      "description": "Unsigned legal-payment-request body for the firm to sign (legal-payment-request without signature).",
+      "required": [
+        "olip_version",
+        "payment_request_id",
+        "revision",
+        "firm_id",
+        "payee_binding_id",
+        "payer_ref",
+        "purpose",
+        "classification",
+        "currency",
+        "line_items",
+        "total_minor",
+        "terms_digest",
+        "invoice_digest"
+      ],
+      "not": {
+        "type": "object",
+        "properties": {
+          "signature": true
+        },
+        "required": [
+          "signature"
+        ]
+      },
+      "additionalProperties": true,
+      "properties": {
+        "olip_version": true,
+        "payment_request_id": true,
+        "revision": true,
+        "firm_id": true,
+        "payee_binding_id": true,
+        "payer_ref": true,
+        "purpose": true,
+        "classification": true,
+        "currency": true,
+        "line_items": true,
+        "total_minor": true,
+        "terms_digest": true,
+        "invoice_digest": true
+      }
+    }
+  },
+  "required": [
+    "payment_request_id",
+    "request_digest",
+    "revision",
+    "state",
+    "to_sign"
+  ],
+  "additionalProperties": false
+}

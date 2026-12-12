@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/7.0-proposed/schemas/client-payment-approval.schema.json",
+  "title": "client-payment-approval",
+  "type": "object",
+  "properties": {
+    "olip_version": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/olip_version"
+    },
+    "schema": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "type": {
+      "const": "client_payment_approval"
+    },
+    "approval_id": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/id"
+    },
+    "payment_request_id": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/id"
+    },
+    "request_revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "request_digest": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/digest"
+    },
+    "payer_id": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/id"
+    },
+    "firm_id": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/id"
+    },
+    "payee_binding_id": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/id"
+    },
+    "amount_minor": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/positive_minor"
+    },
+    "currency": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/currency"
+    },
+    "purpose": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/purpose"
+    },
+    "provider_id": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/provider"
+    },
+    "terms_digest": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/digest"
+    },
+    "binding_digest": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/digest"
+    },
+    "client_session_ref": {
+      "type": "string",
+      "maxLength": 40
+    },
+    "user_interaction_ref": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "approved_at": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/time"
+    },
+    "expires_at": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/time"
+    },
+    "nonce_digest": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/digest"
+    },
+    "consent_statement_version": {
+      "type": "string",
+      "maxLength": 40
+    },
+    "auth_strength": {
+      "type": "string",
+      "maxLength": 40
+    },
+    "human_ui_origin": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "attested_by": {
+      "const": "olip_relay"
+    },
+    "status": {
+      "enum": [
+        "active"
+      ]
+    },
+    "signature": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/signature"
+    }
+  },
+  "required": [
+    "olip_version",
+    "schema",
+    "type",
+    "approval_id",
+    "payment_request_id",
+    "request_revision",
+    "request_digest",
+    "payer_id",
+    "firm_id",
+    "payee_binding_id",
+    "amount_minor",
+    "currency",
+    "purpose",
+    "provider_id",
+    "terms_digest",
+    "binding_digest",
+    "client_session_ref",
+    "user_interaction_ref",
+    "approved_at",
+    "expires_at",
+    "nonce_digest",
+    "consent_statement_version",
+    "auth_strength",
+    "human_ui_origin",
+    "attested_by",
+    "status",
+    "signature"
+  ],
+  "additionalProperties": false
+}

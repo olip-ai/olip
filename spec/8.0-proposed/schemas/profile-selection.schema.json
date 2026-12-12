@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/8.0-proposed/schemas/profile-selection.schema.json",
+  "title": "profile-selection",
+  "description": "Signed profile selection bound to the hash of the offer, so a stripped or altered offer is detected.",
+  "type": "object",
+  "properties": {
+    "olip_version": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/olip_version"
+    },
+    "selected_profile": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/profile"
+    },
+    "offer_hash": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/digest"
+    },
+    "nonce": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/nonce"
+    },
+    "issued_at": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/time"
+    },
+    "signature": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/signature"
+    }
+  },
+  "required": [
+    "olip_version",
+    "selected_profile",
+    "offer_hash",
+    "nonce",
+    "issued_at",
+    "signature"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/7.0-proposed/schemas/client-session-input.schema.json",
+  "title": "client-session-input",
+  "type": "object",
+  "properties": {
+    "sign_in_token": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 20,
+      "pattern": "^[A-Za-z0-9_.-]+$"
+    }
+  },
+  "required": [
+    "sign_in_token"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/7.0-proposed/schemas/refund-execute-result.schema.json",
+  "title": "refund-execute-result",
+  "type": "object",
+  "properties": {
+    "refund_intent_id": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/id"
+    },
+    "provider_status": {
+      "type": "string",
+      "maxLength": 40
+    },
+    "attempt_status": {
+      "type": "string",
+      "maxLength": 40
+    },
+    "financial": {
+      "type": "object",
+      "properties": {
+        "payment": {
+          "enum": [
+            "succeeded",
+            "not_confirmed"
+          ]
+        },
+        "amount_minor": {
+          "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/minor"
+        },
+        "refunded_minor": {
+          "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/minor"
+        },
+        "refundable_minor": {
+          "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/minor"
+        },
+        "dispute": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "settlement": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "financial_status": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "evidence_refs": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "payment",
+        "amount_minor",
+        "refunded_minor",
+        "refundable_minor",
+        "dispute",
+        "settlement",
+        "financial_status",
+        "evidence_refs"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "refund_intent_id",
+    "provider_status",
+    "attempt_status",
+    "financial"
+  ],
+  "additionalProperties": false
+}

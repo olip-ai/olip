@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/7.0-proposed/schemas/refund-preview-input.schema.json",
+  "title": "refund-preview-input",
+  "type": "object",
+  "properties": {
+    "amount_minor": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/positive_minor"
+    },
+    "reason_code": {
+      "enum": [
+        "requested_by_client",
+        "duplicate",
+        "service_not_provided",
+        "goodwill",
+        "fictional_test"
+      ]
+    }
+  },
+  "required": [
+    "amount_minor",
+    "reason_code"
+  ],
+  "additionalProperties": false
+}

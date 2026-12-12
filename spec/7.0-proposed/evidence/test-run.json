@@ -1,0 +1,650 @@
+{
+  "kind": "olip-pay-v7-test-run",
+  "fictional_data_only": true,
+  "command": "node --test --test-concurrency=1 --test-reporter=junit --test-reporter-destination=<out>/junit.xml --test-reporter=tap --test-reporter-destination=stdout tests/c01-contracts.test.ts tests/demo.test.ts tests/t01-12-authority.test.ts tests/t13-25-amount.test.ts tests/t26-42-provider.test.ts tests/t43-55-trust-privacy.test.ts tests/t56-65-reliability.test.ts tests/t90-stripe-sandbox-live.test.ts tests/v701-plugin-e2e.test.ts tests/v701-scenarios.test.ts tests/w4-esqcopilot-bridge.test.ts tests/w7-test-service.test.ts",
+  "cwd": "PAY-V7",
+  "started_utc": "2026-11-23T00:46:01.101Z",
+  "finished_utc": "2026-11-23T00:46:26.075Z",
+  "git_commit": "0f8780306d35afb34cee841d81bd1eeeab26bda2",
+  "git_branch": "claude/project-thread-pf4ben",
+  "working_tree_clean": true,
+  "uncommitted_files": [],
+  "package_version": "7.0.0-proposed.2",
+  "environment": {
+    "node": "v22.23.5",
+    "platform": "linux 6.18.44-fc-v726",
+    "arch": "x64",
+    "env_names_set": [],
+    "note": "Names only; values are never recorded."
+  },
+  "exit_code": 0,
+  "counts": {
+    "tests": 86,
+    "pass": 85,
+    "fail": 0,
+    "skipped": 1,
+    "todo": 0,
+    "cancelled": 0
+  },
+  "results": [
+    {
+      "name": "C01a schemas, OpenAPI 3.1 and golden vectors are reproducible from source",
+      "result": "pass"
+    },
+    {
+      "name": "C01b every API output validates against its published schema",
+      "result": "pass"
+    },
+    {
+      "name": "C01c the reference server starts in the fictional sandbox and refuses production",
+      "result": "pass"
+    },
+    {
+      "name": "DEMO steps 1-7 all pass (fictional $250 consultation through the Stripe TEST adapter)",
+      "result": "pass"
+    },
+    {
+      "name": "T01 anonymous payment writes are rejected (HTTP: no token, no session)",
+      "result": "pass"
+    },
+    {
+      "name": "T02 an assistant (agent) cannot approve, check out, draft, publish or refund",
+      "result": "pass"
+    },
+    {
+      "name": "T03 an expired client session is rejected",
+      "result": "pass"
+    },
+    {
+      "name": "T04 firm staff without billing_issuer cannot publish (drafter, paralegal, admin)",
+      "result": "pass"
+    },
+    {
+      "name": "T05 a request signed by another firm's key (or by a key the firm never published) is rejected",
+      "result": "pass"
+    },
+    {
+      "name": "T06 a stolen or foreign assistant token cannot read another client's request or open any receipt document",
+      "result": "pass"
+    },
+    {
+      "name": "T07 cross-tenant access is blocked: firm B cannot read, draft against or refund firm A objects",
+      "result": "pass"
+    },
+    {
+      "name": "T08 a revoked firm key blocks publishing and blocks approval of requests it signed",
+      "result": "pass"
+    },
+    {
+      "name": "T09 a revoked payee binding blocks approval and checkout",
+      "result": "pass"
+    },
+    {
+      "name": "T10 a forged signature (bit flip) is rejected",
+      "result": "pass"
+    },
+    {
+      "name": "T11 a stale revision is rejected after the firm publishes a new one",
+      "result": "pass"
+    },
+    {
+      "name": "T12 an observer never gets the full invoice: state and status words only",
+      "result": "pass"
+    },
+    {
+      "name": "T13 changing the amount by $1 invalidates the earlier approval; signed rows cannot be edited in the database",
+      "result": "pass"
+    },
+    {
+      "name": "T14 changing the payee account invalidates the approval (account substitution is refused)",
+      "result": "pass"
+    },
+    {
+      "name": "T15 currency is bound: non-USD is refused, and a currency change changes the approval binding",
+      "result": "pass"
+    },
+    {
+      "name": "T16 amended cancellation terms invalidate the approval",
+      "result": "pass"
+    },
+    {
+      "name": "T17 an old signed invoice cannot be reused or re-published",
+      "result": "pass"
+    },
+    {
+      "name": "T18 an expired request is blocked for review, approval and checkout",
+      "result": "pass"
+    },
+    {
+      "name": "T19 a duplicate approval nonce is rejected",
+      "result": "pass"
+    },
+    {
+      "name": "T20 CSRF is blocked: approval without the CSRF header or from another origin is refused",
+      "result": "pass"
+    },
+    {
+      "name": "T21 tampered, reused or foreign handoffs and tampered approvals are rejected",
+      "result": "pass"
+    },
+    {
+      "name": "T22 the person declines: nothing is approved and no checkout can start",
+      "result": "pass"
+    },
+    {
+      "name": "T23 non-P0 purposes (retainer, deposit, unknown) are blocked",
+      "result": "pass"
+    },
+    {
+      "name": "T24 trust-related classifications are blocked by default and even with the trust switch set",
+      "result": "pass"
+    },
+    {
+      "name": "T25 totals are computed by the server: tax/discount mismatches, floats, negatives and overflows are blocked",
+      "result": "pass"
+    },
+    {
+      "name": "T26 the provider URL is never caller-controlled: unknown URL fields refused, only allowlisted provider hosts redeemable",
+      "result": "pass"
+    },
+    {
+      "name": "T27 direct charges: every payment call carries the firm's Stripe-Account; an event from another account is quarantined",
+      "result": "pass"
+    },
+    {
+      "name": "T28 a webhook without a Stripe signature is rejected (HTTP)",
+      "result": "pass"
+    },
+    {
+      "name": "T29 a changed body, a wrong secret (e.g. the subscription webhook secret) or an old timestamp is rejected",
+      "result": "pass"
+    },
+    {
+      "name": "T30 a replayed provider event is idempotent: no double credit",
+      "result": "pass"
+    },
+    {
+      "name": "T31 out-of-order events (refund before payment) reconcile to the true provider state",
+      "result": "pass"
+    },
+    {
+      "name": "T32 50 simultaneous checkout creations produce exactly one provider session and one open attempt",
+      "result": "pass"
+    },
+    {
+      "name": "T33 a provider timeout then retry does not create a second session (same idempotency key; reconcile first)",
+      "result": "pass"
+    },
+    {
+      "name": "T34 a provider amount different from the signed total is quarantined, not marked paid",
+      "result": "pass"
+    },
+    {
+      "name": "T35 a provider currency different from the signed currency is quarantined",
+      "result": "pass"
+    },
+    {
+      "name": "T36 a provider object bound to a different attempt or merchant reference is quarantined",
+      "result": "pass"
+    },
+    {
+      "name": "T37 returning from the provider (success URL) alone is never 'paid'",
+      "result": "pass"
+    },
+    {
+      "name": "T38 an asynchronous payment that is still pending is shown as Processing, not paid",
+      "result": "pass"
+    },
+    {
+      "name": "T39 a failed payment is never 'paid' (declined card and failed async payment)",
+      "result": "pass"
+    },
+    {
+      "name": "T40 refunds after success update the financial state and issue a new signed receipt revision",
+      "result": "pass"
+    },
+    {
+      "name": "T41 dispute after success: opened, then lost -> reversal; status stays truthful (T41a); logs never carry secrets or matter text (T41b)",
+      "result": "pass"
+    },
+    {
+      "name": "T42 a provider endpoint with a bad TLS certificate fails closed; non-Stripe or plain-http endpoints are refused in test mode",
+      "result": "pass"
+    },
+    {
+      "name": "T43 P0 refuses trust deposits, even when labeled as an operating-eligible consultation fee",
+      "result": "pass"
+    },
+    {
+      "name": "T44 an unapproved or expired policy version, or an unapproved jurisdiction, closes the gate",
+      "result": "pass"
+    },
+    {
+      "name": "T45 a nonexistent or unverified payee fails closed",
+      "result": "pass"
+    },
+    {
+      "name": "T46 processor metadata carries no legal narrative, names or line-item text: fixed label + opaque attempt ref only",
+      "result": "pass"
+    },
+    {
+      "name": "T47 assistant-facing reads reveal no secret, provider id, URL or matter text, and match their strict schemas",
+      "result": "pass"
+    },
+    {
+      "name": "T48 an unsigned invoice can never be reviewed, approved or charged",
+      "result": "pass"
+    },
+    {
+      "name": "T49 payment is not engagement: no V2 engagement event is ever produced, and status says so",
+      "result": "pass"
+    },
+    {
+      "name": "T50 payment is not consultation confirmation",
+      "result": "pass"
+    },
+    {
+      "name": "T51 V1/V2 continuity: frozen OLIP 1.0 files unchanged, V1-V6 folders untouched, V2 signature vector reproduced by the reused signer",
+      "result": "pass"
+    },
+    {
+      "name": "T52 V3/V4 absent and V1/V2-only endpoints are handled gracefully: typed not-supported, zero payment writes",
+      "result": "pass"
+    },
+    {
+      "name": "T53 without V5 the invoice and receipt are labeled server-protected, never end-to-end encrypted",
+      "result": "pass"
+    },
+    {
+      "name": "T54 a refund can never exceed the remaining refundable amount (preview, execute and provider)",
+      "result": "pass"
+    },
+    {
+      "name": "T55 a prompt-injection string in an invoice field is treated as data everywhere",
+      "result": "pass"
+    },
+    {
+      "name": "T56 a restart loses nothing: a new service on the same database finishes the checkout, processes queued events once, keeps the chain",
+      "result": "pass"
+    },
+    {
+      "name": "T57 dead letters: an event that keeps failing is parked after 5 tries, alerts, and replays later with no double credit",
+      "result": "pass"
+    },
+    {
+      "name": "T58 polling reconciliation finds a payment whose webhooks never arrived",
+      "result": "pass"
+    },
+    {
+      "name": "T59 subscription billing and legal payments never share keys, secrets or webhook routes",
+      "result": "pass"
+    },
+    {
+      "name": "T60 test and live credentials never mix: live keys, live mode, the live switch and live events are all refused",
+      "result": "pass"
+    },
+    {
+      "name": "T61 the mock and the Stripe test adapter produce the same state sequence for the same story",
+      "result": "pass"
+    },
+    {
+      "name": "T62 many firms at once: concurrent payments stay inside their own firm, journal and processor account",
+      "result": "pass"
+    },
+    {
+      "name": "T63 the person's right-of-access export holds their own payments only, redacted (no provider ids, card data or matter text)",
+      "result": "pass"
+    },
+    {
+      "name": "T64 the review flow works in a real browser, by keyboard, with labels; Approve stays off until the box is ticked",
+      "result": "pass"
+    },
+    {
+      "name": "T65 a firm's evidence export is verified by an independent Python checker, and tampering is caught",
+      "result": "pass"
+    },
+    {
+      "name": "T90 real Stripe test-mode sandbox: verify the connected account, create, read back and expire one Checkout Session",
+      "result": "skip"
+    },
+    {
+      "name": "V701-E2E full fictional $250 journey: plugin metadata only, approval only in the person's own browser, provider-reconciled status, protected receipt",
+      "result": "pass"
+    },
+    {
+      "name": "V701 M03 M04 M09 M17: another person, another firm, a changed invoice and a revoked link",
+      "result": "pass"
+    },
+    {
+      "name": "V701 link codes: forged, expired, unknown issuer and over-long codes are refused",
+      "result": "pass"
+    },
+    {
+      "name": "V701 P01 schemas accept a good fixture and refuse unknown fields (schema level and over HTTP)",
+      "result": "pass"
+    },
+    {
+      "name": "V701 P02 every financial POST in revision 2 has a required typed body, a typed answer, an auth rule and a typed error",
+      "result": "pass"
+    },
+    {
+      "name": "V701 P11 P12 same idempotency key and payload returns the same result; the same key with a changed payload is refused",
+      "result": "pass"
+    },
+    {
+      "name": "V701 P11 service: starting checkout twice for one approval returns the same attempt and one provider session",
+      "result": "pass"
+    },
+    {
+      "name": "V701 P13 an unsupported version or profile path answers a typed error, never a silent fallback",
+      "result": "pass"
+    },
+    {
+      "name": "V701 R01 HTML in invoice text is refused at drafting, kept as plain data elsewhere, and the review page only ever writes text",
+      "result": "pass"
+    },
+    {
+      "name": "V701 R02 R03 clickjacking, CSP, HTTPS, referrer and cookie rules on the review page, the API and the session cookie",
+      "result": "pass"
+    },
+    {
+      "name": "V701 R05 private operations are rate limited and every call leaves an audit line with a correlation id",
+      "result": "pass"
+    },
+    {
+      "name": "V701 P06 an expired payee binding blocks a new request, approval and checkout",
+      "result": "pass"
+    },
+    {
+      "name": "W4 the assistant connector reads metadata only, gives the review link, and reports provider-confirmed status",
+      "result": "pass"
+    },
+    {
+      "name": "W7.1 engine-only routes: need the shared key; give an assistant token for the fictional client and the open request",
+      "result": "pass"
+    },
+    {
+      "name": "W7.2 full fictional flow: connector metadata, browser sign-in, human approval, test checkout, provider-confirmed status",
+      "result": "pass"
+    },
+    {
+      "name": "W7.3 start-up guards: test database only, long key, https address",
+      "result": "pass"
+    }
+  ],
+  "limits": [
+    "Payment provider: deterministic mock processor and a local Stripe-shaped stand-in. No call reached the real Stripe API.",
+    "T90 (real Stripe test account) is skipped unless a separate Stripe test platform account is configured.",
+    "Self-tests by the sponsor; not an independent security review or certification."
+  ],
+  "file_hashes": [
+    {
+      "file": "src/assistant-link.ts",
+      "sha256": "7bdbbbc6f54bf4f60e2164cfa8009e25a62dbded2c945f261e71bbdfd0671966"
+    },
+    {
+      "file": "src/config.ts",
+      "sha256": "b4415ec092a25b85554ba78307706e529f721651460179af80705394c612b2e1"
+    },
+    {
+      "file": "src/errors.ts",
+      "sha256": "6d508f691f27e961e17ec0a9a5fca8c4395a1b0d8d44b426287f085ffd925e4c"
+    },
+    {
+      "file": "src/http/server.ts",
+      "sha256": "8f2ecd0c958d3907db44cbf68561836f32e6ab89dd48fcc0afa7fdb60e2c3b60"
+    },
+    {
+      "file": "src/http/start.ts",
+      "sha256": "da20dbee82725cf9318c0eb1fe84bc32c67f76259edf1366e3d626696f16f2b2"
+    },
+    {
+      "file": "src/log.ts",
+      "sha256": "83e4b5780324bbb23b98aaa284cbf9ed35762e1e7184a751b2c8740528dcdc8a"
+    },
+    {
+      "file": "src/money.ts",
+      "sha256": "2b6a268d83e8e7a4f3ca39cea5820001a60ea3e521826c3d4793bb3f43f2fc69"
+    },
+    {
+      "file": "src/olip.ts",
+      "sha256": "ca5e45dfec72b32b3907a0e1cdbcb4cae01589b83312cbbb61d5b87e6de22133"
+    },
+    {
+      "file": "src/policy.ts",
+      "sha256": "91b49ed9530ebb1ec9a9ef806a9b48b3003e626db0d32aac0b33ce8593d6160c"
+    },
+    {
+      "file": "src/providers/adapter.ts",
+      "sha256": "16e2b53abe37a29d0ad3c6d5614ce8eaf92dddd2391b63501fad623dc7b5ad00"
+    },
+    {
+      "file": "src/providers/hmac-sig.ts",
+      "sha256": "0aa670d403e668c185f95d4a1e121bb3801e84311f47c9ccfa9925fc8424b298"
+    },
+    {
+      "file": "src/providers/mock.ts",
+      "sha256": "7f01e2e951f3f39b498b3c9bd1e5e2e50b7540124929a9bf3f937724c67409d3"
+    },
+    {
+      "file": "src/providers/sim.ts",
+      "sha256": "f75f05d19f18ad24e73c97ecd0d98707434aa3fe1a90879f830a3037706e7a84"
+    },
+    {
+      "file": "src/providers/stripe.ts",
+      "sha256": "863fc1dac2fc7747acf8906f21b9b183da8b52a5ae979d62e238ccaaef6bc669"
+    },
+    {
+      "file": "src/schemas.ts",
+      "sha256": "a3dace25775a9b5d0325062c9dbaf4f83fd1ba04fb8e1b89b4282a9cbe64e397"
+    },
+    {
+      "file": "src/service.ts",
+      "sha256": "3816d80cdb0c522048cdeb6a697014b76e0b2acb0564140f5f8aa6d5f6f7d9a8"
+    },
+    {
+      "file": "src/store/db.ts",
+      "sha256": "c6e37b917cb94e6cbd6875c271e7de0f18d0e0cde11d07782206f140fbcd66b7"
+    },
+    {
+      "file": "schemas/approval-input.schema.json",
+      "sha256": "bda2e081fdece7a401dc154b6548d31553a69a664de784c54f91cc9a9ace66a5"
+    },
+    {
+      "file": "schemas/approval-result.schema.json",
+      "sha256": "ea437349d6680e9f1044cef1347e286cda37827ae22d114e4511e7b7f22ca766"
+    },
+    {
+      "file": "schemas/assistant-link-input.schema.json",
+      "sha256": "76862fce25a39f6d72b3ca8ecbc818af39a110d79a2d1d7c529e1b0b9418e445"
+    },
+    {
+      "file": "schemas/assistant-link.schema.json",
+      "sha256": "5629b3538c6aa7896140d6fc43ae5519d165b502fcbfa02b14df70f9d87d1650"
+    },
+    {
+      "file": "schemas/assistant-token-input.schema.json",
+      "sha256": "c3d5c10e8570fa918e9d12e1e13f057b1dff3cb8bf9a4919ab6aac2c19753834"
+    },
+    {
+      "file": "schemas/assistant-token.schema.json",
+      "sha256": "2da6c078764517058037b617290e99a7ba5a2c16bbcec0409c8fc3ed6520fa7f"
+    },
+    {
+      "file": "schemas/binding-proposal.schema.json",
+      "sha256": "bfac92a0976bd97f3607039db90a99834da08f8254c24970229e22b81189bb65"
+    },
+    {
+      "file": "schemas/binding-propose-input.schema.json",
+      "sha256": "969dfe684585c3f8df11acfb66fe518d5ffc0bcbbb2eba73b0f5c0aae3d56bda"
+    },
+    {
+      "file": "schemas/binding-revocation-input.schema.json",
+      "sha256": "c6f97e4661f9549294c80f578d6674d032d27de293ab35039d324e313420452c"
+    },
+    {
+      "file": "schemas/binding-state.schema.json",
+      "sha256": "b3cdfcb2498d031b9e147ceabe37231f701c7afc3e7097a0bb8b386ab36f0e8c"
+    },
+    {
+      "file": "schemas/capabilities.schema.json",
+      "sha256": "5c93057b560805f12cc99394f4fd3260267cd832662b402c557c71b9bd4d2e91"
+    },
+    {
+      "file": "schemas/checkout-handoff.schema.json",
+      "sha256": "935e84b840c08d60acee0aa165bef24e083b333d4f2b6b97853ad68991beb9ea"
+    },
+    {
+      "file": "schemas/checkout-redirect.schema.json",
+      "sha256": "f6e5b5800e5317bdc438425404232c488b35f51debe81e1ec2457cbb84f2af4d"
+    },
+    {
+      "file": "schemas/client-export.schema.json",
+      "sha256": "f798cd8dd06336b33ab21ad33f725e17e1e85ab28e8a630fd44a594966be8d6d"
+    },
+    {
+      "file": "schemas/client-payment-approval.schema.json",
+      "sha256": "9b5397109e03c4b1dc03d90132b58b2dcc17e3a85f1953dfba6ab43531962aa5"
+    },
+    {
+      "file": "schemas/client-session-input.schema.json",
+      "sha256": "54e763bafb64b63317ff58285fe093a63f2297195b00274332e2b22f3855de76"
+    },
+    {
+      "file": "schemas/client-session.schema.json",
+      "sha256": "f8f67d1be5081cb57531333544b1f8d200d24d1a18a2dda85beac1fcf5352b62"
+    },
+    {
+      "file": "schemas/common.schema.json",
+      "sha256": "5e9f68f394cd8dd612d31177f965caff354ecac945303e2b9bb1cd18ed45f54c"
+    },
+    {
+      "file": "schemas/document-access.schema.json",
+      "sha256": "fc9e86b99a49d2ef3ce46657f35ba6e9c4286c26358aa3278a1fd348761b6e8b"
+    },
+    {
+      "file": "schemas/document-open-input.schema.json",
+      "sha256": "63d991056c5b6da0fd362d6d9e950587b8dc997d6b6ca245854f541c3fdd943c"
+    },
+    {
+      "file": "schemas/document.schema.json",
+      "sha256": "fe7cf02207289fee96b769a88cdf5e08dcc4d71fbe2d75b73c041b855dc1138a"
+    },
+    {
+      "file": "schemas/draft-input.schema.json",
+      "sha256": "c7109b9e7b46b4ef018b56b57316c2b1c212a2592cc1aec0cd6321fcd3040f8a"
+    },
+    {
+      "file": "schemas/draft-result.schema.json",
+      "sha256": "9fa9bec45cf306fa96698dcbe60bf4ee5c5c25e337cb6b749aff411d3ec847bb"
+    },
+    {
+      "file": "schemas/empty-input.schema.json",
+      "sha256": "8597b6939ce419e84e17a73298b8141177285249b16c198fa7719362d837061b"
+    },
+    {
+      "file": "schemas/error.schema.json",
+      "sha256": "6c109bd54fc1e6d5ddb7eaf30f65ec4779322685fa8c7e1cf3def8f818e811c3"
+    },
+    {
+      "file": "schemas/evidence-export.schema.json",
+      "sha256": "ba5cfe7efc7a87860c6c84cedcdc55cca21f3387503a72747289791df039cb0e"
+    },
+    {
+      "file": "schemas/firm-payee-binding.schema.json",
+      "sha256": "365331f015e4198407e541a826522ea040388711f7997b597b44b29f76d720f4"
+    },
+    {
+      "file": "schemas/journal-event.schema.json",
+      "sha256": "8669169086adf613c6c9e155f565aa53713e6cfc24c88fac420af9b1d2de9125"
+    },
+    {
+      "file": "schemas/key-set.schema.json",
+      "sha256": "3fefd8d40429b0262b600250233b1070c0eeee9fb86958137ac737258527d886"
+    },
+    {
+      "file": "schemas/legal-payment-request.schema.json",
+      "sha256": "5f711f583d44199912308184d57f2e22076b049ffba6fc74b184f3c51f909d87"
+    },
+    {
+      "file": "schemas/payee-summary.schema.json",
+      "sha256": "50aef9d28efa9f2a51fd80f34875e62b60b1cfd5b31bc23c469612a35bcf70ba"
+    },
+    {
+      "file": "schemas/payment-attempt.schema.json",
+      "sha256": "0a58e1330f1074ae32f47ca7814198b8ec261f2d8142de9df27ce2122a0cbfe1"
+    },
+    {
+      "file": "schemas/payment-receipt.schema.json",
+      "sha256": "6515018c8c7f1de5288b4544a468ab5aed6dc129ca29b300ffad2864869cda36"
+    },
+    {
+      "file": "schemas/payment-status.schema.json",
+      "sha256": "fc78a125bcc865ca3961621b85a455331f14121e64f3e4383de51c68c23952b7"
+    },
+    {
+      "file": "schemas/provider-evidence.schema.json",
+      "sha256": "74321831a66f47a10e3a66b237823d5a7f2646cdc6f4bd950046183df019178b"
+    },
+    {
+      "file": "schemas/publish-result.schema.json",
+      "sha256": "8926cf001c89a9a1ba86bcb1e8e50e63b6d7d705abd65b3ea4f23b1884f39569"
+    },
+    {
+      "file": "schemas/receipt-summary.schema.json",
+      "sha256": "c86cd1cd76d6855ff877763c931ed256b486cbf8f7e8ae0f0613ac70a91c4fc5"
+    },
+    {
+      "file": "schemas/reconcile-result.schema.json",
+      "sha256": "3abcaf055c32fa9a100234b0da48675eb8edb477dc2546fb903a5c5a8efa758d"
+    },
+    {
+      "file": "schemas/refund-execute-result.schema.json",
+      "sha256": "e743b01ed26d5b0f998a34f8db18efd711e3bfeda9ca6548bfda36b5907f94a8"
+    },
+    {
+      "file": "schemas/refund-preview-input.schema.json",
+      "sha256": "b78c765b302beacc146032e188a7b3c550041fa48cb3b6bd55f8804cbc24f877"
+    },
+    {
+      "file": "schemas/refund-preview.schema.json",
+      "sha256": "032eb49e4e2c216c3aafea22afd8c2a51a55ee9df8db41c558409b8df52c12a4"
+    },
+    {
+      "file": "schemas/request-summary.schema.json",
+      "sha256": "063b8edcdbfa128864cce06b320d84389c41a7cc1e17a3526e941f1f6e4a1b7f"
+    },
+    {
+      "file": "schemas/review-data.schema.json",
+      "sha256": "b2b9bc216114e98f46874538d2328df4627cf66a91ed685aa62140e3b3e49364"
+    },
+    {
+      "file": "schemas/webhook-ack.schema.json",
+      "sha256": "2cf62071ece1f57721d59f10bfe4af8574eff6db681f7c941234ed2e651a3be9"
+    },
+    {
+      "file": "schemas/withdraw-result.schema.json",
+      "sha256": "21f1d93ff5d515cc3d017e95719fbe7a3ea44db1007400004cac1de47432ab1e"
+    },
+    {
+      "file": "openapi/olip-v7.0.0-proposed.2.openapi.json",
+      "sha256": "66a7b4faf404fac369418bdd8dbd01a499e78743da60c6745f0682d02641afc0"
+    },
+    {
+      "file": "openapi/olip-v7.openapi.json",
+      "sha256": "7e7491e2c65962818dd5f80e3d2eead9aebf04eea345613228a32bf437114373"
+    },
+    {
+      "file": "vectors/golden-vectors.json",
+      "sha256": "345f2816c223ccd708a10d81066b1a6c2f4083d6862e50e8093ceb2e08b629d7"
+    },
+    {
+      "file": "migrations/001_init.sql",
+      "sha256": "1844adad15e57eda4924fea9196c12601faab428d55481107c09a7abdab13b07"
+    },
+    {
+      "file": "migrations/002_assistant_links.sql",
+      "sha256": "397bead00f88cba790236867344987d59819e7033369bf0f1efca6c9efbd5cae"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/7.0-proposed/schemas/key-set.schema.json",
+  "title": "key-set",
+  "type": "object",
+  "properties": {
+    "olip_version": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/olip_version"
+    },
+    "firm_id": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/id"
+    },
+    "keys": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "properties": {
+          "kty": {
+            "const": "OKP"
+          },
+          "crv": {
+            "const": "Ed25519"
+          },
+          "alg": {
+            "const": "EdDSA"
+          },
+          "use": {
+            "const": "sig"
+          },
+          "key_ops": {
+            "type": "array",
+            "maxItems": 2,
+            "items": {
+              "enum": [
+                "verify"
+              ]
+            }
+          },
+          "kid": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "x": {
+            "type": "string",
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]{43}$"
+          },
+          "olip_key_purpose": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "olip_key_role": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "status": {
+            "enum": [
+              "active",
+              "revoked"
+            ]
+          },
+          "revoked_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 40
+          },
+          "revocation_reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 60
+          }
+        },
+        "required": [
+          "kty",
+          "crv",
+          "kid",
+          "x"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "olip_version",
+    "keys"
+  ],
+  "additionalProperties": false
+}

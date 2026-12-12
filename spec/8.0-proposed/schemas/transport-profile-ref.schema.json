@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/8.0-proposed/schemas/transport-profile-ref.schema.json",
+  "title": "transport-profile-ref",
+  "description": "Profile reference carried in MCP _meta[\"ai.olip/ldpp\"] or A2A message metadata.",
+  "type": "object",
+  "properties": {
+    "profile": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/profile"
+    },
+    "policy_id": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/policy_id"
+    },
+    "policy_version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "policy_hash": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/digest"
+    },
+    "session_ref": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/session_ref"
+    }
+  },
+  "required": [
+    "profile",
+    "policy_id",
+    "policy_version",
+    "policy_hash",
+    "session_ref"
+  ],
+  "additionalProperties": false
+}

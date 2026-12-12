@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/7.0-proposed/schemas/assistant-token-input.schema.json",
+  "title": "assistant-token-input",
+  "type": "object",
+  "properties": {
+    "subject_issuer": {
+      "type": "string",
+      "maxLength": 40,
+      "pattern": "^[a-z0-9-]{3,40}$"
+    },
+    "subject": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 3
+    }
+  },
+  "required": [
+    "subject_issuer",
+    "subject"
+  ],
+  "additionalProperties": false
+}

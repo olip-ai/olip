@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:olip:spec:6.0-proposed:schema:source-span",
+  "title": "SourceSpan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "span_id",
+    "document_ref",
+    "document_version",
+    "anchor_type",
+    "canonical_text_sha256",
+    "canonical_normalization",
+    "provenance_label"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "6.0-draft"
+    },
+    "span_id": {
+      "type": "string",
+      "pattern": "^[a-z][A-Za-z0-9_-]{4,100}$"
+    },
+    "document_ref": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 128
+    },
+    "document_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "anchor_type": {
+      "type": "string",
+      "enum": [
+        "canonical_byte_offsets",
+        "page_paragraph",
+        "ocr_image_region"
+      ]
+    },
+    "page_number": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "paragraph_id": {
+      "type": "string",
+      "maxLength": 128
+    },
+    "byte_start": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "byte_end": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "canonical_text_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "canonical_normalization": {
+      "type": "string",
+      "const": "olip-text-nfc-lf-v1"
+    },
+    "provenance_label": {
+      "type": "string",
+      "enum": [
+        "user_reported",
+        "extracted_quote",
+        "machine_interpretation",
+        "firm_confirmed",
+        "independently_verified",
+        "ocr_extracted",
+        "firm_supplied_unverified"
+      ]
+    },
+    "ocr_engine_version": {
+      "type": "string",
+      "maxLength": 128
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "anchor_type": {
+            "const": "canonical_byte_offsets"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "byte_start",
+          "byte_end"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "anchor_type": {
+            "const": "page_paragraph"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "page_number",
+          "paragraph_id"
+        ]
+      }
+    }
+  ]
+}

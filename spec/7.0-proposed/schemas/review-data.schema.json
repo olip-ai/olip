@@ -1,0 +1,215 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/7.0-proposed/schemas/review-data.schema.json",
+  "title": "review-data",
+  "type": "object",
+  "properties": {
+    "olip_version": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/olip_version"
+    },
+    "payment_request_id": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/id"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "request_digest": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/digest"
+    },
+    "review_nonce": {
+      "type": "string",
+      "maxLength": 60
+    },
+    "consent_statement_version": {
+      "type": "string",
+      "maxLength": 40
+    },
+    "expires_at": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/time"
+    },
+    "purpose": {
+      "type": "string",
+      "maxLength": 80,
+      "description": "Display label of the signed purpose"
+    },
+    "classification": {
+      "type": "string",
+      "maxLength": 120,
+      "description": "Display label; the signed request carries classification operating_eligible"
+    },
+    "processor": {
+      "type": "string",
+      "maxLength": 60,
+      "description": "Display label of the processor"
+    },
+    "firm": {
+      "type": "object",
+      "properties": {
+        "legal_name": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "jurisdiction": {
+          "type": "string",
+          "maxLength": 8
+        },
+        "verified": {
+          "type": "boolean"
+        },
+        "verified_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "warning": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "legal_name",
+        "jurisdiction",
+        "verified",
+        "verified_at",
+        "warning"
+      ],
+      "additionalProperties": false
+    },
+    "payee": {
+      "type": "object",
+      "properties": {
+        "display_name": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "account_role": {
+          "type": "string",
+          "maxLength": 80
+        }
+      },
+      "required": [
+        "display_name",
+        "account_role"
+      ],
+      "additionalProperties": false
+    },
+    "amounts": {
+      "type": "object",
+      "properties": {
+        "currency": {
+          "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/currency"
+        },
+        "subtotal": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "discount": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "tax": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "total": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "total_minor": {
+          "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/positive_minor"
+        }
+      },
+      "required": [
+        "currency",
+        "subtotal",
+        "discount",
+        "tax",
+        "total",
+        "total_minor"
+      ],
+      "additionalProperties": false
+    },
+    "line_items": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "unit": {
+            "type": "string",
+            "maxLength": 20
+          }
+        },
+        "required": [
+          "label",
+          "quantity",
+          "unit"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "terms": {
+      "type": "object",
+      "properties": {
+        "cancellation_terms": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "refund_policy_ref": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "consent_statement_version": {
+          "type": "string",
+          "maxLength": 40
+        }
+      },
+      "required": [
+        "cancellation_terms",
+        "refund_policy_ref",
+        "consent_statement_version"
+      ],
+      "additionalProperties": false
+    },
+    "notices": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+        "type": "string",
+        "maxLength": 300
+      }
+    }
+  },
+  "required": [
+    "olip_version",
+    "payment_request_id",
+    "revision",
+    "request_digest",
+    "review_nonce",
+    "consent_statement_version",
+    "expires_at",
+    "purpose",
+    "classification",
+    "processor",
+    "firm",
+    "payee",
+    "amounts",
+    "line_items",
+    "terms",
+    "notices"
+  ],
+  "additionalProperties": false
+}

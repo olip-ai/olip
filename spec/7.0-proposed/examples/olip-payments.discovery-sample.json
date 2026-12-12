@@ -1,0 +1,91 @@
+{
+  "olip_version": "7.0",
+  "profile": "olip-verified-payments/7",
+  "status": "proposed",
+  "mode": "fictional_sandbox",
+  "fictional_only": true,
+  "switches": {
+    "payments_enabled": false,
+    "trust_payments_enabled": false,
+    "live_processing_enabled": false
+  },
+  "processors": [
+    {
+      "id": "mock",
+      "currencies": [
+        "USD"
+      ],
+      "methods": [
+        "card",
+        "mock_async_bank"
+      ],
+      "async_methods": true,
+      "refunds": true,
+      "disputes": true,
+      "livemode": false
+    }
+  ],
+  "currencies": [
+    "USD"
+  ],
+  "currency_note": "P0 accepts USD only.",
+  "payment_categories": {
+    "allowed": [
+      "consultation_fee",
+      "earned_invoice"
+    ],
+    "classification_required": "operating_eligible",
+    "account_role": "firm_operating",
+    "blocked": [
+      "advance_fee",
+      "client_expense_deposit",
+      "settlement",
+      "trust_related",
+      "unknown"
+    ],
+    "trust": "disabled"
+  },
+  "algorithms": {
+    "canonical_json": "OLIP 1.0 section 9.1 (unchanged)",
+    "signature": "Ed25519 detached, OLIP 2.0 section 10.2",
+    "digest": "sha256",
+    "provider_webhooks": "provider-specific (Stripe: HMAC-SHA256 over raw body)"
+  },
+  "approval_mechanism": {
+    "kind": "first_party_browser_review",
+    "agent_can_approve": false,
+    "binds": [
+      "firm_id",
+      "verified_payee_binding_id",
+      "payment_request_id",
+      "request_revision",
+      "total_minor",
+      "currency",
+      "purpose",
+      "policy_version",
+      "invoice_digest",
+      "terms_digest",
+      "expiry",
+      "payer_principal",
+      "allowed_processor"
+    ]
+  },
+  "firm_authority": "firm-signed requests and payee bindings; keys published per firm at /olip/v7/firms/{firmId}/keys",
+  "policy": {
+    "policy_id": "olip-pay-p0",
+    "policy_version": "p0-fictional-2026-11-18",
+    "policy_digest": "sha256:6f14395366ed42af00849677b1e523a1a3377233b65fd1ebb3f33f7ab8888ec6",
+    "scope": "fictional_sandbox_and_test_only"
+  },
+  "engagement_independent": true,
+  "consultation_independent": true,
+  "subscription_required": false,
+  "integrations": {
+    "v3_manifest": "absent",
+    "v4_contracts": "absent",
+    "v5_sealed_threads": "not_configured",
+    "v6_task_grants": "not_used_for_payments"
+  },
+  "document_protection": "server_protected_not_e2ee",
+  "statement": "Proposed OLIP 7.0 profile. Not an adopted standard. Not independently reviewed. Payment never confirms a consultation or representation."
+}

@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:olip:spec:6.0-proposed:schema:tool-safe-response",
+  "title": "ToolSafeResponse",
+  "description": "Minimum shape every assistant plugin CTE tool answer carries. Extra fields allowed only from the bridge allowlist.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema_version",
+    "result_visibility",
+    "plaintext_exposed_to_model",
+    "no_automatic_transmission",
+    "safe_message"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "esq-cte-bridge/0.1"
+    },
+    "task_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "state": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "proposed",
+        "awaiting_approval",
+        "authorized",
+        "queued",
+        "running",
+        "paused_offline",
+        "output_ready",
+        "awaiting_private_review",
+        "completed_private",
+        "disclosure_pending",
+        "disclosed_to_named_destination",
+        "cancelled",
+        "expired",
+        "failed",
+        "security_blocked",
+        "stale_sources",
+        "revoked",
+        null
+      ]
+    },
+    "operation": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "result_visibility": {
+      "const": "secure_client_only"
+    },
+    "requires_secure_review": {
+      "type": "boolean"
+    },
+    "plaintext_exposed_to_model": {
+      "const": false
+    },
+    "pending_user_review": {
+      "type": "boolean"
+    },
+    "no_automatic_transmission": {
+      "const": true
+    },
+    "safe_message": {
+      "type": "string",
+      "maxLength": 240
+    },
+    "secure_link": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

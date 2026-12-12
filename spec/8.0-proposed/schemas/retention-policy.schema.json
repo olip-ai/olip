@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/8.0-proposed/schemas/retention-policy.schema.json",
+  "title": "retention-policy",
+  "description": "Retention rules per store: primary, transient, backups, derived objects and audit metadata.",
+  "type": "object",
+  "properties": {
+    "profile": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/profile"
+    },
+    "retention_policy_id": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/retention_policy_id"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "primary": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "delete_after_days",
+            "delete_on_matter_closure_plus_days",
+            "not_stored",
+            "provider_controlled_unknown"
+          ]
+        },
+        "days": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3650
+        },
+        "supports_zero_retention": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "mode",
+        "supports_zero_retention"
+      ],
+      "additionalProperties": false
+    },
+    "transient": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "delete_after_days",
+            "delete_on_matter_closure_plus_days",
+            "not_stored",
+            "provider_controlled_unknown"
+          ]
+        },
+        "days": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3650
+        },
+        "supports_zero_retention": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "mode",
+        "supports_zero_retention"
+      ],
+      "additionalProperties": false
+    },
+    "backups": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "delete_after_days",
+            "delete_on_matter_closure_plus_days",
+            "not_stored",
+            "provider_controlled_unknown"
+          ]
+        },
+        "days": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3650
+        },
+        "supports_zero_retention": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "mode",
+        "supports_zero_retention"
+      ],
+      "additionalProperties": false
+    },
+    "derived_objects": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "delete_after_days",
+            "delete_on_matter_closure_plus_days",
+            "not_stored",
+            "provider_controlled_unknown"
+          ]
+        },
+        "days": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3650
+        },
+        "supports_zero_retention": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "mode",
+        "supports_zero_retention"
+      ],
+      "additionalProperties": false
+    },
+    "audit_metadata": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "delete_after_days",
+            "delete_on_matter_closure_plus_days",
+            "not_stored",
+            "provider_controlled_unknown"
+          ]
+        },
+        "days": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3650
+        },
+        "supports_zero_retention": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "mode",
+        "supports_zero_retention"
+      ],
+      "additionalProperties": false
+    },
+    "exceptions": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "legal_hold",
+          "court_order",
+          "security_incident_investigation",
+          "regulatory_request"
+        ]
+      },
+      "minItems": 0,
+      "maxItems": 4,
+      "uniqueItems": true
+    },
+    "deletion_deadline_days": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3650
+    },
+    "zero_retention_claimed": {
+      "type": "boolean",
+      "description": "May be true only if every store rule has supports_zero_retention=true and mode not_stored; enforced by the reference engine."
+    },
+    "issued_at": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/time"
+    }
+  },
+  "required": [
+    "profile",
+    "retention_policy_id",
+    "version",
+    "primary",
+    "transient",
+    "backups",
+    "derived_objects",
+    "audit_metadata",
+    "exceptions",
+    "deletion_deadline_days",
+    "zero_retention_claimed",
+    "issued_at"
+  ],
+  "additionalProperties": false
+}

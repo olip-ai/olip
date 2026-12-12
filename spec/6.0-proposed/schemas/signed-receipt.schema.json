@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:olip:spec:6.0-proposed:schema:signed-receipt",
+  "title": "SignedReceipt",
+  "description": "Receipt per spec section 8.3. A receipt proves who signed what and when; it is not proof that anyone read anything, nor of consultation, engagement, attorney review or legal correctness.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "receipt_id",
+    "event_type",
+    "actor",
+    "actor_role",
+    "subject_ref",
+    "payload_commitment",
+    "recipient_ref",
+    "audience",
+    "created_at",
+    "key_id",
+    "evidence_refs",
+    "signature_evidence"
+  ],
+  "properties": {
+    "schema": {
+      "const": "olip-cte/receipt/6.0-draft"
+    },
+    "receipt_id": {
+      "type": "string",
+      "pattern": "^[a-z][A-Za-z0-9_-]{4,100}$"
+    },
+    "event_type": {
+      "enum": [
+        "task_grant_approved",
+        "task_started",
+        "task_result_ready",
+        "private_review_complete",
+        "disclosure_approved",
+        "external_disclosure_executed",
+        "encrypted_message_submitted",
+        "firm_endpoint_acknowledged",
+        "firm_human_responded"
+      ]
+    },
+    "actor": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 128
+    },
+    "actor_role": {
+      "type": "string",
+      "maxLength": 40
+    },
+    "subject_ref": {
+      "type": "string",
+      "pattern": "^[a-z][A-Za-z0-9_-]{4,100}$"
+    },
+    "payload_commitment": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "recipient_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "audience": {
+      "enum": [
+        "task_participants",
+        "auditor"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "key_id": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 128
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 128
+      },
+      "maxItems": 20
+    },
+    "signature_evidence": {
+      "$ref": "urn:olip:spec:6.0-proposed:schema:signature-evidence"
+    }
+  }
+}

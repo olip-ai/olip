@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:olip:spec:6.0-proposed:schema:claim-record",
+  "title": "ClaimRecord",
+  "description": "One machine-extracted or reported fact. Labels never auto-promote: machine_interpretation never becomes firm_confirmed without separate authenticated evidence.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "claim_id",
+    "claim_kind",
+    "field",
+    "normalized_value",
+    "original_value",
+    "provenance_label",
+    "source_span_refs",
+    "extractor_id",
+    "extractor_version",
+    "model_id",
+    "uncertainty",
+    "conflicts_with"
+  ],
+  "properties": {
+    "claim_id": {
+      "type": "string",
+      "pattern": "^[a-z][A-Za-z0-9_-]{4,100}$"
+    },
+    "claim_kind": {
+      "enum": [
+        "event_date",
+        "document_category",
+        "firm_request_field",
+        "missing_document",
+        "instruction_like_text"
+      ]
+    },
+    "field": {
+      "type": "string",
+      "maxLength": 64
+    },
+    "normalized_value": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 200
+    },
+    "original_value": {
+      "type": "string",
+      "maxLength": 400
+    },
+    "provenance_label": {
+      "enum": [
+        "user_reported",
+        "extracted_quote",
+        "machine_interpretation",
+        "firm_confirmed",
+        "independently_verified",
+        "ocr_extracted",
+        "firm_supplied_unverified"
+      ]
+    },
+    "source_span_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][A-Za-z0-9_-]{4,100}$"
+      },
+      "maxItems": 20
+    },
+    "extractor_id": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 128
+    },
+    "extractor_version": {
+      "type": "string",
+      "maxLength": 64
+    },
+    "model_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "uncertainty": {
+      "enum": [
+        "none_stated",
+        "ambiguous_format",
+        "conflict_unresolved",
+        "not_a_legal_determination"
+      ]
+    },
+    "conflicts_with": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][A-Za-z0-9_-]{4,100}$"
+      },
+      "maxItems": 20
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/7.0-proposed/schemas/capabilities.schema.json",
+  "title": "capabilities",
+  "type": "object",
+  "required": [
+    "olip_version",
+    "profile",
+    "mode",
+    "processors",
+    "currencies",
+    "payment_categories",
+    "approval_mechanism",
+    "policy",
+    "engagement_independent",
+    "switches"
+  ],
+  "properties": {
+    "olip_version": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/olip_version"
+    },
+    "profile": {
+      "const": "olip-verified-payments/7"
+    },
+    "mode": {
+      "enum": [
+        "fictional_sandbox",
+        "test",
+        "production"
+      ]
+    },
+    "switches": {
+      "type": "object",
+      "properties": {
+        "payments_enabled": {
+          "type": "boolean"
+        },
+        "trust_payments_enabled": {
+          "const": false
+        },
+        "live_processing_enabled": {
+          "const": false
+        }
+      },
+      "required": [
+        "payments_enabled",
+        "trust_payments_enabled",
+        "live_processing_enabled"
+      ],
+      "additionalProperties": false
+    },
+    "processors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "livemode"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/provider"
+          },
+          "livemode": {
+            "const": false
+          }
+        }
+      }
+    },
+    "currencies": {
+      "type": "array",
+      "items": {
+        "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/currency"
+      }
+    },
+    "payment_categories": {
+      "type": "object",
+      "required": [
+        "allowed",
+        "blocked",
+        "trust"
+      ],
+      "properties": {
+        "allowed": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "consultation_fee",
+              "earned_invoice"
+            ]
+          }
+        },
+        "blocked": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "trust": {
+          "const": "disabled"
+        }
+      }
+    },
+    "approval_mechanism": {
+      "type": "object",
+      "required": [
+        "kind",
+        "agent_can_approve"
+      ],
+      "properties": {
+        "kind": {
+          "const": "first_party_browser_review"
+        },
+        "agent_can_approve": {
+          "const": false
+        }
+      }
+    },
+    "policy": {
+      "type": "object",
+      "required": [
+        "policy_version",
+        "policy_digest"
+      ],
+      "properties": {
+        "policy_version": {
+          "type": "string"
+        },
+        "policy_digest": {
+          "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/digest"
+        }
+      }
+    },
+    "engagement_independent": {
+      "const": true
+    },
+    "subscription_required": {
+      "const": false
+    }
+  },
+  "additionalProperties": true
+}

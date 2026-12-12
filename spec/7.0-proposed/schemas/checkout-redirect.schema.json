@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/7.0-proposed/schemas/checkout-redirect.schema.json",
+  "title": "checkout-redirect",
+  "type": "object",
+  "properties": {
+    "attempt_id": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/id"
+    },
+    "redirect_url": {
+      "type": "string",
+      "maxLength": 2000,
+      "pattern": "^https://"
+    }
+  },
+  "required": [
+    "attempt_id",
+    "redirect_url"
+  ],
+  "additionalProperties": false
+}

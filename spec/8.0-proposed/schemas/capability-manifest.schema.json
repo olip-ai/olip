@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/8.0-proposed/schemas/capability-manifest.schema.json",
+  "title": "capability-manifest",
+  "description": "Signed, non-sensitive summary of what this service can enforce.",
+  "type": "object",
+  "properties": {
+    "olip_version": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/olip_version"
+    },
+    "profiles_supported": {
+      "type": "array",
+      "items": {
+        "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/profile"
+      },
+      "minItems": 1,
+      "maxItems": 1,
+      "uniqueItems": true
+    },
+    "classifications_supported": {
+      "type": "array",
+      "items": {
+        "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/classification"
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "uniqueItems": true
+    },
+    "processing_modes": {
+      "type": "array",
+      "items": {
+        "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/processing_mode"
+      },
+      "minItems": 1,
+      "maxItems": 3,
+      "uniqueItems": true
+    },
+    "encryption_modes": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "transport_tls",
+          "at_rest_server_key",
+          "olip_5_sealed_thread"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 3,
+      "uniqueItems": true
+    },
+    "processor_policy_revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "retention_controls": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "primary",
+          "transient",
+          "backups",
+          "derived_objects",
+          "audit_metadata",
+          "legal_hold"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 6,
+      "uniqueItems": true
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "evidence_id": {
+            "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/evidence_id"
+          },
+          "processor_id": {
+            "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/party_id"
+          },
+          "status": {
+            "enum": [
+              "verified",
+              "self_attested",
+              "user_reported",
+              "unknown",
+              "expired",
+              "revoked"
+            ]
+          },
+          "expires_at": {
+            "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/time"
+          }
+        },
+        "required": [
+          "evidence_id",
+          "processor_id",
+          "status",
+          "expires_at"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 32,
+      "uniqueItems": true
+    },
+    "host_account_settings": {
+      "const": "not_verifiable",
+      "description": "An OLIP service cannot see or verify a host AI app's account settings (for example a training opt-out). Never reported as verified."
+    },
+    "training_permitted": {
+      "const": false
+    },
+    "issued_at": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/time"
+    },
+    "expires_at": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/time"
+    },
+    "signature": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/signature"
+    }
+  },
+  "required": [
+    "olip_version",
+    "profiles_supported",
+    "classifications_supported",
+    "processing_modes",
+    "encryption_modes",
+    "processor_policy_revision",
+    "retention_controls",
+    "evidence",
+    "host_account_settings",
+    "training_permitted",
+    "issued_at",
+    "expires_at",
+    "signature"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/7.0-proposed/schemas/request-summary.schema.json",
+  "title": "request-summary",
+  "type": "object",
+  "properties": {
+    "olip_version": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/olip_version"
+    },
+    "payment_request_id": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/id"
+    },
+    "revision": {
+      "type": "integer"
+    },
+    "state": {
+      "type": "string",
+      "maxLength": 30
+    },
+    "firm_id": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/id"
+    },
+    "firm_legal_name": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "payee_display_name": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "payee_verified": {
+      "type": "boolean"
+    },
+    "purpose": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/purpose"
+    },
+    "purpose_label": {
+      "type": "string",
+      "maxLength": 60
+    },
+    "currency": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/currency"
+    },
+    "total_minor": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/positive_minor"
+    },
+    "total_display": {
+      "type": "string",
+      "maxLength": 20
+    },
+    "subtotal_minor": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/minor"
+    },
+    "discount_minor": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/minor"
+    },
+    "tax_minor": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/minor"
+    },
+    "line_item_labels": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/untrusted_list"
+    },
+    "expires_at": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/time"
+    },
+    "jurisdiction": {
+      "type": "string",
+      "maxLength": 8
+    },
+    "firm_signed": {
+      "type": "boolean"
+    },
+    "notice": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "engagement_independent": {
+      "const": true
+    },
+    "review_url": {
+      "type": "string",
+      "maxLength": 300,
+      "pattern": "^https://"
+    },
+    "document_protection": {
+      "enum": [
+        "server_protected_not_e2ee",
+        "v5_e2ee_envelope"
+      ]
+    }
+  },
+  "required": [
+    "olip_version",
+    "payment_request_id",
+    "revision",
+    "state",
+    "firm_id",
+    "firm_legal_name",
+    "payee_display_name",
+    "payee_verified",
+    "purpose",
+    "purpose_label",
+    "currency",
+    "total_minor",
+    "total_display",
+    "subtotal_minor",
+    "discount_minor",
+    "tax_minor",
+    "line_item_labels",
+    "expires_at",
+    "jurisdiction",
+    "firm_signed",
+    "notice",
+    "engagement_independent",
+    "review_url",
+    "document_protection"
+  ],
+  "additionalProperties": false
+}

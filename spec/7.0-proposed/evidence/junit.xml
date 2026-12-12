@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="C01a schemas, OpenAPI 3.1 and golden vectors are reproducible from source" time="0.397716" classname="test"/>
+	<testcase name="C01b every API output validates against its published schema" time="0.159721" classname="test"/>
+	<testcase name="C01c the reference server starts in the fictional sandbox and refuses production" time="0.615605" classname="test"/>
+	<testcase name="DEMO steps 1-7 all pass (fictional $250 consultation through the Stripe TEST adapter)" time="0.723945" classname="test"/>
+	<testcase name="T01 anonymous payment writes are rejected (HTTP: no token, no session)" time="0.044708" classname="test"/>
+	<testcase name="T02 an assistant (agent) cannot approve, check out, draft, publish or refund" time="0.019827" classname="test"/>
+	<testcase name="T03 an expired client session is rejected" time="0.027170" classname="test"/>
+	<testcase name="T04 firm staff without billing_issuer cannot publish (drafter, paralegal, admin)" time="0.008480" classname="test"/>
+	<testcase name="T05 a request signed by another firm's key (or by a key the firm never published) is rejected" time="0.008100" classname="test"/>
+	<testcase name="T06 a stolen or foreign assistant token cannot read another client's request or open any receipt document" time="0.057384" classname="test"/>
+	<testcase name="T07 cross-tenant access is blocked: firm B cannot read, draft against or refund firm A objects" time="0.066078" classname="test"/>
+	<testcase name="T08 a revoked firm key blocks publishing and blocks approval of requests it signed" time="0.036761" classname="test"/>
+	<testcase name="T09 a revoked payee binding blocks approval and checkout" time="0.054098" classname="test"/>
+	<testcase name="T10 a forged signature (bit flip) is rejected" time="0.005509" classname="test"/>
+	<testcase name="T11 a stale revision is rejected after the firm publishes a new one" time="0.019624" classname="test"/>
+	<testcase name="T12 an observer never gets the full invoice: state and status words only" time="0.047538" classname="test"/>
+	<testcase name="T13 changing the amount by $1 invalidates the earlier approval; signed rows cannot be edited in the database" time="0.060536" classname="test"/>
+	<testcase name="T14 changing the payee account invalidates the approval (account substitution is refused)" time="0.047231" classname="test"/>
+	<testcase name="T15 currency is bound: non-USD is refused, and a currency change changes the approval binding" time="0.023795" classname="test"/>
+	<testcase name="T16 amended cancellation terms invalidate the approval" time="0.040394" classname="test"/>
+	<testcase name="T17 an old signed invoice cannot be reused or re-published" time="0.025696" classname="test"/>
+	<testcase name="T18 an expired request is blocked for review, approval and checkout" time="0.016724" classname="test"/>
+	<testcase name="T19 a duplicate approval nonce is rejected" time="0.021160" classname="test"/>
+	<testcase name="T20 CSRF is blocked: approval without the CSRF header or from another origin is refused" time="0.066067" classname="test"/>
+	<testcase name="T21 tampered, reused or foreign handoffs and tampered approvals are rejected" time="0.091341" classname="test"/>
+	<testcase name="T22 the person declines: nothing is approved and no checkout can start" time="0.013784" classname="test"/>
+	<testcase name="T23 non-P0 purposes (retainer, deposit, unknown) are blocked" time="0.005129" classname="test"/>
+	<testcase name="T24 trust-related classifications are blocked by default and even with the trust switch set" time="0.002551" classname="test"/>
+	<testcase name="T25 totals are computed by the server: tax/discount mismatches, floats, negatives and overflows are blocked" time="0.002989" classname="test"/>
+	<testcase name="T26 the provider URL is never caller-controlled: unknown URL fields refused, only allowlisted provider hosts redeemable" time="0.056188" classname="test"/>
+	<testcase name="T27 direct charges: every payment call carries the firm's Stripe-Account; an event from another account is quarantined" time="0.078590" classname="test"/>
+	<testcase name="T28 a webhook without a Stripe signature is rejected (HTTP)" time="0.002267" classname="test"/>
+	<testcase name="T29 a changed body, a wrong secret (e.g. the subscription webhook secret) or an old timestamp is rejected" time="0.008352" classname="test"/>
+	<testcase name="T30 a replayed provider event is idempotent: no double credit" time="0.060139" classname="test"/>
+	<testcase name="T31 out-of-order events (refund before payment) reconcile to the true provider state" time="0.078475" classname="test"/>
+	<testcase name="T32 50 simultaneous checkout creations produce exactly one provider session and one open attempt" time="0.346810" classname="test"/>
+	<testcase name="T33 a provider timeout then retry does not create a second session (same idempotency key; reconcile first)" time="1.969585" classname="test"/>
+	<testcase name="T34 a provider amount different from the signed total is quarantined, not marked paid" time="0.026991" classname="test"/>
+	<testcase name="T35 a provider currency different from the signed currency is quarantined" time="0.024129" classname="test"/>
+	<testcase name="T36 a provider object bound to a different attempt or merchant reference is quarantined" time="0.032281" classname="test"/>
+	<testcase name="T37 returning from the provider (success URL) alone is never 'paid'" time="0.107069" classname="test"/>
+	<testcase name="T38 an asynchronous payment that is still pending is shown as Processing, not paid" time="0.054613" classname="test"/>
+	<testcase name="T39 a failed payment is never 'paid' (declined card and failed async payment)" time="0.076307" classname="test"/>
+	<testcase name="T40 refunds after success update the financial state and issue a new signed receipt revision" time="0.064702" classname="test"/>
+	<testcase name="T41 dispute after success: opened, then lost -> reversal; status stays truthful (T41a); logs never carry secrets or matter text (T41b)" time="0.058217" classname="test"/>
+	<testcase name="T42 a provider endpoint with a bad TLS certificate fails closed; non-Stripe or plain-http endpoints are refused in test mode" time="0.238790" classname="test"/>
+	<testcase name="T43 P0 refuses trust deposits, even when labeled as an operating-eligible consultation fee" time="0.006538" classname="test"/>
+	<testcase name="T44 an unapproved or expired policy version, or an unapproved jurisdiction, closes the gate" time="0.045997" classname="test"/>
+	<testcase name="T45 a nonexistent or unverified payee fails closed" time="0.002417" classname="test"/>
+	<testcase name="T46 processor metadata carries no legal narrative, names or line-item text: fixed label + opaque attempt ref only" time="0.081644" classname="test"/>
+	<testcase name="T47 assistant-facing reads reveal no secret, provider id, URL or matter text, and match their strict schemas" time="0.054225" classname="test"/>
+	<testcase name="T48 an unsigned invoice can never be reviewed, approved or charged" time="0.011783" classname="test"/>
+	<testcase name="T49 payment is not engagement: no V2 engagement event is ever produced, and status says so" time="0.030059" classname="test"/>
+	<testcase name="T50 payment is not consultation confirmation" time="0.007113" classname="test"/>
+	<testcase name="T51 V1/V2 continuity: frozen OLIP 1.0 files unchanged, V1-V6 folders untouched, V2 signature vector reproduced by the reused signer" time="0.014793" classname="test"/>
+	<testcase name="T52 V3/V4 absent and V1/V2-only endpoints are handled gracefully: typed not-supported, zero payment writes" time="0.015680" classname="test"/>
+	<testcase name="T53 without V5 the invoice and receipt are labeled server-protected, never end-to-end encrypted" time="0.051972" classname="test"/>
+	<testcase name="T54 a refund can never exceed the remaining refundable amount (preview, execute and provider)" time="0.073482" classname="test"/>
+	<testcase name="T55 a prompt-injection string in an invoice field is treated as data everywhere" time="0.007921" classname="test"/>
+	<testcase name="T56 a restart loses nothing: a new service on the same database finishes the checkout, processes queued events once, keeps the chain" time="0.079474" classname="test"/>
+	<testcase name="T57 dead letters: an event that keeps failing is parked after 5 tries, alerts, and replays later with no double credit" time="0.059649" classname="test"/>
+	<testcase name="T58 polling reconciliation finds a payment whose webhooks never arrived" time="0.061227" classname="test"/>
+	<testcase name="T59 subscription billing and legal payments never share keys, secrets or webhook routes" time="0.010507" classname="test"/>
+	<testcase name="T60 test and live credentials never mix: live keys, live mode, the live switch and live events are all refused" time="0.003150" classname="test"/>
+	<testcase name="T61 the mock and the Stripe test adapter produce the same state sequence for the same story" time="0.160773" classname="test"/>
+	<testcase name="T62 many firms at once: concurrent payments stay inside their own firm, journal and processor account" time="0.386842" classname="test"/>
+	<testcase name="T63 the person's right-of-access export holds their own payments only, redacted (no provider ids, card data or matter text)" time="0.030829" classname="test"/>
+	<testcase name="T64 the review flow works in a real browser, by keyboard, with labels; Approve stays off until the box is ticked" time="1.595019" classname="test"/>
+	<testcase name="T65 a firm's evidence export is verified by an independent Python checker, and tampering is caught" time="0.341577" classname="test"/>
+	<testcase name="T90 real Stripe test-mode sandbox: verify the connected account, create, read back and expire one Checkout Session" time="0.000501" classname="test">
+		<skipped type="skipped" message="no separate Stripe test account configured"/>
+	</testcase>
+	<testcase name="V701-E2E full fictional $250 journey: plugin metadata only, approval only in the person's own browser, provider-reconciled status, protected receipt" time="0.269693" classname="test"/>
+	<testcase name="V701 M03 M04 M09 M17: another person, another firm, a changed invoice and a revoked link" time="0.081417" classname="test"/>
+	<testcase name="V701 link codes: forged, expired, unknown issuer and over-long codes are refused" time="0.015548" classname="test"/>
+	<testcase name="V701 P01 schemas accept a good fixture and refuse unknown fields (schema level and over HTTP)" time="0.278447" classname="test"/>
+	<testcase name="V701 P02 every financial POST in revision 2 has a required typed body, a typed answer, an auth rule and a typed error" time="0.000404" classname="test"/>
+	<testcase name="V701 P11 P12 same idempotency key and payload returns the same result; the same key with a changed payload is refused" time="0.000665" classname="test"/>
+	<testcase name="V701 P11 service: starting checkout twice for one approval returns the same attempt and one provider session" time="0.143053" classname="test"/>
+	<testcase name="V701 P13 an unsupported version or profile path answers a typed error, never a silent fallback" time="0.106205" classname="test"/>
+	<testcase name="V701 R01 HTML in invoice text is refused at drafting, kept as plain data elsewhere, and the review page only ever writes text" time="0.100205" classname="test"/>
+	<testcase name="V701 R02 R03 clickjacking, CSP, HTTPS, referrer and cookie rules on the review page, the API and the session cookie" time="0.102911" classname="test"/>
+	<testcase name="V701 R05 private operations are rate limited and every call leaves an audit line with a correlation id" time="0.126528" classname="test"/>
+	<testcase name="V701 P06 an expired payee binding blocks a new request, approval and checkout" time="0.102924" classname="test"/>
+	<testcase name="W4 the assistant connector reads metadata only, gives the review link, and reports provider-confirmed status" time="0.190962" classname="test"/>
+	<testcase name="W7.1 engine-only routes: need the shared key; give an assistant token for the fictional client and the open request" time="0.187833" classname="test"/>
+	<testcase name="W7.2 full fictional flow: connector metadata, browser sign-in, human approval, test checkout, provider-confirmed status" time="0.137070" classname="test"/>
+	<testcase name="W7.3 start-up guards: test database only, long key, https address" time="0.000942" classname="test"/>
+	<!-- tests 86 -->
+	<!-- suites 0 -->
+	<!-- pass 85 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 1 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 24907.316565 -->
+</testsuites>

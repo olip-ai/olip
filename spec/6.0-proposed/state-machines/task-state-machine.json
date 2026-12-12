@@ -1,0 +1,109 @@
+{
+  "version": "6.0-draft",
+  "status": "PROPOSED; not a deployed OLIP state machine. Adapted from the package draft (ADR-006): added stale_sources from authorized/queued/awaiting_approval, cancelled from output_ready/completed_private, revoked from completed_private, failed from queued.",
+  "states": [
+    "proposed",
+    "awaiting_approval",
+    "authorized",
+    "queued",
+    "running",
+    "paused_offline",
+    "output_ready",
+    "awaiting_private_review",
+    "completed_private",
+    "disclosure_pending",
+    "disclosed_to_named_destination",
+    "cancelled",
+    "expired",
+    "failed",
+    "security_blocked",
+    "stale_sources",
+    "revoked"
+  ],
+  "transitions": {
+    "proposed": [
+      "awaiting_approval",
+      "cancelled",
+      "expired"
+    ],
+    "awaiting_approval": [
+      "authorized",
+      "cancelled",
+      "expired",
+      "security_blocked",
+      "stale_sources"
+    ],
+    "authorized": [
+      "queued",
+      "revoked",
+      "expired",
+      "cancelled",
+      "security_blocked",
+      "stale_sources"
+    ],
+    "queued": [
+      "running",
+      "cancelled",
+      "expired",
+      "revoked",
+      "security_blocked",
+      "stale_sources",
+      "failed"
+    ],
+    "running": [
+      "paused_offline",
+      "output_ready",
+      "cancelled",
+      "failed",
+      "revoked",
+      "security_blocked",
+      "stale_sources"
+    ],
+    "paused_offline": [
+      "queued",
+      "revoked",
+      "expired",
+      "cancelled",
+      "security_blocked"
+    ],
+    "output_ready": [
+      "awaiting_private_review",
+      "stale_sources",
+      "revoked",
+      "cancelled"
+    ],
+    "awaiting_private_review": [
+      "completed_private",
+      "stale_sources",
+      "revoked",
+      "cancelled"
+    ],
+    "completed_private": [
+      "disclosure_pending",
+      "stale_sources",
+      "cancelled",
+      "revoked"
+    ],
+    "disclosure_pending": [
+      "disclosed_to_named_destination",
+      "cancelled",
+      "expired",
+      "stale_sources",
+      "revoked"
+    ],
+    "disclosed_to_named_destination": [],
+    "cancelled": [],
+    "expired": [],
+    "failed": [],
+    "security_blocked": [],
+    "stale_sources": [],
+    "revoked": []
+  },
+  "invariants": [
+    "A proposal cannot access plaintext",
+    "Task execution grant does not imply permission to disclose or send",
+    "Task completion is not attorney approval or representation",
+    "Revoked/expired grant blocks future decryption checkpoints",
+    "Every disclosure requires independent exact-recipient/content approval"
+  ]
+}

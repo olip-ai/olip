@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/8.0-proposed/schemas/disclosure-authorization.schema.json",
+  "title": "disclosure-authorization",
+  "description": "A human's authorization binding one recipient, audience, purpose, exact fields and a keyed content commitment, with expiry.",
+  "type": "object",
+  "properties": {
+    "profile": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/profile"
+    },
+    "authorization_id": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/authorization_id"
+    },
+    "policy_id": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/policy_id"
+    },
+    "policy_version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "actor": {
+      "type": "object",
+      "properties": {
+        "actor_ref": {
+          "type": "string",
+          "maxLength": 48,
+          "pattern": "^act_[A-Za-z0-9_-]{22,43}$"
+        },
+        "actor_kind": {
+          "const": "human"
+        },
+        "auth_context": {
+          "enum": [
+            "user_presence_verified",
+            "signed_in_session"
+          ]
+        }
+      },
+      "required": [
+        "actor_ref",
+        "actor_kind",
+        "auth_context"
+      ],
+      "additionalProperties": false
+    },
+    "recipient_id": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/party_id"
+    },
+    "audience": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/party_id"
+    },
+    "purpose": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/purpose"
+    },
+    "content_commitment": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/commitment"
+    },
+    "field_paths": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 80,
+        "pattern": "^[a-z][a-z0-9_.\\[\\]]{0,79}$"
+      },
+      "minItems": 1,
+      "maxItems": 64,
+      "uniqueItems": true
+    },
+    "nonce": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/nonce"
+    },
+    "issued_at": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/time"
+    },
+    "expires_at": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/time"
+    }
+  },
+  "required": [
+    "profile",
+    "authorization_id",
+    "policy_id",
+    "policy_version",
+    "actor",
+    "recipient_id",
+    "audience",
+    "purpose",
+    "content_commitment",
+    "field_paths",
+    "nonce",
+    "issued_at",
+    "expires_at"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/8.0-proposed/schemas/policy-status.schema.json",
+  "title": "policy-status",
+  "description": "Current state of a policy version.",
+  "type": "object",
+  "properties": {
+    "olip_version": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/olip_version"
+    },
+    "policy_id": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/policy_id"
+    },
+    "policy_version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "policy_hash": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/digest"
+    },
+    "state": {
+      "enum": [
+        "active",
+        "expired",
+        "revoked"
+      ]
+    },
+    "expires_at": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/time"
+    }
+  },
+  "required": [
+    "olip_version",
+    "policy_id",
+    "policy_version",
+    "policy_hash",
+    "state",
+    "expires_at"
+  ],
+  "additionalProperties": false
+}

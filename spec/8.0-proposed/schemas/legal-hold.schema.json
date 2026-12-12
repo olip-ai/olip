@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/8.0-proposed/schemas/legal-hold.schema.json",
+  "title": "legal-hold",
+  "description": "Legal hold record. Tracked separately from policy; an unknown hold blocks automatic destruction and never allows disclosure.",
+  "type": "object",
+  "properties": {
+    "profile": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/profile"
+    },
+    "hold_id": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/hold_id"
+    },
+    "policy_id": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/policy_id"
+    },
+    "state": {
+      "enum": [
+        "active",
+        "released",
+        "unknown_pending_review"
+      ]
+    },
+    "basis": {
+      "enum": [
+        "litigation_reasonably_anticipated",
+        "court_order",
+        "regulatory_request",
+        "unknown"
+      ]
+    },
+    "set_by_role": {
+      "enum": [
+        "firm_counsel",
+        "records_officer"
+      ]
+    },
+    "review_due_at": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/time"
+    },
+    "set_at": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/time"
+    },
+    "access_roles": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "firm_counsel",
+          "records_officer"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 2,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "profile",
+    "hold_id",
+    "policy_id",
+    "state",
+    "basis",
+    "set_by_role",
+    "review_due_at",
+    "set_at",
+    "access_roles"
+  ],
+  "additionalProperties": false
+}

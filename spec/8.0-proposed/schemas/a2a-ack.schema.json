@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/8.0-proposed/schemas/a2a-ack.schema.json",
+  "title": "a2a-ack",
+  "description": "Signed acknowledgement by an A2A receiver that it accepts the LDPP profile for this policy hash.",
+  "type": "object",
+  "properties": {
+    "olip_version": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/olip_version"
+    },
+    "extension": {
+      "const": "https://olip.ai/spec/8.0-proposed/a2a/ldpp"
+    },
+    "profile": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/profile"
+    },
+    "policy_hash": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/digest"
+    },
+    "accepted": {
+      "type": "boolean"
+    },
+    "receiver": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/party_id"
+    },
+    "nonce": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/nonce"
+    },
+    "issued_at": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/time"
+    },
+    "signature": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/signature"
+    }
+  },
+  "required": [
+    "olip_version",
+    "extension",
+    "profile",
+    "policy_hash",
+    "accepted",
+    "receiver",
+    "nonce",
+    "issued_at",
+    "signature"
+  ],
+  "additionalProperties": false
+}

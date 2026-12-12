@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:olip:spec:6.0-proposed:schema:signature-evidence",
+  "title": "SignatureEvidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "alg",
+    "kid",
+    "signature_base64url"
+  ],
+  "properties": {
+    "alg": {
+      "type": "string",
+      "enum": [
+        "EdDSA",
+        "ES256"
+      ]
+    },
+    "kid": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 128
+    },
+    "signature_base64url": {
+      "type": "string",
+      "minLength": 32,
+      "maxLength": 512
+    }
+  }
+}

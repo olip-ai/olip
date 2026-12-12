@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/8.0-proposed/schemas/policy-activation-input.schema.json",
+  "title": "policy-activation-input",
+  "description": "Request to activate a policy. Training and secondary use cannot be requested.",
+  "type": "object",
+  "properties": {
+    "data_classification": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/classification"
+    },
+    "purposes": {
+      "type": "array",
+      "items": {
+        "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/purpose"
+      },
+      "minItems": 1,
+      "maxItems": 8,
+      "uniqueItems": true
+    },
+    "processing_mode": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/processing_mode"
+    },
+    "allowed_processor_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/party_id"
+      },
+      "minItems": 0,
+      "maxItems": 16,
+      "uniqueItems": true
+    },
+    "allowed_recipient_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/party_id"
+      },
+      "minItems": 0,
+      "maxItems": 32,
+      "uniqueItems": true
+    },
+    "retention_policy_id": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/retention_policy_id"
+    },
+    "external_search": {
+      "enum": [
+        "public_only",
+        "none"
+      ]
+    },
+    "ttl_seconds": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 86400
+    }
+  },
+  "required": [
+    "data_classification",
+    "purposes",
+    "processing_mode",
+    "retention_policy_id",
+    "ttl_seconds"
+  ],
+  "additionalProperties": false
+}

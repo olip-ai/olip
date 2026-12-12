@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/7.0-proposed/schemas/assistant-link-input.schema.json",
+  "title": "assistant-link-input",
+  "type": "object",
+  "properties": {
+    "link_code": {
+      "type": "string",
+      "maxLength": 800,
+      "pattern": "^al1\\.[A-Za-z0-9_-]{20,600}\\.[A-Za-z0-9_-]{43}$"
+    }
+  },
+  "required": [
+    "link_code"
+  ],
+  "additionalProperties": false
+}

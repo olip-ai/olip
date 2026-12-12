@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/7.0-proposed/schemas/draft-input.schema.json",
+  "title": "draft-input",
+  "type": "object",
+  "properties": {
+    "payer_id": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/id"
+    },
+    "payee_binding_id": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/id"
+    },
+    "matter_ref": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/id"
+    },
+    "purpose": {
+      "type": "string",
+      "maxLength": 40
+    },
+    "classification": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/classification"
+    },
+    "currency": {
+      "type": "string",
+      "maxLength": 3
+    },
+    "line_items": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "unit_amount_minor": {
+            "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/positive_minor"
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "description",
+          "unit_amount_minor",
+          "quantity"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "discount_minor": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/minor"
+    },
+    "tax_minor": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/minor"
+    },
+    "jurisdiction": {
+      "type": "string",
+      "maxLength": 8
+    },
+    "cancellation_terms": {
+      "type": "string",
+      "maxLength": 400
+    },
+    "refund_policy_ref": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "expires_in_hours": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 720
+    },
+    "invoice_details": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "allowed_provider": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/provider"
+    },
+    "subtotal_minor": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/minor"
+    },
+    "total_minor": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/positive_minor"
+    }
+  },
+  "required": [
+    "payer_id",
+    "payee_binding_id",
+    "purpose",
+    "classification",
+    "currency",
+    "line_items",
+    "jurisdiction",
+    "cancellation_terms",
+    "refund_policy_ref"
+  ],
+  "additionalProperties": false
+}

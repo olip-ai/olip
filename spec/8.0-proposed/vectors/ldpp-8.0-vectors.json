@@ -1,0 +1,176 @@
+{
+  "description": "OLIP 8.0 LDPP (proposed) golden vectors. Fictional key derived as SHA-256('olip-8.0 fictional test key: ' + key_label) used as the Ed25519 seed. Public by design; never use for anything real.",
+  "key_label": "ldpp-vector-issuer",
+  "key_window": {
+    "not_before": "2026-11-01T00:00:00Z",
+    "not_after": "2027-11-01T00:00:00Z"
+  },
+  "public_jwk": {
+    "kty": "OKP",
+    "crv": "Ed25519",
+    "x": "iD7EvnfaiS83Eu41sdepNeyw0dhL-TC_Zzc5KEjxl-0",
+    "kid": "kid_v8_cc88ab2c1558",
+    "alg": "EdDSA",
+    "use": "sig",
+    "key_ops": [
+      "verify"
+    ],
+    "olip_key_purpose": "ldpp_receipts",
+    "not_before": "2026-11-01T00:00:00Z",
+    "not_after": "2027-11-01T00:00:00Z"
+  },
+  "policy": {
+    "object": {
+      "profile": "olip.ldpp/1.0.0",
+      "policy_id": "pol_Ex1Ex1Ex1Ex1Ex1Ex1Ex1Ex1",
+      "policy_version": 1,
+      "data_classification": "CONFIDENTIAL",
+      "purposes": [
+        "legal_intake",
+        "consultation"
+      ],
+      "training_permitted": false,
+      "secondary_use_permitted": false,
+      "human_review": "prohibited_except_authorized_legal_or_security_exception",
+      "processing_mode": "local_only",
+      "allowed_processor_ids": [],
+      "allowed_recipient_ids": [
+        "firm.example-law"
+      ],
+      "retention_policy_id": "rp_Ex2Ex2Ex2Ex2Ex2Ex2Ex2Ex2",
+      "content_logging": false,
+      "external_search": "public_only",
+      "legal_hold": "unknown",
+      "court_order_refs": [],
+      "issued_at": "2026-11-25T16:00:00Z",
+      "expires_at": "2026-11-25T17:00:00Z"
+    },
+    "canonical": "{\"allowed_processor_ids\":[],\"allowed_recipient_ids\":[\"firm.example-law\"],\"content_logging\":false,\"court_order_refs\":[],\"data_classification\":\"CONFIDENTIAL\",\"expires_at\":\"2026-11-25T17:00:00Z\",\"external_search\":\"public_only\",\"human_review\":\"prohibited_except_authorized_legal_or_security_exception\",\"issued_at\":\"2026-11-25T16:00:00Z\",\"legal_hold\":\"unknown\",\"policy_id\":\"pol_Ex1Ex1Ex1Ex1Ex1Ex1Ex1Ex1\",\"policy_version\":1,\"processing_mode\":\"local_only\",\"profile\":\"olip.ldpp/1.0.0\",\"purposes\":[\"legal_intake\",\"consultation\"],\"retention_policy_id\":\"rp_Ex2Ex2Ex2Ex2Ex2Ex2Ex2Ex2\",\"secondary_use_permitted\":false,\"training_permitted\":false}",
+    "sha256": "sha256:393e7b24b0de9795ec88caf0b867e4f9993861ff4c13f33f193736f8dcb2e4e9"
+  },
+  "cases": [
+    {
+      "canonical": "{\"action\":\"policy_activate\",\"audience\":\"tenant.alpha\",\"domain\":\"olip.ldpp/1.0.0/privacy-receipt\",\"issued_at\":\"2026-11-25T16:05:00Z\",\"issuer\":\"ldpp.issuer.example\",\"key_id\":\"kid_v8_cc88ab2c1558\",\"nonce\":\"N1N1N1N1N1N1N1N1N1N1N1N1\",\"olip_version\":\"8.0\",\"outcome\":\"activated\",\"policy\":{\"policy_hash\":\"sha256:393e7b24b0de9795ec88caf0b867e4f9993861ff4c13f33f193736f8dcb2e4e9\",\"policy_id\":\"pol_Ex1Ex1Ex1Ex1Ex1Ex1Ex1Ex1\",\"policy_version\":1},\"profile\":\"olip.ldpp/1.0.0\",\"receipt_id\":\"rcp_R1R1R1R1R1R1R1R1R1R1R1R1\",\"receipt_type\":\"privacy_policy_activated\",\"session_ref\":\"ses_S1S1S1S1S1S1S1S1S1S1S1S1\",\"statement\":\"This receipt records the issuer's own policy decision and the state it observed. It is not proof of what any other party, including an AI provider, does with data.\"}",
+      "sha256": "sha256:7d3601aadb441af929174387ca172ec40aca52386792734d569b93d735b2ef81",
+      "signed": {
+        "olip_version": "8.0",
+        "profile": "olip.ldpp/1.0.0",
+        "domain": "olip.ldpp/1.0.0/privacy-receipt",
+        "receipt_id": "rcp_R1R1R1R1R1R1R1R1R1R1R1R1",
+        "receipt_type": "privacy_policy_activated",
+        "issuer": "ldpp.issuer.example",
+        "audience": "tenant.alpha",
+        "session_ref": "ses_S1S1S1S1S1S1S1S1S1S1S1S1",
+        "policy": {
+          "policy_id": "pol_Ex1Ex1Ex1Ex1Ex1Ex1Ex1Ex1",
+          "policy_version": 1,
+          "policy_hash": "sha256:393e7b24b0de9795ec88caf0b867e4f9993861ff4c13f33f193736f8dcb2e4e9"
+        },
+        "action": "policy_activate",
+        "outcome": "activated",
+        "issued_at": "2026-11-25T16:05:00Z",
+        "nonce": "N1N1N1N1N1N1N1N1N1N1N1N1",
+        "key_id": "kid_v8_cc88ab2c1558",
+        "statement": "This receipt records the issuer's own policy decision and the state it observed. It is not proof of what any other party, including an AI provider, does with data.",
+        "signature": {
+          "alg": "EdDSA",
+          "kid": "kid_v8_cc88ab2c1558",
+          "value": "5KQy6Save-NRQJ_Hzp3WZu9YLbkHC22-n-PZwy1ixrKvuaQ3TghMku4DsEHs7gyIQ-MW0GT-ZVIPuUuFB8NRDA"
+        }
+      }
+    },
+    {
+      "canonical": "{\"action\":\"external_inference\",\"audience\":\"tenant.alpha\",\"domain\":\"olip.ldpp/1.0.0/privacy-receipt\",\"error_code\":\"PROCESSOR_UNVERIFIED\",\"issued_at\":\"2026-11-25T16:05:00Z\",\"issuer\":\"ldpp.issuer.example\",\"key_id\":\"kid_v8_cc88ab2c1558\",\"nonce\":\"N2N2N2N2N2N2N2N2N2N2N2N2\",\"olip_version\":\"8.0\",\"outcome\":\"denied\",\"policy\":{\"policy_hash\":\"sha256:393e7b24b0de9795ec88caf0b867e4f9993861ff4c13f33f193736f8dcb2e4e9\",\"policy_id\":\"pol_Ex1Ex1Ex1Ex1Ex1Ex1Ex1Ex1\",\"policy_version\":1},\"profile\":\"olip.ldpp/1.0.0\",\"receipt_id\":\"rcp_R2R2R2R2R2R2R2R2R2R2R2R2\",\"receipt_type\":\"processing_denied\",\"session_ref\":\"ses_S1S1S1S1S1S1S1S1S1S1S1S1\",\"statement\":\"This receipt records the issuer's own policy decision and the state it observed. It is not proof of what any other party, including an AI provider, does with data.\"}",
+      "sha256": "sha256:99b20c062dfa2c40be8c60577bb60496ecc548beb817f746a53ce662770000cd",
+      "signed": {
+        "olip_version": "8.0",
+        "profile": "olip.ldpp/1.0.0",
+        "domain": "olip.ldpp/1.0.0/privacy-receipt",
+        "receipt_id": "rcp_R2R2R2R2R2R2R2R2R2R2R2R2",
+        "receipt_type": "processing_denied",
+        "issuer": "ldpp.issuer.example",
+        "audience": "tenant.alpha",
+        "session_ref": "ses_S1S1S1S1S1S1S1S1S1S1S1S1",
+        "policy": {
+          "policy_id": "pol_Ex1Ex1Ex1Ex1Ex1Ex1Ex1Ex1",
+          "policy_version": 1,
+          "policy_hash": "sha256:393e7b24b0de9795ec88caf0b867e4f9993861ff4c13f33f193736f8dcb2e4e9"
+        },
+        "action": "external_inference",
+        "outcome": "denied",
+        "issued_at": "2026-11-25T16:05:00Z",
+        "nonce": "N2N2N2N2N2N2N2N2N2N2N2N2",
+        "key_id": "kid_v8_cc88ab2c1558",
+        "statement": "This receipt records the issuer's own policy decision and the state it observed. It is not proof of what any other party, including an AI provider, does with data.",
+        "error_code": "PROCESSOR_UNVERIFIED",
+        "signature": {
+          "alg": "EdDSA",
+          "kid": "kid_v8_cc88ab2c1558",
+          "value": "muN9fhWhwhegqlNBwi8BIhk22p01KCZAPcCP9Jjt3kkjkAMw5eGog0nDn5-8OBD2OZ7MMg3m_kVcr9Uzx3HUAg"
+        }
+      }
+    },
+    {
+      "canonical": "{\"action\":\"disclosure\",\"audience\":\"tenant.alpha\",\"content_commitment\":\"hmac-sha256:abababababababababababababababababababababababababababababababab\",\"domain\":\"olip.ldpp/1.0.0/privacy-receipt\",\"issued_at\":\"2026-11-25T16:05:00Z\",\"issuer\":\"ldpp.issuer.example\",\"key_id\":\"kid_v8_cc88ab2c1558\",\"nonce\":\"N3N3N3N3N3N3N3N3N3N3N3N3\",\"olip_version\":\"8.0\",\"outcome\":\"completed\",\"policy\":{\"policy_hash\":\"sha256:393e7b24b0de9795ec88caf0b867e4f9993861ff4c13f33f193736f8dcb2e4e9\",\"policy_id\":\"pol_Ex1Ex1Ex1Ex1Ex1Ex1Ex1Ex1\",\"policy_version\":1},\"profile\":\"olip.ldpp/1.0.0\",\"receipt_id\":\"rcp_R3R3R3R3R3R3R3R3R3R3R3R3\",\"receipt_type\":\"disclosure_completed\",\"recipient_id\":\"firm.example-law\",\"session_ref\":\"ses_S1S1S1S1S1S1S1S1S1S1S1S1\",\"statement\":\"This receipt records the issuer's own policy decision and the state it observed. It is not proof of what any other party, including an AI provider, does with data.\"}",
+      "sha256": "sha256:215e318481ffb8e462c023736b54c5494e8aa2fcbb92c3b4a3b848ab70dca753",
+      "signed": {
+        "olip_version": "8.0",
+        "profile": "olip.ldpp/1.0.0",
+        "domain": "olip.ldpp/1.0.0/privacy-receipt",
+        "receipt_id": "rcp_R3R3R3R3R3R3R3R3R3R3R3R3",
+        "receipt_type": "disclosure_completed",
+        "issuer": "ldpp.issuer.example",
+        "audience": "tenant.alpha",
+        "session_ref": "ses_S1S1S1S1S1S1S1S1S1S1S1S1",
+        "policy": {
+          "policy_id": "pol_Ex1Ex1Ex1Ex1Ex1Ex1Ex1Ex1",
+          "policy_version": 1,
+          "policy_hash": "sha256:393e7b24b0de9795ec88caf0b867e4f9993861ff4c13f33f193736f8dcb2e4e9"
+        },
+        "action": "disclosure",
+        "outcome": "completed",
+        "issued_at": "2026-11-25T16:05:00Z",
+        "nonce": "N3N3N3N3N3N3N3N3N3N3N3N3",
+        "key_id": "kid_v8_cc88ab2c1558",
+        "statement": "This receipt records the issuer's own policy decision and the state it observed. It is not proof of what any other party, including an AI provider, does with data.",
+        "recipient_id": "firm.example-law",
+        "content_commitment": "hmac-sha256:abababababababababababababababababababababababababababababababab",
+        "signature": {
+          "alg": "EdDSA",
+          "kid": "kid_v8_cc88ab2c1558",
+          "value": "iF2DJo6LEa6rLAg1qb6kD67YT3el9akw1yDXtIk6TF73rUzK9CGz99WrsgjcQTHffV2GgGG4iKM-nk0nAkKPCg"
+        }
+      }
+    },
+    {
+      "canonical": "{\"action\":\"retention_destroy\",\"audience\":\"tenant.alpha\",\"domain\":\"olip.ldpp/1.0.0/privacy-receipt\",\"issued_at\":\"2026-11-25T16:05:00Z\",\"issuer\":\"ldpp.issuer.example\",\"key_id\":\"kid_v8_cc88ab2c1558\",\"nonce\":\"N4N4N4N4N4N4N4N4N4N4N4N4\",\"olip_version\":\"8.0\",\"outcome\":\"destroyed\",\"policy\":{\"policy_hash\":\"sha256:393e7b24b0de9795ec88caf0b867e4f9993861ff4c13f33f193736f8dcb2e4e9\",\"policy_id\":\"pol_Ex1Ex1Ex1Ex1Ex1Ex1Ex1Ex1\",\"policy_version\":1},\"profile\":\"olip.ldpp/1.0.0\",\"receipt_id\":\"rcp_R4R4R4R4R4R4R4R4R4R4R4R4\",\"receipt_type\":\"retention_action_completed\",\"session_ref\":\"ses_S1S1S1S1S1S1S1S1S1S1S1S1\",\"statement\":\"This receipt records the issuer's own policy decision and the state it observed. It is not proof of what any other party, including an AI provider, does with data.\"}",
+      "sha256": "sha256:7e2181d95f538424bde12d5231f9716abc23f012123b798e7b95662396e51e53",
+      "signed": {
+        "olip_version": "8.0",
+        "profile": "olip.ldpp/1.0.0",
+        "domain": "olip.ldpp/1.0.0/privacy-receipt",
+        "receipt_id": "rcp_R4R4R4R4R4R4R4R4R4R4R4R4",
+        "receipt_type": "retention_action_completed",
+        "issuer": "ldpp.issuer.example",
+        "audience": "tenant.alpha",
+        "session_ref": "ses_S1S1S1S1S1S1S1S1S1S1S1S1",
+        "policy": {
+          "policy_id": "pol_Ex1Ex1Ex1Ex1Ex1Ex1Ex1Ex1",
+          "policy_version": 1,
+          "policy_hash": "sha256:393e7b24b0de9795ec88caf0b867e4f9993861ff4c13f33f193736f8dcb2e4e9"
+        },
+        "action": "retention_destroy",
+        "outcome": "destroyed",
+        "issued_at": "2026-11-25T16:05:00Z",
+        "nonce": "N4N4N4N4N4N4N4N4N4N4N4N4",
+        "key_id": "kid_v8_cc88ab2c1558",
+        "statement": "This receipt records the issuer's own policy decision and the state it observed. It is not proof of what any other party, including an AI provider, does with data.",
+        "signature": {
+          "alg": "EdDSA",
+          "kid": "kid_v8_cc88ab2c1558",
+          "value": "qJML6h4CkGLC_ZjUFciE87qyQEoDVthLTJjp-ttWKqL3m0Fz_kaleND7WbBr-9842J_ZZxk7wdJJ3arbhduTAw"
+        }
+      }
+    }
+  ]
+}

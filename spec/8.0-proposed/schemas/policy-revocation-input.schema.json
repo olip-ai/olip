@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/8.0-proposed/schemas/policy-revocation-input.schema.json",
+  "title": "policy-revocation-input",
+  "description": "Request to revoke a policy version.",
+  "type": "object",
+  "properties": {
+    "policy_id": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/policy_id"
+    },
+    "policy_version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    }
+  },
+  "required": [
+    "policy_id",
+    "policy_version"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:olip:spec:6.0-proposed:schema:task-event",
+  "title": "TaskEvent",
+  "description": "Append-only, hash-chained, server-signed task event. Carries reason codes only: no names, filenames, text or content hashes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "task_id",
+    "task_sequence",
+    "event_type",
+    "from_state",
+    "to_state",
+    "actor_type",
+    "safe_reason",
+    "policy_version",
+    "prev_event_digest",
+    "created_at",
+    "event_digest",
+    "signature_evidence"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "pattern": "^[a-z][A-Za-z0-9_-]{4,100}$"
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^[a-z][A-Za-z0-9_-]{4,100}$"
+    },
+    "task_sequence": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "event_type": {
+      "type": "string",
+      "maxLength": 64
+    },
+    "from_state": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "to_state": {
+      "type": "string"
+    },
+    "actor_type": {
+      "enum": [
+        "plugin",
+        "secure_client",
+        "firm_secure_client",
+        "control_plane"
+      ]
+    },
+    "safe_reason": {
+      "type": "string",
+      "pattern": "^[a-z_]{2,64}$"
+    },
+    "policy_version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "prev_event_digest": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "event_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "signature_evidence": {
+      "$ref": "urn:olip:spec:6.0-proposed:schema:signature-evidence"
+    }
+  }
+}

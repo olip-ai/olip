@@ -1,0 +1,3334 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "OLIP 7.0 Verified Legal Payments (proposed)",
+    "version": "7.0.0-proposed.1",
+    "description": "Proposed profile olip-verified-payments/7 (wire 7.0). Fictional data only. Not an adopted standard and not independently reviewed. Payment never confirms a consultation or representation. All payment switches are off by default.",
+    "license": {
+      "name": "See LICENSE_AND_PATENT_NOTE.md",
+      "url": "https://olip.ai"
+    }
+  },
+  "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
+  "servers": [
+    {
+      "url": "https://pay.example.test",
+      "description": "Fictional sandbox host"
+    }
+  ],
+  "paths": {
+    "/olip/v7/capabilities": {
+      "get": {
+        "operationId": "getCapabilities",
+        "summary": "Profile discovery",
+        "description": "Allowed actor: public. Side effect: none.",
+        "security": [],
+        "x-olip-actor": "public",
+        "x-olip-side-effect": "none",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/capabilities"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed OLIP error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/.well-known/olip-payments.json": {
+      "get": {
+        "operationId": "getWellKnown",
+        "summary": "Separately versioned discovery document",
+        "description": "Allowed actor: public. Side effect: none.",
+        "security": [],
+        "x-olip-actor": "public",
+        "x-olip-side-effect": "none",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/capabilities"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed OLIP error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v7/keys": {
+      "get": {
+        "operationId": "getRelayKeys",
+        "summary": "Relay (host) verification keys for attestations, journal and receipts",
+        "description": "Allowed actor: public. Side effect: none.",
+        "security": [],
+        "x-olip-actor": "public",
+        "x-olip-side-effect": "none",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed OLIP error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v7/firms/{firmId}/keys": {
+      "get": {
+        "operationId": "getFirmKeys",
+        "summary": "A firm's published payment-statement keys with revocations",
+        "description": "Allowed actor: public. Side effect: none.",
+        "security": [],
+        "x-olip-actor": "public",
+        "x-olip-side-effect": "none",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed OLIP error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "firmId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_\\-]{1,120}$"
+            }
+          }
+        ]
+      }
+    },
+    "/olip/v7/firms/{firmId}/payee": {
+      "get": {
+        "operationId": "getPayee",
+        "summary": "Firm payee binding summary",
+        "description": "Allowed actor: client/firm/agent (redacted). Side effect: none.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-olip-actor": "client/firm/agent (redacted)",
+        "x-olip-side-effect": "none",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/payee-summary"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed OLIP error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "firmId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_\\-]{1,120}$"
+            }
+          }
+        ]
+      }
+    },
+    "/olip/v7/firms/{firmId}/payee-bindings": {
+      "post": {
+        "operationId": "proposeBinding",
+        "summary": "Propose a payee binding (verifies the processor account)",
+        "description": "Allowed actor: firm_admin. Side effect: new proposed binding.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-olip-actor": "firm_admin",
+        "x-olip-side-effect": "new proposed binding",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed OLIP error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "firmId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_\\-]{1,120}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v7/payee-bindings/{bindingId}/approve": {
+      "post": {
+        "operationId": "approveBinding",
+        "summary": "Second person approves; firm-signed binding",
+        "description": "Allowed actor: second firm_admin. Side effect: binding active.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-olip-actor": "second firm_admin",
+        "x-olip-side-effect": "binding active",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed OLIP error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "bindingId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_\\-]{1,120}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/firm-payee-binding"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v7/payee-bindings/{bindingId}/revoke": {
+      "post": {
+        "operationId": "revokeBinding",
+        "summary": "Signed revocation",
+        "description": "Allowed actor: firm_admin. Side effect: binding revoked.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-olip-actor": "firm_admin",
+        "x-olip-side-effect": "binding revoked",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed OLIP error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "bindingId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_\\-]{1,120}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v7/firms/{firmId}/payment-requests": {
+      "post": {
+        "operationId": "createDraft",
+        "summary": "Create draft invoice",
+        "description": "Allowed actor: firm billing role. Side effect: new draft.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-olip-actor": "firm billing role",
+        "x-olip-side-effect": "new draft",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed OLIP error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "firmId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_\\-]{1,120}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/draft-input"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v7/payment-requests/{id}/revisions": {
+      "post": {
+        "operationId": "reviseDraft",
+        "summary": "New draft revision",
+        "description": "Allowed actor: firm billing role. Side effect: new draft revision.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-olip-actor": "firm billing role",
+        "x-olip-side-effect": "new draft revision",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed OLIP error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_\\-]{1,120}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/draft-input"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v7/payment-requests/{id}/publish": {
+      "post": {
+        "operationId": "publish",
+        "summary": "Publish a firm-signed revision",
+        "description": "Allowed actor: authorized firm signer (billing_issuer). Side effect: firm signature recorded; older approvals revoked.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-olip-actor": "authorized firm signer (billing_issuer)",
+        "x-olip-side-effect": "firm signature recorded; older approvals revoked",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed OLIP error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_\\-]{1,120}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/legal-payment-request"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v7/payment-requests/{id}/withdraw": {
+      "post": {
+        "operationId": "withdraw",
+        "summary": "Withdraw a request",
+        "description": "Allowed actor: billing_issuer. Side effect: withdrawn.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-olip-actor": "billing_issuer",
+        "x-olip-side-effect": "withdrawn",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed OLIP error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_\\-]{1,120}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v7/payment-requests/{id}/summary": {
+      "get": {
+        "operationId": "getSummary",
+        "summary": "Minimum-necessary redacted request",
+        "description": "Allowed actor: authorized client/agent. Side effect: none.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-olip-actor": "authorized client/agent",
+        "x-olip-side-effect": "none",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/request-summary"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed OLIP error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_\\-]{1,120}$"
+            }
+          }
+        ]
+      }
+    },
+    "/olip/v7/payment-requests/{id}/status": {
+      "get": {
+        "operationId": "getStatus",
+        "summary": "Payment status metadata",
+        "description": "Allowed actor: scoped client/firm/agent. Side effect: none.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-olip-actor": "scoped client/firm/agent",
+        "x-olip-side-effect": "none",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/payment-status"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed OLIP error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_\\-]{1,120}$"
+            }
+          }
+        ]
+      }
+    },
+    "/olip/v7/payments/{id}/receipt-summary": {
+      "get": {
+        "operationId": "getReceiptSummary",
+        "summary": "Receipt metadata",
+        "description": "Allowed actor: scoped client/firm/agent. Side effect: none.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-olip-actor": "scoped client/firm/agent",
+        "x-olip-side-effect": "none",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed OLIP error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_\\-]{1,120}$"
+            }
+          }
+        ]
+      }
+    },
+    "/olip/v7/payments/{id}/refund-previews": {
+      "post": {
+        "operationId": "refundPreview",
+        "summary": "Refund preview",
+        "description": "Allowed actor: firm refund_requester/approver. Side effect: refund intent previewed (no money moves).",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-olip-actor": "firm refund_requester/approver",
+        "x-olip-side-effect": "refund intent previewed (no money moves)",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed OLIP error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_\\-]{1,120}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/refund-preview-input"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v7/refund-previews/{id}/execute": {
+      "post": {
+        "operationId": "refundExecute",
+        "summary": "Approve and execute refund at the processor",
+        "description": "Allowed actor: firm refund_approver. Side effect: processor refund.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-olip-actor": "firm refund_approver",
+        "x-olip-side-effect": "processor refund",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed OLIP error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_\\-]{1,120}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v7/firms/{firmId}/evidence-export": {
+      "get": {
+        "operationId": "evidenceExport",
+        "summary": "Signed journal export",
+        "description": "Allowed actor: firm finance_viewer. Side effect: none.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-olip-actor": "firm finance_viewer",
+        "x-olip-side-effect": "none",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed OLIP error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "firmId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_\\-]{1,120}$"
+            }
+          }
+        ]
+      }
+    },
+    "/olip/v7/admin/reconcile": {
+      "post": {
+        "operationId": "reconcile",
+        "summary": "Poll the provider for open or unclear attempts",
+        "description": "Allowed actor: service (pay:reconcile). Side effect: provider fetch and journal.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-olip-actor": "service (pay:reconcile)",
+        "x-olip-side-effect": "provider fetch and journal",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed OLIP error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v7/client/sessions": {
+      "post": {
+        "operationId": "createClientSession",
+        "summary": "Exchange a one-use sign-in token for a session cookie",
+        "description": "Allowed actor: client browser. Side effect: session.",
+        "security": [],
+        "x-olip-actor": "client browser",
+        "x-olip-side-effect": "session",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed OLIP error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v7/payment-requests/{id}/review-data": {
+      "get": {
+        "operationId": "getReviewData",
+        "summary": "Exact signed revision for the review page, with a one-use nonce",
+        "description": "Allowed actor: client first-party session. Side effect: review nonce issued.",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "x-olip-actor": "client first-party session",
+        "x-olip-side-effect": "review nonce issued",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed OLIP error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_\\-]{1,120}$"
+            }
+          }
+        ]
+      }
+    },
+    "/olip/v7/payment-requests/{id}/approvals": {
+      "post": {
+        "operationId": "approve",
+        "summary": "Human approval of the exact revision",
+        "description": "Allowed actor: client first-party review session only. Side effect: approval.",
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ],
+        "x-olip-actor": "client first-party review session only",
+        "x-olip-side-effect": "approval",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/client-payment-approval"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed OLIP error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_\\-]{1,120}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/approval-input"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v7/approvals/{id}/checkout": {
+      "post": {
+        "operationId": "startCheckout",
+        "summary": "Create one provider-hosted checkout",
+        "description": "Allowed actor: client session (backend creates one session). Side effect: one provider session.",
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ],
+        "x-olip-actor": "client session (backend creates one session)",
+        "x-olip-side-effect": "one provider session",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/checkout-handoff"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed OLIP error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_\\-]{1,120}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v7/attempts/{id}/recover": {
+      "post": {
+        "operationId": "recoverAttempt",
+        "summary": "Finish an attempt whose provider call timed out (same idempotency key)",
+        "description": "Allowed actor: client session. Side effect: at most one provider session.",
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ],
+        "x-olip-actor": "client session",
+        "x-olip-side-effect": "at most one provider session",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed OLIP error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_\\-]{1,120}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v7/attempts/{id}/handoffs": {
+      "post": {
+        "operationId": "newHandoff",
+        "summary": "New one-use handoff for an open checkout",
+        "description": "Allowed actor: client session. Side effect: handoff.",
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ],
+        "x-olip-actor": "client session",
+        "x-olip-side-effect": "handoff",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/checkout-handoff"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed OLIP error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_\\-]{1,120}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v7/checkout-handoffs/{id}/redeem": {
+      "post": {
+        "operationId": "redeemHandoff",
+        "summary": "Single-use redirect to the provider page",
+        "description": "Allowed actor: authenticated client browser only. Side effect: single-use redirect.",
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ],
+        "x-olip-actor": "authenticated client browser only",
+        "x-olip-side-effect": "single-use redirect",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed OLIP error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_\\-]{1,120}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v7/attempts/by-ref/{ref}/status": {
+      "get": {
+        "operationId": "getStatusByRef",
+        "summary": "Status after returning from the provider (the return itself changes nothing)",
+        "description": "Allowed actor: client session. Side effect: none.",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "x-olip-actor": "client session",
+        "x-olip-side-effect": "none",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/payment-status"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed OLIP error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "ref",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_\\-]{1,120}$"
+            }
+          }
+        ]
+      }
+    },
+    "/olip/v7/payment-requests/{id}/document-access": {
+      "post": {
+        "operationId": "documentAccess",
+        "summary": "Short-lived access to the signed invoice",
+        "description": "Allowed actor: authorized client. Side effect: document access.",
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ],
+        "x-olip-actor": "authorized client",
+        "x-olip-side-effect": "document access",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed OLIP error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_\\-]{1,120}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v7/payments/{id}/receipt-access": {
+      "post": {
+        "operationId": "receiptAccess",
+        "summary": "Short-lived access to the full receipt",
+        "description": "Allowed actor: authenticated client. Side effect: protected access.",
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ],
+        "x-olip-actor": "authenticated client",
+        "x-olip-side-effect": "protected access",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed OLIP error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_\\-]{1,120}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v7/documents/open": {
+      "post": {
+        "operationId": "openDocument",
+        "summary": "Open a protected document (token in body, never in the URL)",
+        "description": "Allowed actor: authenticated client. Side effect: one-use.",
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfHeader": []
+          }
+        ],
+        "x-olip-actor": "authenticated client",
+        "x-olip-side-effect": "one-use",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed OLIP error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v7/client/export": {
+      "get": {
+        "operationId": "clientExport",
+        "summary": "Right of access: redacted export",
+        "description": "Allowed actor: authenticated client. Side effect: none.",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "x-olip-actor": "authenticated client",
+        "x-olip-side-effect": "none",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed OLIP error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v7/providers/stripe/webhook": {
+      "post": {
+        "operationId": "stripeWebhook",
+        "summary": "Stripe test-mode Connect events (separate from subscription webhooks)",
+        "description": "Allowed actor: Stripe signed webhook only. Side effect: evidence ingest.",
+        "security": [
+          {
+            "providerSignature": []
+          }
+        ],
+        "x-olip-actor": "Stripe signed webhook only",
+        "x-olip-side-effect": "evidence ingest",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed OLIP error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "Raw provider event. The signature is checked over the exact bytes."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v7/providers/mock/webhook": {
+      "post": {
+        "operationId": "mockWebhook",
+        "summary": "Deterministic mock provider events",
+        "description": "Allowed actor: mock provider signed webhook. Side effect: evidence ingest.",
+        "security": [
+          {
+            "providerSignature": []
+          }
+        ],
+        "x-olip-actor": "mock provider signed webhook",
+        "x-olip-side-effect": "evidence ingest",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed OLIP error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "Raw provider event. The signature is checked over the exact bytes."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v7/review/{id}": {
+      "get": {
+        "operationId": "reviewPage",
+        "summary": "Secure review page",
+        "description": "Allowed actor: public page (data needs a session). Side effect: none.",
+        "security": [],
+        "x-olip-actor": "public page (data needs a session)",
+        "x-olip-side-effect": "none",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed OLIP error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_\\-]{1,120}$"
+            }
+          }
+        ]
+      }
+    },
+    "/olip/v7/return/{ref}": {
+      "get": {
+        "operationId": "returnPage",
+        "summary": "Return from provider; shows verified status only",
+        "description": "Allowed actor: public page. Side effect: none.",
+        "security": [],
+        "x-olip-actor": "public page",
+        "x-olip-side-effect": "none",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Typed OLIP error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "ref",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_\\-]{1,120}$"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "common": {
+        "title": "common",
+        "$defs": {
+          "id": {
+            "type": "string",
+            "maxLength": 80,
+            "pattern": "^[A-Za-z0-9_.:\\-]{3,80}$"
+          },
+          "minor": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Integer minor currency units (cents for USD). Never a float."
+          },
+          "positive_minor": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "USD"
+            ],
+            "description": "ISO 4217. P0 accepts USD only."
+          },
+          "digest": {
+            "type": "string",
+            "maxLength": 71,
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "time": {
+            "type": "string",
+            "maxLength": 40,
+            "format": "date-time"
+          },
+          "olip_version": {
+            "const": "7.0"
+          },
+          "signature": {
+            "type": "object",
+            "properties": {
+              "alg": {
+                "const": "EdDSA"
+              },
+              "kid": {
+                "type": "string",
+                "maxLength": 80
+              },
+              "value": {
+                "type": "string",
+                "maxLength": 100,
+                "pattern": "^[A-Za-z0-9_-]{80,90}$"
+              }
+            },
+            "required": [
+              "alg",
+              "kid",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          "purpose": {
+            "enum": [
+              "consultation_fee",
+              "earned_invoice"
+            ]
+          },
+          "classification": {
+            "enum": [
+              "operating_eligible",
+              "advance_fee",
+              "client_expense_deposit",
+              "settlement",
+              "trust_related",
+              "unknown"
+            ]
+          },
+          "provider": {
+            "enum": [
+              "mock",
+              "stripe_test"
+            ]
+          },
+          "untrusted_list": {
+            "type": "object",
+            "properties": {
+              "untrusted_content": {
+                "const": true
+              },
+              "note": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "value": {
+                "type": "array",
+                "maxItems": 20,
+                "items": {
+                  "type": "string",
+                  "maxLength": 80
+                }
+              }
+            },
+            "required": [
+              "untrusted_content",
+              "note",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "error": {
+        "title": "error",
+        "type": "object",
+        "properties": {
+          "olip_version": {
+            "$ref": "#/components/schemas/common/$defs/olip_version"
+          },
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "maxLength": 60,
+                "pattern": "^OLIP_[A-Z0-9_]+$"
+              },
+              "message": {
+                "type": "string",
+                "maxLength": 240
+              },
+              "retryable": {
+                "type": "boolean"
+              },
+              "correlation_id": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "reason": {
+                "type": "string",
+                "maxLength": 48
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "retryable",
+              "correlation_id"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "olip_version",
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "firm-payee-binding": {
+        "title": "firm-payee-binding",
+        "type": "object",
+        "properties": {
+          "olip_version": {
+            "$ref": "#/components/schemas/common/$defs/olip_version"
+          },
+          "schema": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "binding_id": {
+            "$ref": "#/components/schemas/common/$defs/id"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "firm_id": {
+            "$ref": "#/components/schemas/common/$defs/id"
+          },
+          "legal_entity_id": {
+            "$ref": "#/components/schemas/common/$defs/id"
+          },
+          "jurisdiction": {
+            "type": "string",
+            "maxLength": 8
+          },
+          "display_name": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "processor": {
+            "$ref": "#/components/schemas/common/$defs/provider"
+          },
+          "processor_account_ref": {
+            "$ref": "#/components/schemas/common/$defs/id"
+          },
+          "account_role": {
+            "const": "firm_operating"
+          },
+          "ownership_verification_status": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "capability_verification_at": {
+            "$ref": "#/components/schemas/common/$defs/time"
+          },
+          "verified_at": {
+            "$ref": "#/components/schemas/common/$defs/time"
+          },
+          "expires_at": {
+            "$ref": "#/components/schemas/common/$defs/time"
+          },
+          "reviewed_by": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 2,
+            "items": {
+              "$ref": "#/components/schemas/common/$defs/id"
+            }
+          },
+          "policy_version": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "evidence_digest": {
+            "$ref": "#/components/schemas/common/$defs/digest"
+          },
+          "fictional": {
+            "type": "boolean"
+          },
+          "signature": {
+            "$ref": "#/components/schemas/common/$defs/signature"
+          }
+        },
+        "required": [
+          "olip_version",
+          "schema",
+          "binding_id",
+          "version",
+          "firm_id",
+          "legal_entity_id",
+          "jurisdiction",
+          "display_name",
+          "processor",
+          "processor_account_ref",
+          "account_role",
+          "ownership_verification_status",
+          "capability_verification_at",
+          "verified_at",
+          "expires_at",
+          "reviewed_by",
+          "policy_version",
+          "evidence_digest",
+          "fictional",
+          "signature"
+        ],
+        "additionalProperties": false
+      },
+      "legal-payment-request": {
+        "title": "legal-payment-request",
+        "type": "object",
+        "properties": {
+          "olip_version": {
+            "$ref": "#/components/schemas/common/$defs/olip_version"
+          },
+          "schema": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "payment_request_id": {
+            "$ref": "#/components/schemas/common/$defs/id"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "matter_id": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/common/$defs/id"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "firm_id": {
+            "$ref": "#/components/schemas/common/$defs/id"
+          },
+          "payee_binding_id": {
+            "$ref": "#/components/schemas/common/$defs/id"
+          },
+          "payee": {
+            "type": "object",
+            "properties": {
+              "display_name": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "legal_entity_id": {
+                "$ref": "#/components/schemas/common/$defs/id"
+              },
+              "processor_account_ref": {
+                "$ref": "#/components/schemas/common/$defs/id"
+              }
+            },
+            "required": [
+              "display_name",
+              "legal_entity_id",
+              "processor_account_ref"
+            ],
+            "additionalProperties": false
+          },
+          "payer_ref": {
+            "$ref": "#/components/schemas/common/$defs/id"
+          },
+          "issued_by": {
+            "$ref": "#/components/schemas/common/$defs/id"
+          },
+          "issued_at": {
+            "$ref": "#/components/schemas/common/$defs/time"
+          },
+          "expires_at": {
+            "$ref": "#/components/schemas/common/$defs/time"
+          },
+          "purpose": {
+            "$ref": "#/components/schemas/common/$defs/purpose"
+          },
+          "classification": {
+            "const": "operating_eligible"
+          },
+          "policy_version": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "currency": {
+            "$ref": "#/components/schemas/common/$defs/currency"
+          },
+          "line_items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "properties": {
+                "description": {
+                  "type": "string",
+                  "maxLength": 80,
+                  "minLength": 2
+                },
+                "unit_amount_minor": {
+                  "$ref": "#/components/schemas/common/$defs/positive_minor"
+                },
+                "quantity": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000
+                }
+              },
+              "required": [
+                "description",
+                "unit_amount_minor",
+                "quantity"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "subtotal_minor": {
+            "$ref": "#/components/schemas/common/$defs/minor"
+          },
+          "discount_minor": {
+            "$ref": "#/components/schemas/common/$defs/minor"
+          },
+          "tax_minor": {
+            "$ref": "#/components/schemas/common/$defs/minor"
+          },
+          "total_minor": {
+            "$ref": "#/components/schemas/common/$defs/positive_minor"
+          },
+          "terms": {
+            "type": "object",
+            "properties": {
+              "cancellation_terms": {
+                "type": "string",
+                "maxLength": 400
+              },
+              "refund_policy_ref": {
+                "type": "string",
+                "maxLength": 80
+              },
+              "consent_statement_version": {
+                "type": "string",
+                "maxLength": 40
+              }
+            },
+            "required": [
+              "cancellation_terms",
+              "refund_policy_ref",
+              "consent_statement_version"
+            ],
+            "additionalProperties": false
+          },
+          "terms_digest": {
+            "$ref": "#/components/schemas/common/$defs/digest"
+          },
+          "invoice_digest": {
+            "$ref": "#/components/schemas/common/$defs/digest"
+          },
+          "jurisdiction": {
+            "type": "string",
+            "maxLength": 8,
+            "pattern": "^US-[A-Z]{2}$"
+          },
+          "allowed_provider": {
+            "$ref": "#/components/schemas/common/$defs/provider"
+          },
+          "refund_policy_ref": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "engagement_independent": {
+            "const": true
+          },
+          "consultation_independent": {
+            "const": true
+          },
+          "fictional": {
+            "type": "boolean"
+          },
+          "signature": {
+            "$ref": "#/components/schemas/common/$defs/signature"
+          }
+        },
+        "required": [
+          "olip_version",
+          "schema",
+          "payment_request_id",
+          "revision",
+          "matter_id",
+          "firm_id",
+          "payee_binding_id",
+          "payee",
+          "payer_ref",
+          "issued_by",
+          "issued_at",
+          "expires_at",
+          "purpose",
+          "classification",
+          "policy_version",
+          "currency",
+          "line_items",
+          "subtotal_minor",
+          "discount_minor",
+          "tax_minor",
+          "total_minor",
+          "terms",
+          "terms_digest",
+          "invoice_digest",
+          "jurisdiction",
+          "allowed_provider",
+          "refund_policy_ref",
+          "engagement_independent",
+          "consultation_independent",
+          "fictional",
+          "signature"
+        ],
+        "additionalProperties": false
+      },
+      "client-payment-approval": {
+        "title": "client-payment-approval",
+        "type": "object",
+        "properties": {
+          "olip_version": {
+            "$ref": "#/components/schemas/common/$defs/olip_version"
+          },
+          "schema": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "type": {
+            "const": "client_payment_approval"
+          },
+          "approval_id": {
+            "$ref": "#/components/schemas/common/$defs/id"
+          },
+          "payment_request_id": {
+            "$ref": "#/components/schemas/common/$defs/id"
+          },
+          "request_revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "request_digest": {
+            "$ref": "#/components/schemas/common/$defs/digest"
+          },
+          "payer_id": {
+            "$ref": "#/components/schemas/common/$defs/id"
+          },
+          "firm_id": {
+            "$ref": "#/components/schemas/common/$defs/id"
+          },
+          "payee_binding_id": {
+            "$ref": "#/components/schemas/common/$defs/id"
+          },
+          "amount_minor": {
+            "$ref": "#/components/schemas/common/$defs/positive_minor"
+          },
+          "currency": {
+            "$ref": "#/components/schemas/common/$defs/currency"
+          },
+          "purpose": {
+            "$ref": "#/components/schemas/common/$defs/purpose"
+          },
+          "provider_id": {
+            "$ref": "#/components/schemas/common/$defs/provider"
+          },
+          "terms_digest": {
+            "$ref": "#/components/schemas/common/$defs/digest"
+          },
+          "binding_digest": {
+            "$ref": "#/components/schemas/common/$defs/digest"
+          },
+          "client_session_ref": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "user_interaction_ref": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "approved_at": {
+            "$ref": "#/components/schemas/common/$defs/time"
+          },
+          "expires_at": {
+            "$ref": "#/components/schemas/common/$defs/time"
+          },
+          "nonce_digest": {
+            "$ref": "#/components/schemas/common/$defs/digest"
+          },
+          "consent_statement_version": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "auth_strength": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "human_ui_origin": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "attested_by": {
+            "const": "olip_relay"
+          },
+          "status": {
+            "enum": [
+              "active"
+            ]
+          },
+          "signature": {
+            "$ref": "#/components/schemas/common/$defs/signature"
+          }
+        },
+        "required": [
+          "olip_version",
+          "schema",
+          "type",
+          "approval_id",
+          "payment_request_id",
+          "request_revision",
+          "request_digest",
+          "payer_id",
+          "firm_id",
+          "payee_binding_id",
+          "amount_minor",
+          "currency",
+          "purpose",
+          "provider_id",
+          "terms_digest",
+          "binding_digest",
+          "client_session_ref",
+          "user_interaction_ref",
+          "approved_at",
+          "expires_at",
+          "nonce_digest",
+          "consent_statement_version",
+          "auth_strength",
+          "human_ui_origin",
+          "attested_by",
+          "status",
+          "signature"
+        ],
+        "additionalProperties": false
+      },
+      "payment-attempt": {
+        "title": "payment-attempt",
+        "type": "object",
+        "properties": {
+          "attempt_id": {
+            "$ref": "#/components/schemas/common/$defs/id"
+          },
+          "attempt_status": {
+            "enum": [
+              "creating",
+              "checkout_created",
+              "checkout_opened",
+              "awaiting_provider",
+              "provider_confirmed",
+              "provider_failed",
+              "provider_cancelled",
+              "expired",
+              "needs_reconciliation",
+              "superseded"
+            ]
+          },
+          "attempt_kind": {
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        "required": [
+          "attempt_id",
+          "attempt_status",
+          "attempt_kind"
+        ],
+        "additionalProperties": false
+      },
+      "checkout-handoff": {
+        "title": "checkout-handoff",
+        "type": "object",
+        "properties": {
+          "attempt_id": {
+            "$ref": "#/components/schemas/common/$defs/id"
+          },
+          "attempt_status": {
+            "const": "checkout_created"
+          },
+          "handoff_available": {
+            "const": true
+          },
+          "handoff_id": {
+            "type": "string",
+            "maxLength": 60,
+            "pattern": "^hof_"
+          },
+          "handoff_expires_in": {
+            "type": "integer",
+            "maximum": 600
+          }
+        },
+        "required": [
+          "attempt_id",
+          "handoff_available",
+          "handoff_id",
+          "handoff_expires_in"
+        ],
+        "additionalProperties": false
+      },
+      "provider-evidence": {
+        "title": "provider-evidence",
+        "type": "object",
+        "properties": {
+          "provider_event_id": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "provider_account_context": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "provider_object_id": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "event_type": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "event_created": {
+            "$ref": "#/components/schemas/common/$defs/time"
+          },
+          "signature_verified": {
+            "const": true
+          },
+          "retrieved_at": {
+            "$ref": "#/components/schemas/common/$defs/time"
+          },
+          "reconciliation_result": {
+            "enum": [
+              "applied",
+              "duplicate",
+              "quarantined",
+              "ignored",
+              "dead_letter"
+            ]
+          },
+          "raw_event_digest": {
+            "$ref": "#/components/schemas/common/$defs/digest"
+          }
+        },
+        "required": [
+          "provider_event_id",
+          "provider_account_context",
+          "provider_object_id",
+          "event_type",
+          "event_created",
+          "signature_verified",
+          "retrieved_at",
+          "reconciliation_result",
+          "raw_event_digest"
+        ],
+        "additionalProperties": false
+      },
+      "journal-event": {
+        "title": "journal-event",
+        "type": "object",
+        "required": [
+          "olip_version",
+          "schema",
+          "firm_id",
+          "event_type",
+          "engagement_effect",
+          "signature"
+        ],
+        "properties": {
+          "olip_version": {
+            "$ref": "#/components/schemas/common/$defs/olip_version"
+          },
+          "schema": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "firm_id": {
+            "$ref": "#/components/schemas/common/$defs/id"
+          },
+          "engagement_effect": {
+            "const": "none"
+          },
+          "signature": {
+            "$ref": "#/components/schemas/common/$defs/signature"
+          },
+          "event_type": {
+            "enum": [
+              "request.published",
+              "client.declined",
+              "payment_authorized",
+              "payment_succeeded",
+              "payment_failed",
+              "refund_requested",
+              "refund_succeeded",
+              "refund_failed",
+              "dispute_opened",
+              "dispute_closed",
+              "reversal_posted",
+              "funds_available_observed",
+              "evidence.quarantined",
+              "payout_created",
+              "payout_paid"
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "payment-receipt": {
+        "title": "payment-receipt",
+        "type": "object",
+        "properties": {
+          "olip_version": {
+            "$ref": "#/components/schemas/common/$defs/olip_version"
+          },
+          "schema": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "receipt_id": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "request_digest": {
+            "$ref": "#/components/schemas/common/$defs/digest"
+          },
+          "payment_request_id": {
+            "$ref": "#/components/schemas/common/$defs/id"
+          },
+          "attempt_id": {
+            "$ref": "#/components/schemas/common/$defs/id"
+          },
+          "firm_id": {
+            "$ref": "#/components/schemas/common/$defs/id"
+          },
+          "currency": {
+            "$ref": "#/components/schemas/common/$defs/currency"
+          },
+          "amount_minor": {
+            "$ref": "#/components/schemas/common/$defs/positive_minor"
+          },
+          "refunded_minor": {
+            "$ref": "#/components/schemas/common/$defs/minor"
+          },
+          "provider": {
+            "$ref": "#/components/schemas/common/$defs/provider"
+          },
+          "provider_ref_masked": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 12
+          },
+          "provider_status": {
+            "const": "succeeded"
+          },
+          "financial_status": {
+            "enum": [
+              "payment_succeeded",
+              "settlement_pending",
+              "settled",
+              "partial_refund",
+              "fully_refunded",
+              "disputed",
+              "reversed"
+            ]
+          },
+          "facets": {
+            "type": "object",
+            "properties": {
+              "dispute": {
+                "enum": [
+                  "none",
+                  "open",
+                  "won",
+                  "lost",
+                  "warning_closed"
+                ]
+              },
+              "settlement": {
+                "enum": [
+                  "pending",
+                  "funds_available_at_provider"
+                ]
+              }
+            },
+            "required": [
+              "dispute",
+              "settlement"
+            ],
+            "additionalProperties": false
+          },
+          "evidence_refs": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "$ref": "#/components/schemas/common/$defs/digest"
+            }
+          },
+          "issued_at": {
+            "$ref": "#/components/schemas/common/$defs/time"
+          },
+          "signer_role": {
+            "const": "olip_relay_evidence"
+          },
+          "protection": {
+            "enum": [
+              "server_protected_not_e2ee",
+              "v5_e2ee_envelope"
+            ]
+          },
+          "statement": {
+            "type": "string",
+            "maxLength": 240
+          },
+          "fictional": {
+            "type": "boolean"
+          },
+          "signature": {
+            "$ref": "#/components/schemas/common/$defs/signature"
+          }
+        },
+        "required": [
+          "olip_version",
+          "schema",
+          "receipt_id",
+          "revision",
+          "request_digest",
+          "payment_request_id",
+          "attempt_id",
+          "firm_id",
+          "currency",
+          "amount_minor",
+          "refunded_minor",
+          "provider",
+          "provider_ref_masked",
+          "provider_status",
+          "financial_status",
+          "facets",
+          "evidence_refs",
+          "issued_at",
+          "signer_role",
+          "protection",
+          "statement",
+          "fictional",
+          "signature"
+        ],
+        "additionalProperties": false
+      },
+      "refund-preview-input": {
+        "title": "refund-preview-input",
+        "type": "object",
+        "properties": {
+          "amount_minor": {
+            "$ref": "#/components/schemas/common/$defs/positive_minor"
+          },
+          "reason_code": {
+            "enum": [
+              "requested_by_client",
+              "duplicate",
+              "service_not_provided",
+              "goodwill",
+              "fictional_test"
+            ]
+          }
+        },
+        "required": [
+          "amount_minor",
+          "reason_code"
+        ],
+        "additionalProperties": false
+      },
+      "refund-preview": {
+        "title": "refund-preview",
+        "type": "object",
+        "properties": {
+          "refund_preview_id": {
+            "$ref": "#/components/schemas/common/$defs/id"
+          },
+          "amount_minor": {
+            "$ref": "#/components/schemas/common/$defs/positive_minor"
+          },
+          "currency": {
+            "$ref": "#/components/schemas/common/$defs/currency"
+          },
+          "remaining_after_minor": {
+            "$ref": "#/components/schemas/common/$defs/minor"
+          },
+          "requires_second_person": {
+            "type": "boolean"
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "refund_preview_id",
+          "amount_minor",
+          "currency",
+          "remaining_after_minor",
+          "requires_second_person",
+          "note"
+        ],
+        "additionalProperties": false
+      },
+      "approval-input": {
+        "title": "approval-input",
+        "type": "object",
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "request_digest": {
+            "$ref": "#/components/schemas/common/$defs/digest"
+          },
+          "review_nonce": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "consent_statement_version": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "confirm_exact_charge": {
+            "type": "boolean"
+          },
+          "decision": {
+            "enum": [
+              "approve",
+              "decline"
+            ]
+          }
+        },
+        "required": [
+          "revision",
+          "request_digest",
+          "review_nonce",
+          "decision"
+        ],
+        "additionalProperties": false
+      },
+      "draft-input": {
+        "title": "draft-input",
+        "type": "object",
+        "properties": {
+          "payer_id": {
+            "$ref": "#/components/schemas/common/$defs/id"
+          },
+          "payee_binding_id": {
+            "$ref": "#/components/schemas/common/$defs/id"
+          },
+          "matter_ref": {
+            "$ref": "#/components/schemas/common/$defs/id"
+          },
+          "purpose": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "classification": {
+            "$ref": "#/components/schemas/common/$defs/classification"
+          },
+          "currency": {
+            "type": "string",
+            "maxLength": 3
+          },
+          "line_items": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "properties": {
+                "description": {
+                  "type": "string",
+                  "maxLength": 80
+                },
+                "unit_amount_minor": {
+                  "$ref": "#/components/schemas/common/$defs/positive_minor"
+                },
+                "quantity": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "description",
+                "unit_amount_minor",
+                "quantity"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "discount_minor": {
+            "$ref": "#/components/schemas/common/$defs/minor"
+          },
+          "tax_minor": {
+            "$ref": "#/components/schemas/common/$defs/minor"
+          },
+          "jurisdiction": {
+            "type": "string",
+            "maxLength": 8
+          },
+          "cancellation_terms": {
+            "type": "string",
+            "maxLength": 400
+          },
+          "refund_policy_ref": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "expires_in_hours": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 720
+          },
+          "invoice_details": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "allowed_provider": {
+            "$ref": "#/components/schemas/common/$defs/provider"
+          },
+          "subtotal_minor": {
+            "$ref": "#/components/schemas/common/$defs/minor"
+          },
+          "total_minor": {
+            "$ref": "#/components/schemas/common/$defs/positive_minor"
+          }
+        },
+        "required": [
+          "payer_id",
+          "payee_binding_id",
+          "purpose",
+          "classification",
+          "currency",
+          "line_items",
+          "jurisdiction",
+          "cancellation_terms",
+          "refund_policy_ref"
+        ],
+        "additionalProperties": false
+      },
+      "request-summary": {
+        "title": "request-summary",
+        "type": "object",
+        "properties": {
+          "olip_version": {
+            "$ref": "#/components/schemas/common/$defs/olip_version"
+          },
+          "payment_request_id": {
+            "$ref": "#/components/schemas/common/$defs/id"
+          },
+          "revision": {
+            "type": "integer"
+          },
+          "state": {
+            "type": "string",
+            "maxLength": 30
+          },
+          "firm_id": {
+            "$ref": "#/components/schemas/common/$defs/id"
+          },
+          "firm_legal_name": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "payee_display_name": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "payee_verified": {
+            "type": "boolean"
+          },
+          "purpose": {
+            "$ref": "#/components/schemas/common/$defs/purpose"
+          },
+          "purpose_label": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "currency": {
+            "$ref": "#/components/schemas/common/$defs/currency"
+          },
+          "total_minor": {
+            "$ref": "#/components/schemas/common/$defs/positive_minor"
+          },
+          "total_display": {
+            "type": "string",
+            "maxLength": 20
+          },
+          "subtotal_minor": {
+            "$ref": "#/components/schemas/common/$defs/minor"
+          },
+          "discount_minor": {
+            "$ref": "#/components/schemas/common/$defs/minor"
+          },
+          "tax_minor": {
+            "$ref": "#/components/schemas/common/$defs/minor"
+          },
+          "line_item_labels": {
+            "$ref": "#/components/schemas/common/$defs/untrusted_list"
+          },
+          "expires_at": {
+            "$ref": "#/components/schemas/common/$defs/time"
+          },
+          "jurisdiction": {
+            "type": "string",
+            "maxLength": 8
+          },
+          "firm_signed": {
+            "type": "boolean"
+          },
+          "notice": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "engagement_independent": {
+            "const": true
+          },
+          "review_url": {
+            "type": "string",
+            "maxLength": 300,
+            "pattern": "^https://"
+          },
+          "document_protection": {
+            "enum": [
+              "server_protected_not_e2ee",
+              "v5_e2ee_envelope"
+            ]
+          }
+        },
+        "required": [
+          "olip_version",
+          "payment_request_id",
+          "revision",
+          "state",
+          "firm_id",
+          "firm_legal_name",
+          "payee_display_name",
+          "payee_verified",
+          "purpose",
+          "purpose_label",
+          "currency",
+          "total_minor",
+          "total_display",
+          "subtotal_minor",
+          "discount_minor",
+          "tax_minor",
+          "line_item_labels",
+          "expires_at",
+          "jurisdiction",
+          "firm_signed",
+          "notice",
+          "engagement_independent",
+          "review_url",
+          "document_protection"
+        ],
+        "additionalProperties": false
+      },
+      "payment-status": {
+        "title": "payment-status",
+        "type": "object",
+        "properties": {
+          "olip_version": {
+            "$ref": "#/components/schemas/common/$defs/olip_version"
+          },
+          "payment_request_id": {
+            "$ref": "#/components/schemas/common/$defs/id"
+          },
+          "request_state": {
+            "type": "string",
+            "maxLength": 30
+          },
+          "revision": {
+            "type": "integer"
+          },
+          "status_words": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "engagement_status": {
+            "const": "not_affected_by_payment"
+          },
+          "consultation_status": {
+            "const": "not_affected_by_payment"
+          },
+          "approval_status": {
+            "type": "string",
+            "maxLength": 20
+          },
+          "attempt": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/payment-attempt"
+              }
+            ]
+          },
+          "paid_confirmed": {
+            "type": "boolean"
+          },
+          "financial": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "payment": {
+                    "enum": [
+                      "succeeded",
+                      "not_confirmed"
+                    ]
+                  },
+                  "amount_minor": {
+                    "$ref": "#/components/schemas/common/$defs/minor"
+                  },
+                  "refunded_minor": {
+                    "$ref": "#/components/schemas/common/$defs/minor"
+                  },
+                  "refundable_minor": {
+                    "$ref": "#/components/schemas/common/$defs/minor"
+                  },
+                  "dispute": {
+                    "type": "string",
+                    "maxLength": 20
+                  },
+                  "settlement": {
+                    "type": "string",
+                    "maxLength": 40
+                  },
+                  "financial_status": {
+                    "type": "string",
+                    "maxLength": 40
+                  },
+                  "evidence_refs": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "payment",
+                  "amount_minor",
+                  "refunded_minor",
+                  "refundable_minor",
+                  "dispute",
+                  "settlement",
+                  "financial_status",
+                  "evidence_refs"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "required": [
+          "olip_version",
+          "payment_request_id",
+          "request_state",
+          "status_words",
+          "engagement_status",
+          "consultation_status"
+        ],
+        "additionalProperties": false
+      },
+      "payee-summary": {
+        "title": "payee-summary",
+        "type": "object",
+        "properties": {
+          "olip_version": {
+            "$ref": "#/components/schemas/common/$defs/olip_version"
+          },
+          "firm_id": {
+            "$ref": "#/components/schemas/common/$defs/id"
+          },
+          "legal_name": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "jurisdiction": {
+            "type": "string",
+            "maxLength": 8
+          },
+          "payee_display_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 120
+          },
+          "payee_verified": {
+            "type": "boolean"
+          },
+          "account_role": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "verified_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ownership_verification_status": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "processor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "warning": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 200
+          },
+          "fictional": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "olip_version",
+          "firm_id",
+          "legal_name",
+          "jurisdiction",
+          "payee_display_name",
+          "payee_verified",
+          "account_role",
+          "verified_at",
+          "ownership_verification_status",
+          "processor",
+          "warning",
+          "fictional"
+        ],
+        "additionalProperties": false
+      },
+      "capabilities": {
+        "title": "capabilities",
+        "type": "object",
+        "required": [
+          "olip_version",
+          "profile",
+          "mode",
+          "processors",
+          "currencies",
+          "payment_categories",
+          "approval_mechanism",
+          "policy",
+          "engagement_independent",
+          "switches"
+        ],
+        "properties": {
+          "olip_version": {
+            "$ref": "#/components/schemas/common/$defs/olip_version"
+          },
+          "profile": {
+            "const": "olip-verified-payments/7"
+          },
+          "mode": {
+            "enum": [
+              "fictional_sandbox",
+              "test",
+              "production"
+            ]
+          },
+          "switches": {
+            "type": "object",
+            "properties": {
+              "payments_enabled": {
+                "type": "boolean"
+              },
+              "trust_payments_enabled": {
+                "const": false
+              },
+              "live_processing_enabled": {
+                "const": false
+              }
+            },
+            "required": [
+              "payments_enabled",
+              "trust_payments_enabled",
+              "live_processing_enabled"
+            ],
+            "additionalProperties": false
+          },
+          "processors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "livemode"
+              ],
+              "properties": {
+                "id": {
+                  "$ref": "#/components/schemas/common/$defs/provider"
+                },
+                "livemode": {
+                  "const": false
+                }
+              }
+            }
+          },
+          "currencies": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/common/$defs/currency"
+            }
+          },
+          "payment_categories": {
+            "type": "object",
+            "required": [
+              "allowed",
+              "blocked",
+              "trust"
+            ],
+            "properties": {
+              "allowed": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "consultation_fee",
+                    "earned_invoice"
+                  ]
+                }
+              },
+              "blocked": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "trust": {
+                "const": "disabled"
+              }
+            }
+          },
+          "approval_mechanism": {
+            "type": "object",
+            "required": [
+              "kind",
+              "agent_can_approve"
+            ],
+            "properties": {
+              "kind": {
+                "const": "first_party_browser_review"
+              },
+              "agent_can_approve": {
+                "const": false
+              }
+            }
+          },
+          "policy": {
+            "type": "object",
+            "required": [
+              "policy_version",
+              "policy_digest"
+            ],
+            "properties": {
+              "policy_version": {
+                "type": "string"
+              },
+              "policy_digest": {
+                "$ref": "#/components/schemas/common/$defs/digest"
+              }
+            }
+          },
+          "engagement_independent": {
+            "const": true
+          },
+          "subscription_required": {
+            "const": false
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Firm staff, client API, assistant (pay:read only) or service token"
+      },
+      "sessionCookie": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "__Host-olip_pay_session",
+        "description": "First-party client review session (Secure, HttpOnly, SameSite=Strict)"
+      },
+      "csrfHeader": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-OLIP-CSRF",
+        "description": "CSRF token; Origin must equal the review origin"
+      },
+      "providerSignature": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "Stripe-Signature",
+        "description": "Provider signature over the raw body (mock uses olip-mock-signature)"
+      }
+    }
+  }
+}

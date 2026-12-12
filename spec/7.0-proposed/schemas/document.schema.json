@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/7.0-proposed/schemas/document.schema.json",
+  "title": "document",
+  "type": "object",
+  "required": [
+    "kind",
+    "protection"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "enum": [
+        "invoice",
+        "receipt"
+      ]
+    },
+    "protection": {
+      "enum": [
+        "server_protected_not_e2ee",
+        "v5_e2ee_envelope"
+      ]
+    },
+    "invoice": {
+      "type": "object"
+    },
+    "signed_request": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/legal-payment-request.schema.json"
+    },
+    "receipt": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/payment-receipt.schema.json"
+    },
+    "relay_keys": {
+      "type": "object"
+    }
+  }
+}

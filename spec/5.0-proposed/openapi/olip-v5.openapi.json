@@ -1,0 +1,2777 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "OLIP 5.0 Sealed Legal Thread (proposed)",
+    "version": "5.0.0-draft.6",
+    "description": "PROPOSED, test-only. Generated from SltHttpServer.routeTable(). The relay handles MLS ciphertext only. Not reviewed; not for production. Mock-only routes and the static /secure/ files are not listed."
+  },
+  "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
+  "paths": {
+    "/.well-known/olip-slt.json": {
+      "get": {
+        "operationId": "get_olip_slt_json",
+        "security": [],
+        "x-olip-auth": "none",
+        "x-olip-max-body-bytes": 0,
+        "x-olip-idempotency": "none",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": [
+                    "object",
+                    "array"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (codes in x-olip-error-codes). Missing and foreign objects both answer 404 OLIP_SLT_NOT_FOUND.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v5/capabilities": {
+      "get": {
+        "operationId": "get_capabilities",
+        "security": [],
+        "x-olip-auth": "none",
+        "x-olip-max-body-bytes": 0,
+        "x-olip-idempotency": "none",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": [
+                    "object",
+                    "array"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (codes in x-olip-error-codes). Missing and foreign objects both answer 404 OLIP_SLT_NOT_FOUND.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v5/devices/enroll-intent": {
+      "post": {
+        "operationId": "post_devices_enroll_intent",
+        "security": [
+          {
+            "accountSession": []
+          }
+        ],
+        "x-olip-auth": "account",
+        "x-olip-max-body-bytes": 2048,
+        "x-olip-idempotency": "generic",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": [
+                    "object",
+                    "array"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (codes in x-olip-error-codes). Missing and foreign objects both answer 404 OLIP_SLT_NOT_FOUND.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v5/devices/enroll-confirm": {
+      "post": {
+        "operationId": "post_devices_enroll_confirm",
+        "security": [
+          {
+            "accountSession": []
+          }
+        ],
+        "x-olip-auth": "account",
+        "x-olip-max-body-bytes": 4096,
+        "x-olip-idempotency": "generic",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": [
+                    "object",
+                    "array"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (codes in x-olip-error-codes). Missing and foreign objects both answer 404 OLIP_SLT_NOT_FOUND.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v5/devices/{credential_id}/revoke": {
+      "post": {
+        "operationId": "post_devices_by_credential_id_revoke",
+        "security": [
+          {
+            "accountSession": []
+          }
+        ],
+        "x-olip-auth": "account",
+        "x-olip-max-body-bytes": 1024,
+        "x-olip-idempotency": "generic",
+        "parameters": [
+          {
+            "name": "credential_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": [
+                    "object",
+                    "array"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (codes in x-olip-error-codes). Missing and foreign objects both answer 404 OLIP_SLT_NOT_FOUND.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v5/identities/{principal_id}": {
+      "get": {
+        "operationId": "get_identities_by_principal_id",
+        "security": [],
+        "x-olip-auth": "none",
+        "x-olip-max-body-bytes": 0,
+        "x-olip-idempotency": "none",
+        "parameters": [
+          {
+            "name": "principal_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SignedCredential"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (codes in x-olip-error-codes). Missing and foreign objects both answer 404 OLIP_SLT_NOT_FOUND.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v5/key-transparency/checkpoint": {
+      "get": {
+        "operationId": "get_key_transparency_checkpoint",
+        "security": [],
+        "x-olip-auth": "none",
+        "x-olip-max-body-bytes": 0,
+        "x-olip-idempotency": "none",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": [
+                    "object",
+                    "array"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (codes in x-olip-error-codes). Missing and foreign objects both answer 404 OLIP_SLT_NOT_FOUND.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v5/key-transparency/consistency": {
+      "get": {
+        "operationId": "get_key_transparency_consistency",
+        "security": [],
+        "x-olip-auth": "none",
+        "x-olip-max-body-bytes": 0,
+        "x-olip-idempotency": "none",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": [
+                    "object",
+                    "array"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (codes in x-olip-error-codes). Missing and foreign objects both answer 404 OLIP_SLT_NOT_FOUND.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v5/key-transparency/proofs/{credential_id}": {
+      "get": {
+        "operationId": "get_key_transparency_proofs_by_credential_id",
+        "security": [],
+        "x-olip-auth": "none",
+        "x-olip-max-body-bytes": 0,
+        "x-olip-idempotency": "none",
+        "parameters": [
+          {
+            "name": "credential_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": [
+                    "object",
+                    "array"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (codes in x-olip-error-codes). Missing and foreign objects both answer 404 OLIP_SLT_NOT_FOUND.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v5/revocations": {
+      "get": {
+        "operationId": "get_revocations",
+        "security": [],
+        "x-olip-auth": "none",
+        "x-olip-max-body-bytes": 0,
+        "x-olip-idempotency": "none",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": [
+                    "object",
+                    "array"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (codes in x-olip-error-codes). Missing and foreign objects both answer 404 OLIP_SLT_NOT_FOUND.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v5/key-packages": {
+      "post": {
+        "operationId": "post_key_packages",
+        "security": [
+          {
+            "accountSession": []
+          }
+        ],
+        "x-olip-auth": "account",
+        "x-olip-max-body-bytes": 65536,
+        "x-olip-idempotency": "generic",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": [
+                    "object",
+                    "array"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (codes in x-olip-error-codes). Missing and foreign objects both answer 404 OLIP_SLT_NOT_FOUND.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v5/key-packages/claim": {
+      "post": {
+        "operationId": "post_key_packages_claim",
+        "security": [
+          {
+            "accountSession": []
+          }
+        ],
+        "x-olip-auth": "account",
+        "x-olip-max-body-bytes": 1024,
+        "x-olip-idempotency": "generic",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": [
+                    "object",
+                    "array"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (codes in x-olip-error-codes). Missing and foreign objects both answer 404 OLIP_SLT_NOT_FOUND.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v5/sessions/challenge": {
+      "post": {
+        "operationId": "post_sessions_challenge",
+        "security": [],
+        "x-olip-auth": "none",
+        "x-olip-max-body-bytes": 1024,
+        "x-olip-idempotency": "none",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": [
+                    "object",
+                    "array"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (codes in x-olip-error-codes). Missing and foreign objects both answer 404 OLIP_SLT_NOT_FOUND.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v5/sessions": {
+      "post": {
+        "operationId": "post_sessions",
+        "security": [],
+        "x-olip-auth": "none",
+        "x-olip-max-body-bytes": 8192,
+        "x-olip-idempotency": "none",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "credential",
+                  "challenge",
+                  "signature_b64u"
+                ],
+                "properties": {
+                  "credential": {
+                    "$ref": "#/components/schemas/SignedCredential"
+                  },
+                  "challenge": {
+                    "type": "string"
+                  },
+                  "signature_b64u": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": [
+                    "object",
+                    "array"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (codes in x-olip-error-codes). Missing and foreign objects both answer 404 OLIP_SLT_NOT_FOUND.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v5/threads": {
+      "get": {
+        "operationId": "get_threads",
+        "security": [
+          {
+            "deviceSession": []
+          }
+        ],
+        "x-olip-auth": "device",
+        "x-olip-max-body-bytes": 0,
+        "x-olip-idempotency": "none",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": [
+                    "object",
+                    "array"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (codes in x-olip-error-codes). Missing and foreign objects both answer 404 OLIP_SLT_NOT_FOUND.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "post_threads",
+        "security": [
+          {
+            "deviceSession": []
+          }
+        ],
+        "x-olip-auth": "device",
+        "x-olip-max-body-bytes": 8192,
+        "x-olip-idempotency": "generic",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": [
+                    "object",
+                    "array"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (codes in x-olip-error-codes). Missing and foreign objects both answer 404 OLIP_SLT_NOT_FOUND.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v5/threads/{thread_id}/events": {
+      "post": {
+        "operationId": "post_threads_by_thread_id_events",
+        "security": [
+          {
+            "deviceSession": []
+          }
+        ],
+        "x-olip-auth": "device",
+        "x-olip-max-body-bytes": 368640,
+        "x-olip-idempotency": "ds",
+        "parameters": [
+          {
+            "name": "thread_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "ciphertext_b64u"
+                ],
+                "properties": {
+                  "ciphertext_b64u": {
+                    "type": "string"
+                  },
+                  "to_device_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "approval_ref": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StoredEvent"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (codes in x-olip-error-codes). Missing and foreign objects both answer 404 OLIP_SLT_NOT_FOUND.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v5/threads/{thread_id}/sync": {
+      "get": {
+        "operationId": "get_threads_by_thread_id_sync",
+        "security": [
+          {
+            "deviceSession": []
+          }
+        ],
+        "x-olip-auth": "device",
+        "x-olip-max-body-bytes": 0,
+        "x-olip-idempotency": "none",
+        "parameters": [
+          {
+            "name": "thread_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/StoredEvent"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (codes in x-olip-error-codes). Missing and foreign objects both answer 404 OLIP_SLT_NOT_FOUND.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v5/threads/{thread_id}/receipts": {
+      "post": {
+        "operationId": "post_threads_by_thread_id_receipts",
+        "security": [
+          {
+            "deviceSession": []
+          }
+        ],
+        "x-olip-auth": "device",
+        "x-olip-max-body-bytes": 8192,
+        "x-olip-idempotency": "generic",
+        "parameters": [
+          {
+            "name": "thread_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "signed_receipt"
+                ],
+                "properties": {
+                  "signed_receipt": {
+                    "$ref": "#/components/schemas/SignedReceipt"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": [
+                    "object",
+                    "array"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (codes in x-olip-error-codes). Missing and foreign objects both answer 404 OLIP_SLT_NOT_FOUND.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "get_threads_by_thread_id_receipts",
+        "security": [
+          {
+            "deviceSession": []
+          }
+        ],
+        "x-olip-auth": "device",
+        "x-olip-max-body-bytes": 0,
+        "x-olip-idempotency": "none",
+        "parameters": [
+          {
+            "name": "thread_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": [
+                    "object",
+                    "array"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (codes in x-olip-error-codes). Missing and foreign objects both answer 404 OLIP_SLT_NOT_FOUND.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v5/threads/{thread_id}/members/intent": {
+      "post": {
+        "operationId": "post_threads_by_thread_id_members_intent",
+        "security": [
+          {
+            "deviceSession": []
+          }
+        ],
+        "x-olip-auth": "device",
+        "x-olip-max-body-bytes": 2048,
+        "x-olip-idempotency": "generic",
+        "parameters": [
+          {
+            "name": "thread_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "add": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "remove": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": [
+                    "object",
+                    "array"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (codes in x-olip-error-codes). Missing and foreign objects both answer 404 OLIP_SLT_NOT_FOUND.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v5/threads/{thread_id}/close": {
+      "post": {
+        "operationId": "post_threads_by_thread_id_close",
+        "security": [
+          {
+            "deviceSession": []
+          }
+        ],
+        "x-olip-auth": "device",
+        "x-olip-max-body-bytes": 1024,
+        "x-olip-idempotency": "generic",
+        "parameters": [
+          {
+            "name": "thread_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "reason"
+                ],
+                "properties": {
+                  "reason": {
+                    "enum": [
+                      "matter_concluded",
+                      "representation_declined",
+                      "conflict_of_interest",
+                      "client_requested_closure"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": [
+                    "object",
+                    "array"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (codes in x-olip-error-codes). Missing and foreign objects both answer 404 OLIP_SLT_NOT_FOUND.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v5/threads/{thread_id}/status-grants": {
+      "post": {
+        "operationId": "post_threads_by_thread_id_status_grants",
+        "security": [
+          {
+            "deviceSession": []
+          }
+        ],
+        "x-olip-auth": "device",
+        "x-olip-max-body-bytes": 1024,
+        "x-olip-idempotency": "generic",
+        "parameters": [
+          {
+            "name": "thread_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": [
+                    "object",
+                    "array"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (codes in x-olip-error-codes). Missing and foreign objects both answer 404 OLIP_SLT_NOT_FOUND.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v5/threads/{thread_id}/attachments": {
+      "post": {
+        "operationId": "post_threads_by_thread_id_attachments",
+        "security": [
+          {
+            "deviceSession": []
+          }
+        ],
+        "x-olip-auth": "device",
+        "x-olip-max-body-bytes": 1024,
+        "x-olip-idempotency": "ds",
+        "parameters": [
+          {
+            "name": "thread_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": [
+                    "object",
+                    "array"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (codes in x-olip-error-codes). Missing and foreign objects both answer 404 OLIP_SLT_NOT_FOUND.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v5/attachments/{blob_id}/chunks/{index}": {
+      "post": {
+        "operationId": "post_attachments_by_blob_id_chunks_by_index",
+        "security": [
+          {
+            "deviceSession": []
+          }
+        ],
+        "x-olip-auth": "device",
+        "x-olip-max-body-bytes": 92160,
+        "x-olip-idempotency": "ds",
+        "parameters": [
+          {
+            "name": "blob_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            }
+          },
+          {
+            "name": "index",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": [
+                    "object",
+                    "array"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (codes in x-olip-error-codes). Missing and foreign objects both answer 404 OLIP_SLT_NOT_FOUND.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "get_attachments_by_blob_id_chunks_by_index",
+        "security": [
+          {
+            "deviceSession": []
+          }
+        ],
+        "x-olip-auth": "device",
+        "x-olip-max-body-bytes": 0,
+        "x-olip-idempotency": "none",
+        "parameters": [
+          {
+            "name": "blob_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            }
+          },
+          {
+            "name": "index",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": [
+                    "object",
+                    "array"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (codes in x-olip-error-codes). Missing and foreign objects both answer 404 OLIP_SLT_NOT_FOUND.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v5/attachments/{blob_id}/status": {
+      "get": {
+        "operationId": "get_attachments_by_blob_id_status",
+        "security": [
+          {
+            "deviceSession": []
+          }
+        ],
+        "x-olip-auth": "device",
+        "x-olip-max-body-bytes": 0,
+        "x-olip-idempotency": "none",
+        "parameters": [
+          {
+            "name": "blob_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": [
+                    "object",
+                    "array"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (codes in x-olip-error-codes). Missing and foreign objects both answer 404 OLIP_SLT_NOT_FOUND.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v5/attachments/{blob_id}/complete": {
+      "post": {
+        "operationId": "post_attachments_by_blob_id_complete",
+        "security": [
+          {
+            "deviceSession": []
+          }
+        ],
+        "x-olip-auth": "device",
+        "x-olip-max-body-bytes": 1024,
+        "x-olip-idempotency": "ds",
+        "parameters": [
+          {
+            "name": "blob_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": [
+                    "object",
+                    "array"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (codes in x-olip-error-codes). Missing and foreign objects both answer 404 OLIP_SLT_NOT_FOUND.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v5/plugin/capabilities": {
+      "get": {
+        "operationId": "get_plugin_capabilities",
+        "security": [],
+        "x-olip-auth": "none",
+        "x-olip-max-body-bytes": 0,
+        "x-olip-idempotency": "none",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": [
+                    "object",
+                    "array"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (codes in x-olip-error-codes). Missing and foreign objects both answer 404 OLIP_SLT_NOT_FOUND.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v5/plugin/access": {
+      "get": {
+        "operationId": "get_plugin_access",
+        "security": [],
+        "x-olip-auth": "none",
+        "x-olip-max-body-bytes": 0,
+        "x-olip-idempotency": "none",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": [
+                    "object",
+                    "array"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (codes in x-olip-error-codes). Missing and foreign objects both answer 404 OLIP_SLT_NOT_FOUND.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v5/plugin/security-state/{listing_attorney_id}": {
+      "get": {
+        "operationId": "get_plugin_security_state_by_listing_attorney_id",
+        "security": [
+          {
+            "pluginOAuth": []
+          }
+        ],
+        "x-olip-auth": "plugin",
+        "x-olip-max-body-bytes": 0,
+        "x-olip-idempotency": "none",
+        "parameters": [
+          {
+            "name": "listing_attorney_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": [
+                    "object",
+                    "array"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (codes in x-olip-error-codes). Missing and foreign objects both answer 404 OLIP_SLT_NOT_FOUND.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v5/invitations/prepare": {
+      "post": {
+        "operationId": "post_invitations_prepare",
+        "security": [
+          {
+            "pluginOAuth": []
+          }
+        ],
+        "x-olip-auth": "plugin",
+        "x-olip-max-body-bytes": 1024,
+        "x-olip-idempotency": "generic",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": [
+                    "object",
+                    "array"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (codes in x-olip-error-codes). Missing and foreign objects both answer 404 OLIP_SLT_NOT_FOUND.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v5/invitations/{invitation_id}/peek": {
+      "post": {
+        "operationId": "post_invitations_by_invitation_id_peek",
+        "security": [
+          {
+            "accountSession": []
+          }
+        ],
+        "x-olip-auth": "account",
+        "x-olip-max-body-bytes": 1024,
+        "x-olip-idempotency": "none",
+        "parameters": [
+          {
+            "name": "invitation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": [
+                    "object",
+                    "array"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (codes in x-olip-error-codes). Missing and foreign objects both answer 404 OLIP_SLT_NOT_FOUND.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v5/invitations/{invitation_id}/redeem": {
+      "post": {
+        "operationId": "post_invitations_by_invitation_id_redeem",
+        "security": [
+          {
+            "accountSession": []
+          }
+        ],
+        "x-olip-auth": "account",
+        "x-olip-max-body-bytes": 1024,
+        "x-olip-idempotency": "generic",
+        "parameters": [
+          {
+            "name": "invitation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": [
+                    "object",
+                    "array"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (codes in x-olip-error-codes). Missing and foreign objects both answer 404 OLIP_SLT_NOT_FOUND.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v5/plugin/status/{opaque_ref}": {
+      "get": {
+        "operationId": "get_plugin_status_by_opaque_ref",
+        "security": [
+          {
+            "pluginOAuth": []
+          }
+        ],
+        "x-olip-auth": "plugin",
+        "x-olip-max-body-bytes": 0,
+        "x-olip-idempotency": "none",
+        "parameters": [
+          {
+            "name": "opaque_ref",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": [
+                    "object",
+                    "array"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (codes in x-olip-error-codes). Missing and foreign objects both answer 404 OLIP_SLT_NOT_FOUND.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/olip/v5/status/{opaque_ref}": {
+      "get": {
+        "operationId": "get_status_by_opaque_ref",
+        "security": [
+          {
+            "statusGrant": []
+          }
+        ],
+        "x-olip-auth": "grant",
+        "x-olip-max-body-bytes": 0,
+        "x-olip-idempotency": "none",
+        "parameters": [
+          {
+            "name": "opaque_ref",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": [
+                    "object",
+                    "array"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error (codes in x-olip-error-codes). Missing and foreign objects both answer 404 OLIP_SLT_NOT_FOUND.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ErrorBody": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "next_action": {
+                "type": "string"
+              },
+              "correlation_id": {
+                "type": "string"
+              },
+              "detail": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "code",
+              "next_action",
+              "correlation_id"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "License": {
+        "type": "object",
+        "properties": {
+          "jurisdiction": {
+            "type": "string"
+          },
+          "license_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "checked_at": {
+            "type": "string",
+            "description": "RFC 3339 time"
+          }
+        },
+        "required": [
+          "jurisdiction",
+          "license_id",
+          "status",
+          "checked_at"
+        ],
+        "additionalProperties": false
+      },
+      "DeviceCredential": {
+        "type": "object",
+        "properties": {
+          "schema": {
+            "const": "olip-sealed-thread/device-credential/5.0"
+          },
+          "credential_id": {
+            "type": "string"
+          },
+          "issuer": {
+            "type": "string"
+          },
+          "principal_id": {
+            "type": "string"
+          },
+          "principal_kind": {
+            "enum": [
+              "consumer",
+              "firm_member"
+            ]
+          },
+          "firm_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "firm_display_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "role": {
+            "enum": [
+              "client",
+              "firm_owner",
+              "authorized_attorney",
+              "approved_staff",
+              "records_custodian",
+              "device_admin"
+            ]
+          },
+          "device_id": {
+            "type": "string"
+          },
+          "mls_ciphersuite": {
+            "type": "string"
+          },
+          "signing_pubkey_b64u": {
+            "type": "string",
+            "description": "base64url without padding"
+          },
+          "verification_level": {
+            "enum": [
+              "unverified",
+              "consumer_account_bound",
+              "org_verified",
+              "lawyer_license_verified",
+              "device_binding_verified"
+            ]
+          },
+          "evidence_ref": {
+            "type": "string"
+          },
+          "evidence_mode": {
+            "enum": [
+              "fictional_fixture",
+              "production"
+            ]
+          },
+          "license": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/License"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "valid_from": {
+            "type": "string",
+            "description": "RFC 3339 time"
+          },
+          "expires_at": {
+            "type": "string",
+            "description": "RFC 3339 time"
+          }
+        },
+        "required": [
+          "schema",
+          "credential_id",
+          "issuer",
+          "principal_id",
+          "principal_kind",
+          "firm_id",
+          "firm_display_name",
+          "role",
+          "device_id",
+          "mls_ciphersuite",
+          "signing_pubkey_b64u",
+          "verification_level",
+          "evidence_ref",
+          "evidence_mode",
+          "license",
+          "valid_from",
+          "expires_at"
+        ],
+        "additionalProperties": false
+      },
+      "SignedCredential": {
+        "type": "object",
+        "properties": {
+          "credential": {
+            "$ref": "#/components/schemas/DeviceCredential"
+          },
+          "issuer_kid": {
+            "type": "string"
+          },
+          "issuer_signature_b64u": {
+            "type": "string",
+            "description": "base64url without padding"
+          }
+        },
+        "required": [
+          "credential",
+          "issuer_kid",
+          "issuer_signature_b64u"
+        ],
+        "additionalProperties": false
+      },
+      "StoredEvent": {
+        "type": "object",
+        "properties": {
+          "event_id": {
+            "type": "string"
+          },
+          "thread_id": {
+            "type": "string"
+          },
+          "ds_sequence": {
+            "type": "integer"
+          },
+          "sender_device_id": {
+            "type": "string"
+          },
+          "message_kind": {
+            "enum": [
+              "mls_commit",
+              "mls_application",
+              "mls_welcome"
+            ]
+          },
+          "mls_epoch": {
+            "type": "integer"
+          },
+          "ciphertext_b64u": {
+            "type": "string",
+            "description": "base64url without padding"
+          },
+          "ciphertext_sha256": {
+            "type": "string"
+          },
+          "to_device_ids": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "approval_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "idempotency_key_sha256": {
+            "type": "string"
+          },
+          "accepted_at": {
+            "type": "string",
+            "description": "RFC 3339 time"
+          }
+        },
+        "required": [
+          "event_id",
+          "thread_id",
+          "ds_sequence",
+          "sender_device_id",
+          "message_kind",
+          "mls_epoch",
+          "ciphertext_b64u",
+          "ciphertext_sha256",
+          "to_device_ids",
+          "approval_ref",
+          "idempotency_key_sha256",
+          "accepted_at"
+        ],
+        "additionalProperties": false
+      },
+      "Receipt": {
+        "type": "object",
+        "properties": {
+          "schema": {
+            "const": "olip-sealed-thread/receipt/5.0"
+          },
+          "receipt_kind": {
+            "enum": [
+              "endpoint_received",
+              "read_by_authorized_client"
+            ]
+          },
+          "thread_id": {
+            "type": "string"
+          },
+          "group_id_b64u": {
+            "type": "string",
+            "description": "base64url without padding"
+          },
+          "event_id": {
+            "type": "string"
+          },
+          "ds_sequence": {
+            "type": "integer"
+          },
+          "ciphertext_sha256": {
+            "type": "string"
+          },
+          "mls_epoch": {
+            "type": "integer"
+          },
+          "actor_device_id": {
+            "type": "string"
+          },
+          "actor_credential_id": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "description": "RFC 3339 time"
+          }
+        },
+        "required": [
+          "schema",
+          "receipt_kind",
+          "thread_id",
+          "group_id_b64u",
+          "event_id",
+          "ds_sequence",
+          "ciphertext_sha256",
+          "mls_epoch",
+          "actor_device_id",
+          "actor_credential_id",
+          "created_at"
+        ],
+        "additionalProperties": false
+      },
+      "SignedReceipt": {
+        "type": "object",
+        "properties": {
+          "receipt": {
+            "$ref": "#/components/schemas/Receipt"
+          },
+          "actor_credential": {
+            "$ref": "#/components/schemas/SignedCredential"
+          },
+          "signature_b64u": {
+            "type": "string",
+            "description": "base64url without padding"
+          }
+        },
+        "required": [
+          "receipt",
+          "actor_credential",
+          "signature_b64u"
+        ],
+        "additionalProperties": false
+      },
+      "ApprovalPreview": {
+        "type": "object",
+        "properties": {
+          "approval_id": {
+            "type": "string"
+          },
+          "thread_id": {
+            "type": "string"
+          },
+          "recipient_binding_digest": {
+            "type": "string",
+            "description": "base64url without padding"
+          },
+          "content_sha256": {
+            "type": "string",
+            "description": "base64url without padding"
+          },
+          "attachments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AttachmentDescriptor"
+            }
+          },
+          "recipient_label": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "expires_at": {
+            "type": "string",
+            "description": "RFC 3339 time"
+          },
+          "digest": {
+            "type": "string",
+            "description": "base64url without padding"
+          },
+          "approved": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "approval_id",
+          "thread_id",
+          "recipient_binding_digest",
+          "content_sha256",
+          "attachments",
+          "recipient_label",
+          "text",
+          "expires_at",
+          "digest"
+        ],
+        "additionalProperties": false,
+        "description": "Client-local. digest = b64u(SHA-256(JCS(preview without text, digest, approved)))"
+      },
+      "AttachmentDescriptor": {
+        "type": "object",
+        "properties": {
+          "filename": {
+            "type": "string"
+          },
+          "media_type": {
+            "type": "string"
+          },
+          "size": {
+            "type": "integer"
+          },
+          "sha256_b64u": {
+            "type": "string",
+            "description": "base64url without padding"
+          }
+        },
+        "required": [
+          "filename",
+          "media_type",
+          "size",
+          "sha256_b64u"
+        ],
+        "additionalProperties": false
+      },
+      "AttachmentManifest": {
+        "type": "object",
+        "properties": {
+          "schema": {
+            "const": "olip-sealed-thread/attachment-manifest/5.0"
+          },
+          "format": {
+            "const": "olip-slt-attach/1"
+          },
+          "thread_id": {
+            "type": "string"
+          },
+          "file_id": {
+            "type": "string"
+          },
+          "blob_id": {
+            "type": "string"
+          },
+          "key_b64u": {
+            "type": "string",
+            "description": "base64url without padding"
+          },
+          "nonce_prefix_b64u": {
+            "type": "string",
+            "description": "base64url without padding"
+          },
+          "filename": {
+            "type": "string"
+          },
+          "media_type": {
+            "type": "string"
+          },
+          "size": {
+            "type": "integer"
+          },
+          "plaintext_sha256_b64u": {
+            "type": "string",
+            "description": "base64url without padding"
+          },
+          "chunk_bytes": {
+            "type": "integer"
+          },
+          "chunk_count": {
+            "type": "integer"
+          },
+          "chunk_ct_sha256_b64u": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "base64url without padding"
+            }
+          },
+          "meta_hash_b64u": {
+            "type": "string",
+            "description": "base64url without padding"
+          },
+          "approval_digest": {
+            "type": "string",
+            "description": "base64url without padding"
+          }
+        },
+        "required": [
+          "schema",
+          "format",
+          "thread_id",
+          "file_id",
+          "blob_id",
+          "key_b64u",
+          "nonce_prefix_b64u",
+          "filename",
+          "media_type",
+          "size",
+          "plaintext_sha256_b64u",
+          "chunk_bytes",
+          "chunk_count",
+          "chunk_ct_sha256_b64u",
+          "meta_hash_b64u",
+          "approval_digest"
+        ],
+        "additionalProperties": false,
+        "description": "Travels ONLY inside an MLS application message (holds the file key)"
+      },
+      "AiDestination": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "endpoint": {
+            "type": "string"
+          },
+          "purpose": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "provider",
+          "model",
+          "endpoint",
+          "purpose"
+        ],
+        "additionalProperties": false
+      },
+      "AiDisclosureReceipt": {
+        "type": "object",
+        "properties": {
+          "schema": {
+            "const": "olip-sealed-thread/ai-disclosure-receipt/5.0"
+          },
+          "disclosure_id": {
+            "type": "string"
+          },
+          "thread_id": {
+            "type": "string"
+          },
+          "event_id": {
+            "type": "string"
+          },
+          "excerpt_sha256": {
+            "type": "string",
+            "description": "base64url without padding"
+          },
+          "excerpt_chars": {
+            "type": "integer"
+          },
+          "destination": {
+            "$ref": "#/components/schemas/AiDestination"
+          },
+          "approval_digest": {
+            "type": "string",
+            "description": "base64url without padding"
+          },
+          "actor_device_id": {
+            "type": "string"
+          },
+          "actor_credential_id": {
+            "type": "string"
+          },
+          "disclosed_at": {
+            "type": "string",
+            "description": "RFC 3339 time"
+          }
+        },
+        "required": [
+          "schema",
+          "disclosure_id",
+          "thread_id",
+          "event_id",
+          "excerpt_sha256",
+          "excerpt_chars",
+          "destination",
+          "approval_digest",
+          "actor_device_id",
+          "actor_credential_id",
+          "disclosed_at"
+        ],
+        "additionalProperties": false,
+        "description": "Signed with label OLIP-SLT-5.0 ai-disclosure-receipt; travels inside MLS"
+      },
+      "BackupHeader": {
+        "type": "object",
+        "properties": {
+          "format": {
+            "const": "olip-slt-backup/1"
+          },
+          "kdf": {
+            "const": "PBKDF2-SHA-256"
+          },
+          "iterations": {
+            "type": "integer"
+          },
+          "salt_b64u": {
+            "type": "string",
+            "description": "base64url without padding"
+          },
+          "principal_id": {
+            "type": "string"
+          },
+          "device_id": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "description": "RFC 3339 time"
+          }
+        },
+        "required": [
+          "format",
+          "kdf",
+          "iterations",
+          "salt_b64u",
+          "principal_id",
+          "device_id",
+          "created_at"
+        ],
+        "additionalProperties": false
+      },
+      "BackupFile": {
+        "type": "object",
+        "properties": {
+          "header": {
+            "$ref": "#/components/schemas/BackupHeader"
+          },
+          "iv_b64u": {
+            "type": "string",
+            "description": "base64url without padding"
+          },
+          "ciphertext_b64u": {
+            "type": "string",
+            "description": "base64url without padding"
+          }
+        },
+        "required": [
+          "header",
+          "iv_b64u",
+          "ciphertext_b64u"
+        ],
+        "additionalProperties": false,
+        "description": "Person-held file. AES-256-GCM, AAD = JCS(header). Never uploaded."
+      }
+    },
+    "securitySchemes": {
+      "accountSession": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Account sign-in session (never a device key)"
+      },
+      "deviceSession": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Relay session obtained by device proof of possession (POST /olip/v5/sessions)"
+      },
+      "statusGrant": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Metadata-only status grant"
+      },
+      "pluginOAuth": {
+        "type": "oauth2",
+        "flows": {
+          "clientCredentials": {
+            "tokenUrl": "https://as.example.invalid/oauth/token",
+            "scopes": {
+              "slt.invite": "prepare one-use invitations",
+              "slt.status": "read shared status words"
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-olip-error-codes": {
+    "OLIP_SLT_UNSUPPORTED_CIPHER_SUITE": {
+      "http": 400,
+      "next_action": "Use a supported MLS cipher suite. Nothing was sent."
+    },
+    "OLIP_SLT_RECIPIENT_IDENTITY_UNVERIFIED": {
+      "http": 409,
+      "next_action": "The recipient's identity could not be checked. Nothing was sent."
+    },
+    "OLIP_SLT_RECIPIENT_KEY_CHANGED": {
+      "http": 409,
+      "next_action": "The recipient's security key changed. Check it again before sending."
+    },
+    "OLIP_SLT_DEVICE_REVOKED": {
+      "http": 403,
+      "next_action": "This device is no longer allowed. Nothing was sent."
+    },
+    "OLIP_SLT_EPOCH_STALE": {
+      "http": 409,
+      "next_action": "Sync the conversation, then try again. Nothing was delivered."
+    },
+    "OLIP_SLT_COMMIT_CONFLICT": {
+      "http": 409,
+      "next_action": "Another change landed first. Sync, then retry."
+    },
+    "OLIP_SLT_GROUP_NOT_ACTIVE": {
+      "http": 409,
+      "next_action": "The secure conversation is not active yet. Nothing was sent."
+    },
+    "OLIP_SLT_INVITATION_EXPIRED": {
+      "http": 410,
+      "next_action": "Ask for a new invitation."
+    },
+    "OLIP_SLT_INVITATION_ALREADY_USED": {
+      "http": 409,
+      "next_action": "This invitation was already used. Ask for a new one."
+    },
+    "OLIP_SLT_APPROVAL_DIGEST_MISMATCH": {
+      "http": 409,
+      "next_action": "Something changed after you approved. Review and approve again."
+    },
+    "OLIP_SLT_APPROVAL_EXPIRED": {
+      "http": 409,
+      "next_action": "Your approval expired. Review and approve again."
+    },
+    "OLIP_SLT_PLAINTEXT_ROUTE_FORBIDDEN": {
+      "http": 400,
+      "next_action": "Only encrypted content is accepted here."
+    },
+    "OLIP_SLT_ATTACHMENT_TAG_INVALID": {
+      "http": 422,
+      "next_action": "The file failed its integrity check and was not opened."
+    },
+    "OLIP_SLT_ATTACHMENT_MANIFEST_INVALID": {
+      "http": 422,
+      "next_action": "The file description failed its check and was not opened."
+    },
+    "OLIP_SLT_RECEIPT_SIGNATURE_INVALID": {
+      "http": 422,
+      "next_action": "This receipt could not be checked and is not shown as delivered."
+    },
+    "OLIP_SLT_DISCLOSURE_NOT_AUTHORIZED": {
+      "http": 403,
+      "next_action": "Nothing was shared with the AI service."
+    },
+    "OLIP_SLT_STORAGE_QUOTA_EXCEEDED": {
+      "http": 413,
+      "next_action": "The item is too large. Nothing was stored."
+    },
+    "OLIP_SLT_SECURITY_SUSPENSION": {
+      "http": 423,
+      "next_action": "Sending is paused for a security check. Records are kept."
+    },
+    "OLIP_SLT_TRANSPARENCY_PROOF_INVALID": {
+      "http": 409,
+      "next_action": "The key directory gave an answer that could not be checked. Nothing was sent."
+    },
+    "OLIP_SLT_DIRECTORY_ROLLBACK": {
+      "http": 409,
+      "next_action": "The key directory went backwards or forked. Sending is paused."
+    },
+    "OLIP_SLT_MEMBER_NOT_AUTHORIZED": {
+      "http": 403,
+      "next_action": "That device is not allowed in this conversation."
+    },
+    "OLIP_SLT_NOT_FOUND": {
+      "http": 404,
+      "next_action": "Not found."
+    },
+    "OLIP_SLT_UNAUTHENTICATED": {
+      "http": 401,
+      "next_action": "Sign in again."
+    },
+    "OLIP_SLT_IDEMPOTENCY_CONFLICT": {
+      "http": 409,
+      "next_action": "This retry key was used for different content. Use a new key."
+    },
+    "OLIP_SLT_IDEMPOTENCY_KEY_REQUIRED": {
+      "http": 400,
+      "next_action": "Send an Idempotency-Key header."
+    },
+    "OLIP_SLT_FORBIDDEN": {
+      "http": 403,
+      "next_action": "Not allowed."
+    },
+    "OLIP_SLT_BAD_REQUEST": {
+      "http": 400,
+      "next_action": "Check the request format."
+    },
+    "OLIP_SLT_RATE_LIMITED": {
+      "http": 429,
+      "next_action": "Wait and try again."
+    },
+    "OLIP_SLT_BACKUP_INVALID": {
+      "http": 422,
+      "next_action": "The backup could not be opened with that passphrase. Nothing was restored."
+    },
+    "OLIP_SLT_CSRF_REJECTED": {
+      "http": 403,
+      "next_action": "Reload the secure page and try again."
+    }
+  }
+}

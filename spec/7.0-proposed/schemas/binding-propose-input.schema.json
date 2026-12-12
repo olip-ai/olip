@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/7.0-proposed/schemas/binding-propose-input.schema.json",
+  "title": "binding-propose-input",
+  "type": "object",
+  "properties": {
+    "processor": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/provider"
+    },
+    "processor_account_id": {
+      "type": "string",
+      "maxLength": 120,
+      "pattern": "^acct_[A-Za-z0-9_]{4,110}$"
+    },
+    "valid_days": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 365
+    }
+  },
+  "required": [
+    "processor",
+    "processor_account_id"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/7.0-proposed/schemas/client-session.schema.json",
+  "title": "client-session",
+  "type": "object",
+  "properties": {
+    "csrf": {
+      "type": "string",
+      "maxLength": 100,
+      "minLength": 20
+    },
+    "expires_in": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1800
+    }
+  },
+  "required": [
+    "csrf",
+    "expires_in"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/7.0-proposed/schemas/firm-payee-binding.schema.json",
+  "title": "firm-payee-binding",
+  "type": "object",
+  "properties": {
+    "olip_version": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/olip_version"
+    },
+    "schema": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "binding_id": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/id"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "firm_id": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/id"
+    },
+    "legal_entity_id": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/id"
+    },
+    "jurisdiction": {
+      "type": "string",
+      "maxLength": 8
+    },
+    "display_name": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "processor": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/provider"
+    },
+    "processor_account_ref": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/id"
+    },
+    "account_role": {
+      "const": "firm_operating"
+    },
+    "ownership_verification_status": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "capability_verification_at": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/time"
+    },
+    "verified_at": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/time"
+    },
+    "expires_at": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/time"
+    },
+    "reviewed_by": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2,
+      "items": {
+        "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/id"
+      }
+    },
+    "policy_version": {
+      "type": "string",
+      "maxLength": 60
+    },
+    "evidence_digest": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/digest"
+    },
+    "fictional": {
+      "type": "boolean"
+    },
+    "signature": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/signature"
+    }
+  },
+  "required": [
+    "olip_version",
+    "schema",
+    "binding_id",
+    "version",
+    "firm_id",
+    "legal_entity_id",
+    "jurisdiction",
+    "display_name",
+    "processor",
+    "processor_account_ref",
+    "account_role",
+    "ownership_verification_status",
+    "capability_verification_at",
+    "verified_at",
+    "expires_at",
+    "reviewed_by",
+    "policy_version",
+    "evidence_digest",
+    "fictional",
+    "signature"
+  ],
+  "additionalProperties": false
+}

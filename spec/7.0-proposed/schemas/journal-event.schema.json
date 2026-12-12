@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/7.0-proposed/schemas/journal-event.schema.json",
+  "title": "journal-event",
+  "type": "object",
+  "required": [
+    "olip_version",
+    "schema",
+    "firm_id",
+    "event_type",
+    "engagement_effect",
+    "signature"
+  ],
+  "properties": {
+    "olip_version": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/olip_version"
+    },
+    "schema": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "firm_id": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/id"
+    },
+    "engagement_effect": {
+      "const": "none"
+    },
+    "signature": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/signature"
+    },
+    "event_type": {
+      "enum": [
+        "request.published",
+        "client.declined",
+        "payment_authorized",
+        "payment_succeeded",
+        "payment_failed",
+        "refund_requested",
+        "refund_succeeded",
+        "refund_failed",
+        "dispute_opened",
+        "dispute_closed",
+        "reversal_posted",
+        "funds_available_observed",
+        "evidence.quarantined",
+        "payout_created",
+        "payout_paid"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

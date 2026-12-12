@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/7.0-proposed/schemas/binding-proposal.schema.json",
+  "title": "binding-proposal",
+  "type": "object",
+  "properties": {
+    "binding_id": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/id"
+    },
+    "to_sign": {
+      "type": "object",
+      "description": "Unsigned firm-payee-binding body; a second firm_admin signs it.",
+      "required": [
+        "binding_id",
+        "firm_id",
+        "processor",
+        "processor_account_ref",
+        "reviewed_by"
+      ],
+      "properties": {
+        "binding_id": true,
+        "firm_id": true,
+        "processor": true,
+        "processor_account_ref": true,
+        "reviewed_by": true
+      },
+      "not": {
+        "type": "object",
+        "properties": {
+          "signature": true
+        },
+        "required": [
+          "signature"
+        ]
+      },
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "binding_id",
+    "to_sign"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:olip:spec:6.0-proposed:schema:disclosure-intent",
+  "title": "DisclosureIntent",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "intent_id",
+    "task_id",
+    "payload_commitment",
+    "recipient_actor_id",
+    "destination_mode",
+    "purpose",
+    "expires_at",
+    "approval_state",
+    "recipient_binding_digest",
+    "policy_version"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "6.0-draft"
+    },
+    "intent_id": {
+      "type": "string",
+      "pattern": "^[a-z][A-Za-z0-9_-]{4,100}$"
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^[a-z][A-Za-z0-9_-]{4,100}$"
+    },
+    "recipient_actor_id": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 128
+    },
+    "recipient_firm_id": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 128
+    },
+    "destination_mode": {
+      "type": "string",
+      "enum": [
+        "encrypted_slt",
+        "external_ai"
+      ]
+    },
+    "purpose": {
+      "type": "string",
+      "enum": [
+        "client_to_firm_reply",
+        "firm_to_client_reply",
+        "external_ai_analysis"
+      ]
+    },
+    "provider_id": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 128
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "approval_state": {
+      "type": "string",
+      "enum": [
+        "proposed",
+        "approved",
+        "released",
+        "cancelled",
+        "expired",
+        "invalidated"
+      ]
+    },
+    "attachment_commitments": {
+      "type": "array",
+      "maxItems": 25,
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    },
+    "payload_commitment": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "HMAC-SHA-256 commitment (per-matter key, secure client only) over JCS of the exact text and attachment descriptors."
+    },
+    "recipient_binding_digest": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 128,
+      "description": "OLIP 5.0 recipient binding digest (MLS group id + member credentials) at approval time."
+    },
+    "policy_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "acknowledged_leaves_e2ee_boundary": {
+      "type": "boolean"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "destination_mode": {
+            "const": "external_ai"
+          }
+        },
+        "required": [
+          "destination_mode"
+        ]
+      },
+      "then": {
+        "required": [
+          "provider_id",
+          "acknowledged_leaves_e2ee_boundary"
+        ],
+        "properties": {
+          "acknowledged_leaves_e2ee_boundary": {
+            "const": true
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "destination_mode": {
+            "const": "encrypted_slt"
+          }
+        },
+        "required": [
+          "destination_mode"
+        ]
+      },
+      "then": {
+        "required": [
+          "recipient_firm_id"
+        ]
+      }
+    }
+  ]
+}

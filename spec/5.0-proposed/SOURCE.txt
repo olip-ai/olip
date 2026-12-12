@@ -1,0 +1,5 @@
+OLIP 5.0 (proposed) machine-readable files, copied from the reference build folder SLT-V5 at commit 4eaed3b.
+Changes on copy: the sponsor's product name in descriptions is replaced with "assistant plugin". Nothing else changed.
+
+6e97fed7e4435efb430124bcc666c77869df66afb839fbc98d65d37e8692f218  openapi/olip-v5.openapi.json  (from SLT-V5/api/openapi.json)
+70f7638d003ce7ab28c2e6a93030e9fb27c15b01ca8cc11cbb2552ee9e7cfa99  vectors/slt-5.0-vectors.json  (from SLT-V5/vectors/slt-5.0-vectors.json)

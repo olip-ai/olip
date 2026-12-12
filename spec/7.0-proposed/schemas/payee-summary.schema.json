@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/7.0-proposed/schemas/payee-summary.schema.json",
+  "title": "payee-summary",
+  "type": "object",
+  "properties": {
+    "olip_version": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/olip_version"
+    },
+    "firm_id": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/id"
+    },
+    "legal_name": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "jurisdiction": {
+      "type": "string",
+      "maxLength": 8
+    },
+    "payee_display_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 120
+    },
+    "payee_verified": {
+      "type": "boolean"
+    },
+    "account_role": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "verified_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "ownership_verification_status": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "processor": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "warning": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 200
+    },
+    "fictional": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "olip_version",
+    "firm_id",
+    "legal_name",
+    "jurisdiction",
+    "payee_display_name",
+    "payee_verified",
+    "account_role",
+    "verified_at",
+    "ownership_verification_status",
+    "processor",
+    "warning",
+    "fictional"
+  ],
+  "additionalProperties": false
+}

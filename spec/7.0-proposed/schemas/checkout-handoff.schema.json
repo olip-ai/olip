@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/7.0-proposed/schemas/checkout-handoff.schema.json",
+  "title": "checkout-handoff",
+  "type": "object",
+  "properties": {
+    "attempt_id": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/id"
+    },
+    "attempt_status": {
+      "const": "checkout_created"
+    },
+    "handoff_available": {
+      "const": true
+    },
+    "handoff_id": {
+      "type": "string",
+      "maxLength": 60,
+      "pattern": "^hof_"
+    },
+    "handoff_expires_in": {
+      "type": "integer",
+      "maximum": 600
+    }
+  },
+  "required": [
+    "attempt_id",
+    "handoff_available",
+    "handoff_id",
+    "handoff_expires_in"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/7.0-proposed/schemas/payment-status.schema.json",
+  "title": "payment-status",
+  "type": "object",
+  "properties": {
+    "olip_version": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/olip_version"
+    },
+    "payment_request_id": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/id"
+    },
+    "request_state": {
+      "type": "string",
+      "maxLength": 30
+    },
+    "revision": {
+      "type": "integer"
+    },
+    "status_words": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "engagement_status": {
+      "const": "not_affected_by_payment"
+    },
+    "consultation_status": {
+      "const": "not_affected_by_payment"
+    },
+    "approval_status": {
+      "type": "string",
+      "maxLength": 20
+    },
+    "attempt": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "https://olip.ai/spec/7.0-proposed/schemas/payment-attempt.schema.json"
+        }
+      ]
+    },
+    "paid_confirmed": {
+      "type": "boolean"
+    },
+    "financial": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "payment": {
+              "enum": [
+                "succeeded",
+                "not_confirmed"
+              ]
+            },
+            "amount_minor": {
+              "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/minor"
+            },
+            "refunded_minor": {
+              "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/minor"
+            },
+            "refundable_minor": {
+              "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/minor"
+            },
+            "dispute": {
+              "type": "string",
+              "maxLength": 20
+            },
+            "settlement": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "financial_status": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "evidence_refs": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "payment",
+            "amount_minor",
+            "refunded_minor",
+            "refundable_minor",
+            "dispute",
+            "settlement",
+            "financial_status",
+            "evidence_refs"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "required": [
+    "olip_version",
+    "payment_request_id",
+    "request_state",
+    "status_words",
+    "engagement_status",
+    "consultation_status"
+  ],
+  "additionalProperties": false
+}

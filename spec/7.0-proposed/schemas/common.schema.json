@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json",
+  "title": "common",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "maxLength": 80,
+      "pattern": "^[A-Za-z0-9_.:\\-]{3,80}$"
+    },
+    "minor": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991,
+      "description": "Integer minor currency units (cents for USD). Never a float."
+    },
+    "positive_minor": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "currency": {
+      "type": "string",
+      "enum": [
+        "USD"
+      ],
+      "description": "ISO 4217. P0 accepts USD only."
+    },
+    "digest": {
+      "type": "string",
+      "maxLength": 71,
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "time": {
+      "type": "string",
+      "maxLength": 40,
+      "format": "date-time"
+    },
+    "olip_version": {
+      "const": "7.0"
+    },
+    "signature": {
+      "type": "object",
+      "properties": {
+        "alg": {
+          "const": "EdDSA"
+        },
+        "kid": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "value": {
+          "type": "string",
+          "maxLength": 100,
+          "pattern": "^[A-Za-z0-9_-]{80,90}$"
+        }
+      },
+      "required": [
+        "alg",
+        "kid",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "purpose": {
+      "enum": [
+        "consultation_fee",
+        "earned_invoice"
+      ]
+    },
+    "classification": {
+      "enum": [
+        "operating_eligible",
+        "advance_fee",
+        "client_expense_deposit",
+        "settlement",
+        "trust_related",
+        "unknown"
+      ]
+    },
+    "provider": {
+      "enum": [
+        "mock",
+        "stripe_test"
+      ]
+    },
+    "untrusted_list": {
+      "type": "object",
+      "properties": {
+        "untrusted_content": {
+          "const": true
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "value": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "maxLength": 80
+          }
+        }
+      },
+      "required": [
+        "untrusted_content",
+        "note",
+        "value"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

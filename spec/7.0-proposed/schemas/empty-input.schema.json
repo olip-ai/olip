@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/7.0-proposed/schemas/empty-input.schema.json",
+  "title": "empty-input",
+  "type": "object",
+  "description": "This operation takes no request fields. Send no body or {}.",
+  "additionalProperties": false,
+  "maxProperties": 0
+}

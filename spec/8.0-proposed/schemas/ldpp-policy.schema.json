@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/8.0-proposed/schemas/ldpp-policy.schema.json",
+  "title": "ldpp-policy",
+  "description": "OLIP 8.0 LDPP data protection policy for one session or matter. A constraint, not consent.",
+  "type": "object",
+  "properties": {
+    "profile": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/profile"
+    },
+    "policy_id": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/policy_id"
+    },
+    "policy_version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "data_classification": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/classification"
+    },
+    "purposes": {
+      "type": "array",
+      "items": {
+        "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/purpose"
+      },
+      "minItems": 1,
+      "maxItems": 8,
+      "uniqueItems": true
+    },
+    "training_permitted": {
+      "const": false
+    },
+    "secondary_use_permitted": {
+      "const": false
+    },
+    "human_review": {
+      "enum": [
+        "prohibited",
+        "prohibited_except_authorized_legal_or_security_exception"
+      ]
+    },
+    "processing_mode": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/processing_mode"
+    },
+    "allowed_processor_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/party_id"
+      },
+      "minItems": 0,
+      "maxItems": 16,
+      "uniqueItems": true
+    },
+    "allowed_recipient_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/party_id"
+      },
+      "minItems": 0,
+      "maxItems": 32,
+      "uniqueItems": true
+    },
+    "retention_policy_id": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/retention_policy_id"
+    },
+    "content_logging": {
+      "const": false
+    },
+    "external_search": {
+      "enum": [
+        "public_only",
+        "none"
+      ]
+    },
+    "legal_hold": {
+      "enum": [
+        "none",
+        "active",
+        "unknown"
+      ]
+    },
+    "court_order_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/order_ref"
+      },
+      "minItems": 0,
+      "maxItems": 16,
+      "uniqueItems": true
+    },
+    "issued_at": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/time"
+    },
+    "expires_at": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/time"
+    }
+  },
+  "required": [
+    "profile",
+    "policy_id",
+    "policy_version",
+    "data_classification",
+    "purposes",
+    "training_permitted",
+    "secondary_use_permitted",
+    "human_review",
+    "processing_mode",
+    "allowed_processor_ids",
+    "allowed_recipient_ids",
+    "retention_policy_id",
+    "content_logging",
+    "external_search",
+    "legal_hold",
+    "court_order_refs",
+    "issued_at",
+    "expires_at"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "processing_mode": {
+            "const": "local_only"
+          }
+        },
+        "required": [
+          "processing_mode"
+        ]
+      },
+      "then": {
+        "properties": {
+          "allowed_processor_ids": {
+            "type": "array",
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "processing_mode": {
+            "const": "public_only"
+          }
+        },
+        "required": [
+          "processing_mode"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data_classification": {
+            "const": "PUBLIC"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "processing_mode": {
+            "const": "approved_processor"
+          }
+        },
+        "required": [
+          "processing_mode"
+        ]
+      },
+      "then": {
+        "properties": {
+          "allowed_processor_ids": {
+            "type": "array",
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}

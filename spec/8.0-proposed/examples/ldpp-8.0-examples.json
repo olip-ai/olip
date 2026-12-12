@@ -1,0 +1,397 @@
+{
+  "policy-local-only": {
+    "schema": "ldpp-policy",
+    "value": {
+      "profile": "olip.ldpp/1.0.0",
+      "policy_id": "pol_Ex1Ex1Ex1Ex1Ex1Ex1Ex1Ex1",
+      "policy_version": 1,
+      "data_classification": "CONFIDENTIAL",
+      "purposes": [
+        "legal_intake",
+        "consultation"
+      ],
+      "training_permitted": false,
+      "secondary_use_permitted": false,
+      "human_review": "prohibited_except_authorized_legal_or_security_exception",
+      "processing_mode": "local_only",
+      "allowed_processor_ids": [],
+      "allowed_recipient_ids": [
+        "firm.example-law"
+      ],
+      "retention_policy_id": "rp_Ex2Ex2Ex2Ex2Ex2Ex2Ex2Ex2",
+      "content_logging": false,
+      "external_search": "public_only",
+      "legal_hold": "unknown",
+      "court_order_refs": [],
+      "issued_at": "2026-11-25T16:00:00Z",
+      "expires_at": "2026-11-25T17:00:00Z"
+    },
+    "note": "Confidential intake, processed on the person's device only."
+  },
+  "policy-approved-processor": {
+    "schema": "ldpp-policy",
+    "value": {
+      "profile": "olip.ldpp/1.0.0",
+      "policy_id": "pol_Ex3Ex3Ex3Ex3Ex3Ex3Ex3Ex3",
+      "policy_version": 1,
+      "data_classification": "CONFIDENTIAL",
+      "purposes": [
+        "legal_intake",
+        "consultation"
+      ],
+      "training_permitted": false,
+      "secondary_use_permitted": false,
+      "human_review": "prohibited_except_authorized_legal_or_security_exception",
+      "processing_mode": "approved_processor",
+      "allowed_processor_ids": [
+        "proc.example-ai"
+      ],
+      "allowed_recipient_ids": [
+        "firm.example-law"
+      ],
+      "retention_policy_id": "rp_Ex2Ex2Ex2Ex2Ex2Ex2Ex2Ex2",
+      "content_logging": false,
+      "external_search": "public_only",
+      "legal_hold": "unknown",
+      "court_order_refs": [],
+      "issued_at": "2026-11-25T16:00:00Z",
+      "expires_at": "2026-11-25T17:00:00Z"
+    },
+    "note": "Confidential intake with one verified processor."
+  },
+  "policy-public-only": {
+    "schema": "ldpp-policy",
+    "value": {
+      "profile": "olip.ldpp/1.0.0",
+      "policy_id": "pol_Ex4Ex4Ex4Ex4Ex4Ex4Ex4Ex4",
+      "policy_version": 1,
+      "data_classification": "PUBLIC",
+      "purposes": [
+        "legal_intake",
+        "consultation"
+      ],
+      "training_permitted": false,
+      "secondary_use_permitted": false,
+      "human_review": "prohibited_except_authorized_legal_or_security_exception",
+      "processing_mode": "public_only",
+      "allowed_processor_ids": [],
+      "allowed_recipient_ids": [],
+      "retention_policy_id": "rp_Ex2Ex2Ex2Ex2Ex2Ex2Ex2Ex2",
+      "content_logging": false,
+      "external_search": "public_only",
+      "legal_hold": "unknown",
+      "court_order_refs": [],
+      "issued_at": "2026-11-25T16:00:00Z",
+      "expires_at": "2026-11-25T17:00:00Z"
+    },
+    "note": "Public directory search only."
+  },
+  "retention-policy": {
+    "schema": "retention-policy",
+    "value": {
+      "profile": "olip.ldpp/1.0.0",
+      "retention_policy_id": "rp_Ex2Ex2Ex2Ex2Ex2Ex2Ex2Ex2",
+      "version": 1,
+      "primary": {
+        "mode": "delete_on_matter_closure_plus_days",
+        "days": 90,
+        "supports_zero_retention": false
+      },
+      "transient": {
+        "mode": "delete_after_days",
+        "days": 1,
+        "supports_zero_retention": false
+      },
+      "backups": {
+        "mode": "delete_after_days",
+        "days": 35,
+        "supports_zero_retention": false
+      },
+      "derived_objects": {
+        "mode": "delete_on_matter_closure_plus_days",
+        "days": 90,
+        "supports_zero_retention": false
+      },
+      "audit_metadata": {
+        "mode": "delete_after_days",
+        "days": 365,
+        "supports_zero_retention": false
+      },
+      "exceptions": [
+        "legal_hold",
+        "court_order"
+      ],
+      "deletion_deadline_days": 125,
+      "zero_retention_claimed": false,
+      "issued_at": "2026-11-25T16:00:00Z"
+    },
+    "note": "Per-store retention; zero retention is not claimed."
+  },
+  "legal-hold-unknown": {
+    "schema": "legal-hold",
+    "value": {
+      "profile": "olip.ldpp/1.0.0",
+      "hold_id": "hold_H1H1H1H1H1H1H1H1H1H1H1H1",
+      "policy_id": "pol_Ex1Ex1Ex1Ex1Ex1Ex1Ex1Ex1",
+      "state": "unknown_pending_review",
+      "basis": "unknown",
+      "set_by_role": "records_officer",
+      "review_due_at": "2026-12-02T16:00:00Z",
+      "set_at": "2026-11-25T16:00:00Z",
+      "access_roles": [
+        "firm_counsel",
+        "records_officer"
+      ]
+    },
+    "note": "Unknown hold: blocks automatic destruction, never allows disclosure."
+  },
+  "processor-evidence": {
+    "schema": "processor-evidence",
+    "value": {
+      "profile": "olip.ldpp/1.0.0",
+      "evidence_id": "ev_E1E1E1E1E1E1E1E1E1E1E1E1",
+      "processor_id": "proc.example-ai",
+      "legal_entity": "Example AI Processor LLC (fictional)",
+      "scope": {
+        "product": "Example inference API",
+        "project_ref": "proj-synthetic-1"
+      },
+      "endpoints": [
+        {
+          "endpoint_id": "ep.us-inference",
+          "host": "inference.example-ai.test",
+          "model_ids": [
+            "example-model-1"
+          ]
+        }
+      ],
+      "training_prohibition": {
+        "source": "signed_contract",
+        "source_ref": "contract-synthetic-001 section 4",
+        "as_of": "2026-11-20T00:00:00Z"
+      },
+      "retention": {
+        "mode": "limited_days",
+        "days": 0,
+        "config_evidence_ref": "config-export-synthetic-001",
+        "config_fingerprint": "sha256:0098716e50aeca08b512b40f4692bdb951d0eab9949a3d26609b9b26dae03cc9"
+      },
+      "subprocessors": [],
+      "regions": [
+        "us"
+      ],
+      "exception_scope": [
+        "legal_compulsion",
+        "security_incident"
+      ],
+      "contract_evidence_ref": "contract-synthetic-001",
+      "security_review_ref": "secrev-synthetic-001",
+      "reviewer_role": "security_reviewer",
+      "reviewed_at": "2026-11-20T00:00:00Z",
+      "expires_at": "2027-02-20T00:00:00Z",
+      "status": "verified"
+    },
+    "note": "Fictional processor with contract and configuration evidence and a security reviewer's approval."
+  },
+  "capability-manifest": {
+    "schema": "capability-manifest",
+    "value": {
+      "olip_version": "8.0",
+      "profiles_supported": [
+        "olip.ldpp/1.0.0"
+      ],
+      "classifications_supported": [
+        "PUBLIC",
+        "INTERNAL",
+        "CONFIDENTIAL",
+        "RESTRICTED",
+        "SEALED"
+      ],
+      "processing_modes": [
+        "local_only",
+        "approved_processor",
+        "public_only"
+      ],
+      "encryption_modes": [
+        "transport_tls",
+        "at_rest_server_key",
+        "olip_5_sealed_thread"
+      ],
+      "processor_policy_revision": 1,
+      "retention_controls": [
+        "primary",
+        "transient",
+        "backups",
+        "derived_objects",
+        "audit_metadata",
+        "legal_hold"
+      ],
+      "evidence": [
+        {
+          "evidence_id": "ev_E1E1E1E1E1E1E1E1E1E1E1E1",
+          "processor_id": "proc.example-ai",
+          "status": "verified",
+          "expires_at": "2027-02-20T00:00:00Z"
+        }
+      ],
+      "host_account_settings": "not_verifiable",
+      "training_permitted": false,
+      "issued_at": "2026-11-25T16:00:00Z",
+      "expires_at": "2026-11-25T17:00:00Z",
+      "signature": {
+        "alg": "EdDSA",
+        "kid": "kid_v8_cc88ab2c1558",
+        "value": "1T7hCM8j8d60dpD3JcSGGXEzMW6bWxtIDsSxkXCyPUHnXDdjh2AxSadq5srqQHGffKpUaaxutbtmmOQ8to4cDA"
+      }
+    },
+    "note": "GET /olip/v8/privacy/capabilities"
+  },
+  "disclosure-authorization": {
+    "schema": "disclosure-authorization",
+    "value": {
+      "profile": "olip.ldpp/1.0.0",
+      "authorization_id": "auth_A1A1A1A1A1A1A1A1A1A1A1A1",
+      "policy_id": "pol_Ex1Ex1Ex1Ex1Ex1Ex1Ex1Ex1",
+      "policy_version": 1,
+      "actor": {
+        "actor_ref": "act_P1P1P1P1P1P1P1P1P1P1P1P1",
+        "actor_kind": "human",
+        "auth_context": "user_presence_verified"
+      },
+      "recipient_id": "firm.example-law",
+      "audience": "firm.example-law",
+      "purpose": "consultation",
+      "content_commitment": "hmac-sha256:abababababababababababababababababababababababababababababababab",
+      "field_paths": [
+        "question",
+        "state"
+      ],
+      "nonce": "NNNNNNNNNNNNNNNNNNNNNNNN",
+      "issued_at": "2026-11-25T16:02:00Z",
+      "expires_at": "2026-11-25T16:12:00Z"
+    },
+    "note": "Created by the server from a person's own signed-in session."
+  },
+  "privacy-receipt-denied": {
+    "schema": "privacy-receipt",
+    "value": {
+      "olip_version": "8.0",
+      "profile": "olip.ldpp/1.0.0",
+      "domain": "olip.ldpp/1.0.0/privacy-receipt",
+      "receipt_id": "rcp_R2R2R2R2R2R2R2R2R2R2R2R2",
+      "receipt_type": "processing_denied",
+      "issuer": "ldpp.issuer.example",
+      "audience": "tenant.alpha",
+      "session_ref": "ses_S1S1S1S1S1S1S1S1S1S1S1S1",
+      "policy": {
+        "policy_id": "pol_Ex1Ex1Ex1Ex1Ex1Ex1Ex1Ex1",
+        "policy_version": 1,
+        "policy_hash": "sha256:393e7b24b0de9795ec88caf0b867e4f9993861ff4c13f33f193736f8dcb2e4e9"
+      },
+      "action": "external_inference",
+      "outcome": "denied",
+      "issued_at": "2026-11-25T16:05:00Z",
+      "nonce": "N2N2N2N2N2N2N2N2N2N2N2N2",
+      "key_id": "kid_v8_cc88ab2c1558",
+      "statement": "This receipt records the issuer's own policy decision and the state it observed. It is not proof of what any other party, including an AI provider, does with data.",
+      "error_code": "PROCESSOR_UNVERIFIED",
+      "signature": {
+        "alg": "EdDSA",
+        "kid": "kid_v8_cc88ab2c1558",
+        "value": "muN9fhWhwhegqlNBwi8BIhk22p01KCZAPcCP9Jjt3kkjkAMw5eGog0nDn5-8OBD2OZ7MMg3m_kVcr9Uzx3HUAg"
+      }
+    },
+    "note": "Denied: processor evidence not verified."
+  },
+  "privacy-receipt-disclosure": {
+    "schema": "privacy-receipt",
+    "value": {
+      "olip_version": "8.0",
+      "profile": "olip.ldpp/1.0.0",
+      "domain": "olip.ldpp/1.0.0/privacy-receipt",
+      "receipt_id": "rcp_R3R3R3R3R3R3R3R3R3R3R3R3",
+      "receipt_type": "disclosure_completed",
+      "issuer": "ldpp.issuer.example",
+      "audience": "tenant.alpha",
+      "session_ref": "ses_S1S1S1S1S1S1S1S1S1S1S1S1",
+      "policy": {
+        "policy_id": "pol_Ex1Ex1Ex1Ex1Ex1Ex1Ex1Ex1",
+        "policy_version": 1,
+        "policy_hash": "sha256:393e7b24b0de9795ec88caf0b867e4f9993861ff4c13f33f193736f8dcb2e4e9"
+      },
+      "action": "disclosure",
+      "outcome": "completed",
+      "issued_at": "2026-11-25T16:05:00Z",
+      "nonce": "N3N3N3N3N3N3N3N3N3N3N3N3",
+      "key_id": "kid_v8_cc88ab2c1558",
+      "statement": "This receipt records the issuer's own policy decision and the state it observed. It is not proof of what any other party, including an AI provider, does with data.",
+      "recipient_id": "firm.example-law",
+      "content_commitment": "hmac-sha256:abababababababababababababababababababababababababababababababab",
+      "signature": {
+        "alg": "EdDSA",
+        "kid": "kid_v8_cc88ab2c1558",
+        "value": "iF2DJo6LEa6rLAg1qb6kD67YT3el9akw1yDXtIk6TF73rUzK9CGz99WrsgjcQTHffV2GgGG4iKM-nk0nAkKPCg"
+      }
+    },
+    "note": "Disclosure to the firm the person approved."
+  },
+  "error": {
+    "schema": "error",
+    "value": {
+      "olip_version": "8.0",
+      "profile": "olip.ldpp/1.0.0",
+      "error": {
+        "code": "CONSENT_REQUIRED",
+        "retryable": true,
+        "correlation_id": "cor_CCCCCCCCCCCCCCCC"
+      }
+    },
+    "note": "Stable code only."
+  },
+  "profile-offer": {
+    "schema": "profile-offer",
+    "value": {
+      "olip_version": "8.0",
+      "offered_profiles": [
+        "olip.ldpp/1.0.0"
+      ],
+      "required_profile": "olip.ldpp/1.0.0",
+      "protected_payload_intended": true,
+      "nonce": "OOOOOOOOOOOOOOOOOOOOOOOO"
+    },
+    "note": "No case data in negotiation."
+  },
+  "transport-profile-ref": {
+    "schema": "transport-profile-ref",
+    "value": {
+      "profile": "olip.ldpp/1.0.0",
+      "policy_id": "pol_Ex1Ex1Ex1Ex1Ex1Ex1Ex1Ex1",
+      "policy_version": 1,
+      "policy_hash": "sha256:393e7b24b0de9795ec88caf0b867e4f9993861ff4c13f33f193736f8dcb2e4e9",
+      "session_ref": "ses_S1S1S1S1S1S1S1S1S1S1S1S1"
+    },
+    "note": "MCP params._meta[\"ai.olip/ldpp\"] or A2A message metadata."
+  },
+  "key-set": {
+    "schema": "key-set",
+    "value": {
+      "keys": [
+        {
+          "kty": "OKP",
+          "crv": "Ed25519",
+          "x": "iD7EvnfaiS83Eu41sdepNeyw0dhL-TC_Zzc5KEjxl-0",
+          "kid": "kid_v8_cc88ab2c1558",
+          "alg": "EdDSA",
+          "use": "sig",
+          "key_ops": [
+            "verify"
+          ],
+          "olip_key_purpose": "ldpp_receipts",
+          "not_before": "2026-11-01T00:00:00Z",
+          "not_after": "2027-11-01T00:00:00Z"
+        }
+      ]
+    },
+    "note": "GET /olip/v8/privacy/keys"
+  }
+}

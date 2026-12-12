@@ -1,0 +1,495 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "OLIP 8.0 Legal Data Protection Profile (proposed)",
+    "version": "8.0.0-proposed.1",
+    "license": {
+      "name": "Apache-2.0",
+      "identifier": "Apache-2.0"
+    },
+    "description": "Proposed profile olip.ldpp/1.0.0. Reference build with synthetic data only; not deployed; not independently reviewed. Transport encryption (TLS) is not end-to-end encryption. Tokens go in the Authorization header only, never in a URL."
+  },
+  "servers": [
+    {
+      "url": "https://reference.invalid/olip/v8/privacy",
+      "description": "Illustrative mount point; no public server exists."
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Signed-in person, firm member or anonymous session token. Agent tokens can never activate policies, authorize disclosure or confirm firm actions."
+      }
+    }
+  },
+  "paths": {
+    "/capabilities": {
+      "get": {
+        "operationId": "getCapabilities",
+        "security": [],
+        "summary": "Signed, non-sensitive capability manifest",
+        "responses": {
+          "200": {
+            "description": "Manifest. host_account_settings is always not_verifiable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://olip.ai/spec/8.0-proposed/schemas/capability-manifest.schema.json"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/keys": {
+      "get": {
+        "operationId": "getKeys",
+        "security": [],
+        "summary": "Receipt verification keys with validity windows",
+        "responses": {
+          "200": {
+            "description": "Key set",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://olip.ai/spec/8.0-proposed/schemas/key-set.schema.json"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/negotiate": {
+      "post": {
+        "operationId": "negotiateProfile",
+        "security": [],
+        "summary": "Profile negotiation; refuses protected work without the LDPP profile",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "https://olip.ai/spec/8.0-proposed/schemas/profile-offer.schema.json"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Signed selection bound to the offer hash",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://olip.ai/spec/8.0-proposed/schemas/profile-selection.schema.json"
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Refused. Stable code only; the request body is never echoed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://olip.ai/spec/8.0-proposed/schemas/error.schema.json"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sessions": {
+      "post": {
+        "operationId": "createAnonymousSession",
+        "security": [],
+        "summary": "Anonymous, session-scoped capability (no matter records, no firm actions)",
+        "responses": {
+          "201": {
+            "description": "Session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "olip_version",
+                    "session_token",
+                    "session_ref",
+                    "scope"
+                  ],
+                  "properties": {
+                    "olip_version": {
+                      "const": "8.0"
+                    },
+                    "session_token": {
+                      "type": "string",
+                      "maxLength": 64
+                    },
+                    "session_ref": {
+                      "type": "string",
+                      "maxLength": 48
+                    },
+                    "scope": {
+                      "const": "session"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Refused. Stable code only; the request body is never echoed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://olip.ai/spec/8.0-proposed/schemas/error.schema.json"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/policies": {
+      "post": {
+        "operationId": "activatePolicy",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{16,64}$"
+            },
+            "description": "Same key + same body returns the first result; same key + different body is REPLAY_REJECTED."
+          },
+          {
+            "name": "OLIP-Matter-Ref",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^mat_[A-Za-z0-9_-]{22,43}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "https://olip.ai/spec/8.0-proposed/schemas/policy-activation-input.schema.json"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Activated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "olip_version",
+                    "policy",
+                    "policy_hash",
+                    "receipt"
+                  ],
+                  "properties": {
+                    "olip_version": {
+                      "const": "8.0"
+                    },
+                    "policy": {
+                      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/ldpp-policy.schema.json"
+                    },
+                    "policy_hash": {
+                      "type": "string",
+                      "pattern": "^sha256:[0-9a-f]{64}$"
+                    },
+                    "receipt": {
+                      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/privacy-receipt.schema.json"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Refused. Stable code only; the request body is never echoed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://olip.ai/spec/8.0-proposed/schemas/error.schema.json"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Refused. Stable code only; the request body is never echoed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://olip.ai/spec/8.0-proposed/schemas/error.schema.json"
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Refused. Stable code only; the request body is never echoed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://olip.ai/spec/8.0-proposed/schemas/error.schema.json"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Refused. Stable code only; the request body is never echoed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://olip.ai/spec/8.0-proposed/schemas/error.schema.json"
+                }
+              }
+            }
+          },
+          "428": {
+            "description": "Refused. Stable code only; the request body is never echoed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://olip.ai/spec/8.0-proposed/schemas/error.schema.json"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/policies/{policy_id}": {
+      "get": {
+        "operationId": "getPolicyStatus",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "policy_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^pol_[A-Za-z0-9_-]{22,43}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://olip.ai/spec/8.0-proposed/schemas/policy-status.schema.json"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Refused. Stable code only; the request body is never echoed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://olip.ai/spec/8.0-proposed/schemas/error.schema.json"
+                }
+              }
+            }
+          },
+          "428": {
+            "description": "Refused. Stable code only; the request body is never echoed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://olip.ai/spec/8.0-proposed/schemas/error.schema.json"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/policies/{policy_id}/revoke": {
+      "post": {
+        "operationId": "revokePolicy",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "policy_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^pol_[A-Za-z0-9_-]{22,43}$"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{16,64}$"
+            },
+            "description": "Same key + same body returns the first result; same key + different body is REPLAY_REJECTED."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "https://olip.ai/spec/8.0-proposed/schemas/policy-revocation-input.schema.json"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Revoked",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "olip_version",
+                    "receipt"
+                  ],
+                  "properties": {
+                    "olip_version": {
+                      "const": "8.0"
+                    },
+                    "receipt": {
+                      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/privacy-receipt.schema.json"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Refused. Stable code only; the request body is never echoed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://olip.ai/spec/8.0-proposed/schemas/error.schema.json"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Refused. Stable code only; the request body is never echoed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://olip.ai/spec/8.0-proposed/schemas/error.schema.json"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "Refused. Stable code only; the request body is never echoed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://olip.ai/spec/8.0-proposed/schemas/error.schema.json"
+                }
+              }
+            }
+          },
+          "428": {
+            "description": "Refused. Stable code only; the request body is never echoed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://olip.ai/spec/8.0-proposed/schemas/error.schema.json"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/receipts/{receipt_id}": {
+      "get": {
+        "operationId": "getReceipt",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "receipt_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^rcp_[A-Za-z0-9_-]{22,43}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Receipt (audience only)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://olip.ai/spec/8.0-proposed/schemas/privacy-receipt.schema.json"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Refused. Stable code only; the request body is never echoed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://olip.ai/spec/8.0-proposed/schemas/error.schema.json"
+                }
+              }
+            }
+          },
+          "428": {
+            "description": "Refused. Stable code only; the request body is never echoed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://olip.ai/spec/8.0-proposed/schemas/error.schema.json"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

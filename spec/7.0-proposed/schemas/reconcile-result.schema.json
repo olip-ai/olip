@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/7.0-proposed/schemas/reconcile-result.schema.json",
+  "title": "reconcile-result",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "attempt_status": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "new_facts": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 80
+            }
+          },
+          "anomaly": {
+            "type": "string",
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "attempt_status",
+          "new_facts"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "inbox": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "inbox_id": {
+            "type": [
+              "string",
+              "integer"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "attempt_status": {
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        "required": [
+          "inbox_id",
+          "status"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "results",
+    "inbox"
+  ],
+  "additionalProperties": false
+}

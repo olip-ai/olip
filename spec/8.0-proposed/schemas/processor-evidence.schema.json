@@ -1,0 +1,213 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/8.0-proposed/schemas/processor-evidence.schema.json",
+  "title": "processor-evidence",
+  "description": "Evidence about an AI or data processor. Named processor-evidence to avoid colliding with the OLIP 7.0 payment provider-evidence schema.",
+  "type": "object",
+  "properties": {
+    "profile": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/profile"
+    },
+    "evidence_id": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/evidence_id"
+    },
+    "processor_id": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/party_id"
+    },
+    "legal_entity": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "product": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "project_ref": {
+          "type": "string",
+          "maxLength": 80
+        }
+      },
+      "required": [
+        "product",
+        "project_ref"
+      ],
+      "additionalProperties": false
+    },
+    "endpoints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "endpoint_id": {
+            "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/party_id"
+          },
+          "host": {
+            "type": "string",
+            "maxLength": 120,
+            "pattern": "^[a-z0-9.-]{3,120}$"
+          },
+          "model_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 80,
+              "pattern": "^[A-Za-z0-9_.:-]{1,80}$"
+            },
+            "minItems": 1,
+            "maxItems": 16,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "endpoint_id",
+          "host",
+          "model_ids"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 16,
+      "uniqueItems": true
+    },
+    "training_prohibition": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "enum": [
+            "signed_contract",
+            "account_configuration",
+            "public_terms",
+            "none"
+          ]
+        },
+        "source_ref": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "as_of": {
+          "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/time"
+        }
+      },
+      "required": [
+        "source",
+        "source_ref",
+        "as_of"
+      ],
+      "additionalProperties": false
+    },
+    "retention": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "zero_data_retention",
+            "limited_days",
+            "unknown"
+          ]
+        },
+        "days": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3650
+        },
+        "config_evidence_ref": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "config_fingerprint": {
+          "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/digest"
+        }
+      },
+      "required": [
+        "mode",
+        "config_evidence_ref",
+        "config_fingerprint"
+      ],
+      "additionalProperties": false
+    },
+    "subprocessors": {
+      "type": "array",
+      "items": {
+        "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/party_id"
+      },
+      "minItems": 0,
+      "maxItems": 32,
+      "uniqueItems": true
+    },
+    "regions": {
+      "type": "array",
+      "items": {
+        "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/region"
+      },
+      "minItems": 1,
+      "maxItems": 16,
+      "uniqueItems": true
+    },
+    "exception_scope": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "abuse_monitoring",
+          "legal_compulsion",
+          "security_incident"
+        ]
+      },
+      "minItems": 0,
+      "maxItems": 3,
+      "uniqueItems": true
+    },
+    "contract_evidence_ref": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "security_review_ref": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "reviewer_role": {
+      "enum": [
+        "security_reviewer",
+        "none"
+      ]
+    },
+    "reviewed_at": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/time"
+    },
+    "expires_at": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/time"
+    },
+    "status": {
+      "enum": [
+        "verified",
+        "self_attested",
+        "user_reported",
+        "unknown",
+        "expired",
+        "revoked"
+      ]
+    }
+  },
+  "required": [
+    "profile",
+    "evidence_id",
+    "processor_id",
+    "legal_entity",
+    "scope",
+    "endpoints",
+    "training_prohibition",
+    "retention",
+    "subprocessors",
+    "regions",
+    "exception_scope",
+    "contract_evidence_ref",
+    "security_review_ref",
+    "reviewer_role",
+    "reviewed_at",
+    "expires_at",
+    "status"
+  ],
+  "additionalProperties": false
+}

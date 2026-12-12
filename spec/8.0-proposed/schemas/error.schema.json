@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/8.0-proposed/schemas/error.schema.json",
+  "title": "error",
+  "description": "LDPP error: stable code only; never echoes the rejected payload.",
+  "type": "object",
+  "properties": {
+    "olip_version": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/olip_version"
+    },
+    "profile": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/profile"
+    },
+    "error": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/error_code"
+        },
+        "retryable": {
+          "type": "boolean"
+        },
+        "correlation_id": {
+          "type": "string",
+          "maxLength": 48,
+          "pattern": "^cor_[A-Za-z0-9_-]{16,43}$"
+        }
+      },
+      "required": [
+        "code",
+        "retryable",
+        "correlation_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "olip_version",
+    "profile",
+    "error"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/7.0-proposed/schemas/webhook-ack.schema.json",
+  "title": "webhook-ack",
+  "type": "object",
+  "properties": {
+    "received": {
+      "const": true
+    },
+    "duplicate": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "received",
+    "duplicate"
+  ],
+  "additionalProperties": false
+}

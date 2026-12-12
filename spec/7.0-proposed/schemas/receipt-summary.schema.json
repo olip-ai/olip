@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/7.0-proposed/schemas/receipt-summary.schema.json",
+  "title": "receipt-summary",
+  "type": "object",
+  "properties": {
+    "olip_version": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/olip_version"
+    },
+    "receipt_id": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "amount_minor": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/minor"
+    },
+    "refunded_minor": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/minor"
+    },
+    "currency": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/currency"
+    },
+    "financial_status": {
+      "type": "string",
+      "maxLength": 40
+    },
+    "issued_at": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/time"
+    },
+    "protection": {
+      "enum": [
+        "server_protected_not_e2ee",
+        "v5_e2ee_envelope"
+      ]
+    },
+    "signed": {
+      "type": "boolean"
+    },
+    "receipt_access": {
+      "type": "string",
+      "maxLength": 200
+    }
+  },
+  "required": [
+    "olip_version",
+    "receipt_id",
+    "revision",
+    "amount_minor",
+    "refunded_minor",
+    "currency",
+    "financial_status",
+    "issued_at",
+    "protection",
+    "signed",
+    "receipt_access"
+  ],
+  "additionalProperties": false
+}

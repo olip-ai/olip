@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/7.0-proposed/schemas/payment-attempt.schema.json",
+  "title": "payment-attempt",
+  "type": "object",
+  "properties": {
+    "attempt_id": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/id"
+    },
+    "attempt_status": {
+      "enum": [
+        "creating",
+        "checkout_created",
+        "checkout_opened",
+        "awaiting_provider",
+        "provider_confirmed",
+        "provider_failed",
+        "provider_cancelled",
+        "expired",
+        "needs_reconciliation",
+        "superseded"
+      ]
+    },
+    "attempt_kind": {
+      "type": "string",
+      "maxLength": 40
+    }
+  },
+  "required": [
+    "attempt_id",
+    "attempt_status",
+    "attempt_kind"
+  ],
+  "additionalProperties": false
+}

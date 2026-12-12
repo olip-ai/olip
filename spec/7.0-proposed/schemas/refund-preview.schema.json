@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/7.0-proposed/schemas/refund-preview.schema.json",
+  "title": "refund-preview",
+  "type": "object",
+  "properties": {
+    "refund_preview_id": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/id"
+    },
+    "amount_minor": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/positive_minor"
+    },
+    "currency": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/currency"
+    },
+    "remaining_after_minor": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/minor"
+    },
+    "requires_second_person": {
+      "type": "boolean"
+    },
+    "note": {
+      "type": "string",
+      "maxLength": 200
+    }
+  },
+  "required": [
+    "refund_preview_id",
+    "amount_minor",
+    "currency",
+    "remaining_after_minor",
+    "requires_second_person",
+    "note"
+  ],
+  "additionalProperties": false
+}

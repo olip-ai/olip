@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/7.0-proposed/schemas/withdraw-result.schema.json",
+  "title": "withdraw-result",
+  "type": "object",
+  "properties": {
+    "payment_request_id": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/id"
+    },
+    "state": {
+      "const": "withdrawn"
+    }
+  },
+  "required": [
+    "payment_request_id",
+    "state"
+  ],
+  "additionalProperties": false
+}

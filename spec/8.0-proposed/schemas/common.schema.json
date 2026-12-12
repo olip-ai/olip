@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json",
+  "title": "common",
+  "$defs": {
+    "profile": {
+      "const": "olip.ldpp/1.0.0"
+    },
+    "olip_version": {
+      "const": "8.0"
+    },
+    "policy_id": {
+      "type": "string",
+      "maxLength": 48,
+      "pattern": "^pol_[A-Za-z0-9_-]{22,43}$"
+    },
+    "retention_policy_id": {
+      "type": "string",
+      "maxLength": 48,
+      "pattern": "^rp_[A-Za-z0-9_-]{22,43}$"
+    },
+    "hold_id": {
+      "type": "string",
+      "maxLength": 48,
+      "pattern": "^hold_[A-Za-z0-9_-]{22,43}$"
+    },
+    "session_ref": {
+      "type": "string",
+      "maxLength": 48,
+      "pattern": "^ses_[A-Za-z0-9_-]{22,43}$"
+    },
+    "matter_ref": {
+      "type": "string",
+      "maxLength": 48,
+      "pattern": "^mat_[A-Za-z0-9_-]{22,43}$"
+    },
+    "receipt_id": {
+      "type": "string",
+      "maxLength": 48,
+      "pattern": "^rcp_[A-Za-z0-9_-]{22,43}$"
+    },
+    "authorization_id": {
+      "type": "string",
+      "maxLength": 48,
+      "pattern": "^auth_[A-Za-z0-9_-]{22,43}$"
+    },
+    "evidence_id": {
+      "type": "string",
+      "maxLength": 48,
+      "pattern": "^ev_[A-Za-z0-9_-]{22,43}$"
+    },
+    "nonce": {
+      "type": "string",
+      "maxLength": 48,
+      "pattern": "^[A-Za-z0-9_-]{22,43}$"
+    },
+    "party_id": {
+      "type": "string",
+      "maxLength": 80,
+      "pattern": "^[a-z][a-z0-9_.:-]{2,79}$"
+    },
+    "order_ref": {
+      "type": "string",
+      "maxLength": 48,
+      "pattern": "^ord_[A-Za-z0-9_-]{22,43}$"
+    },
+    "digest": {
+      "type": "string",
+      "maxLength": 71,
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "commitment": {
+      "type": "string",
+      "maxLength": 77,
+      "pattern": "^hmac-sha256:[0-9a-f]{64}$"
+    },
+    "time": {
+      "type": "string",
+      "maxLength": 24,
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,3})?Z$",
+      "format": "date-time"
+    },
+    "classification": {
+      "enum": [
+        "PUBLIC",
+        "INTERNAL",
+        "CONFIDENTIAL",
+        "RESTRICTED",
+        "SEALED"
+      ]
+    },
+    "purpose": {
+      "enum": [
+        "legal_intake",
+        "conflict_screening",
+        "consultation",
+        "engagement",
+        "matter_communication",
+        "matter_closure",
+        "confidential_task",
+        "payment_metadata"
+      ]
+    },
+    "processing_mode": {
+      "enum": [
+        "local_only",
+        "approved_processor",
+        "public_only"
+      ]
+    },
+    "action": {
+      "enum": [
+        "classify",
+        "local_inference",
+        "local_embedding",
+        "local_ocr",
+        "external_inference",
+        "external_embedding",
+        "external_search",
+        "disclosure",
+        "store",
+        "retention_destroy",
+        "retention_archive",
+        "export",
+        "policy_activate",
+        "policy_revoke"
+      ]
+    },
+    "error_code": {
+      "enum": [
+        "POLICY_REQUIRED",
+        "PROFILE_UNSUPPORTED",
+        "PROCESSOR_UNVERIFIED",
+        "CONSENT_REQUIRED",
+        "CLASSIFICATION_BLOCKED",
+        "POLICY_EXPIRED",
+        "RETENTION_CONFLICT",
+        "HOLD_REVIEW_REQUIRED",
+        "AUTH_REQUIRED",
+        "REPLAY_REJECTED"
+      ]
+    },
+    "region": {
+      "type": "string",
+      "maxLength": 16,
+      "pattern": "^[a-z]{2}(-[a-z0-9]{1,10})?$"
+    },
+    "signature": {
+      "type": "object",
+      "properties": {
+        "alg": {
+          "const": "EdDSA"
+        },
+        "kid": {
+          "type": "string",
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9_.:-]{3,80}$"
+        },
+        "value": {
+          "type": "string",
+          "maxLength": 90,
+          "pattern": "^[A-Za-z0-9_-]{86}$"
+        }
+      },
+      "required": [
+        "alg",
+        "kid",
+        "value"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

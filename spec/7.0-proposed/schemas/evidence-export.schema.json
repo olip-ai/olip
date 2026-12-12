@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/7.0-proposed/schemas/evidence-export.schema.json",
+  "title": "evidence-export",
+  "type": "object",
+  "properties": {
+    "olip_version": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/olip_version"
+    },
+    "firm_id": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/id"
+    },
+    "chain_rule": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "relay_keys": {
+      "type": "object"
+    },
+    "entries": {
+      "type": "array",
+      "maxItems": 100000,
+      "items": {
+        "type": "object",
+        "properties": {
+          "seq": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "prev_hash": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "entry_hash": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "recorded_at": {
+            "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/time"
+          },
+          "event": {
+            "$ref": "https://olip.ai/spec/7.0-proposed/schemas/journal-event.schema.json"
+          }
+        },
+        "required": [
+          "seq",
+          "prev_hash",
+          "entry_hash",
+          "recorded_at",
+          "event"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "olip_version",
+    "firm_id",
+    "chain_rule",
+    "relay_keys",
+    "entries"
+  ],
+  "additionalProperties": false
+}

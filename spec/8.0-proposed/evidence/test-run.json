@@ -1,0 +1,163 @@
+{
+  "profile": "olip.ldpp/1.0.0",
+  "proposal_revision": "8.0.0-proposed.1",
+  "started_utc": "2026-11-25T17:03:40.432Z",
+  "finished_utc": "2026-11-25T17:05:22.311Z",
+  "git_commit": "c762c3f30829f8c26d24757c12f2c9b36cfedfd1",
+  "ldpp_folder_uncommitted_changes": false,
+  "environment": {
+    "node": "v22.23.5",
+    "platform": "linux",
+    "python": "Python 3.13.18"
+  },
+  "fixtures": "synthetic only (tests/support/world.ts, scripts/fixed.ts); unique canary per fixture",
+  "suites": [
+    {
+      "suite": "LDPP-V8 (node --test)",
+      "exit": 0,
+      "duration_ms": 2542,
+      "tests": 46,
+      "pass": 46,
+      "fail": 0,
+      "skipped": 0,
+      "todo": 0,
+      "failed": [],
+      "ids": [
+        "L32a",
+        "L32b",
+        "L32c",
+        "L32d",
+        "L33",
+        "L09/L34",
+        "L24",
+        "L25",
+        "L26",
+        "L27",
+        "L28",
+        "L41",
+        "L43",
+        "L40",
+        "L06",
+        "L07",
+        "L08",
+        "L10",
+        "L11",
+        "L12/L13/L14",
+        "L15",
+        "L16",
+        "L17",
+        "L18",
+        "L19",
+        "L30",
+        "L31",
+        "L36",
+        "L37",
+        "L20",
+        "L21",
+        "L22",
+        "L23",
+        "L29",
+        "L42a",
+        "L42b",
+        "L42c",
+        "L01",
+        "L02",
+        "L02b",
+        "L04",
+        "L03",
+        "L05",
+        "L35",
+        "L38",
+        "L39"
+      ]
+    },
+    {
+      "suite": "LDPP-V8 Python vector cross-check (same author)",
+      "exit": 0,
+      "tests": 31,
+      "pass": 31,
+      "fail": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "suite": "check-schemas-compile.mjs",
+      "exit": 0,
+      "note": "check-schemas-compile: 17 schemas compile in Ajv strict mode"
+    },
+    {
+      "suite": "check-load.mjs",
+      "exit": 0,
+      "note": "check-load: 21 modules load under node type stripping"
+    },
+    {
+      "suite": "gen-schemas.ts --check",
+      "exit": 0,
+      "note": "schemas up to date 17"
+    },
+    {
+      "suite": "gen-openapi.ts --check",
+      "exit": 0,
+      "note": "openapi up to date"
+    },
+    {
+      "suite": "gen-vectors.ts --check",
+      "exit": 0,
+      "note": "vectors up to date"
+    },
+    {
+      "suite": "gen-examples.ts --check",
+      "exit": 0,
+      "note": "examples up to date"
+    },
+    {
+      "suite": "OLIP 1.0 protocol (frozen) regression",
+      "dir": "OLIP-Site-V1/protocol",
+      "exit": 0,
+      "duration_ms": 9220,
+      "tests": 24,
+      "pass": 24,
+      "fail": 0,
+      "skipped": 0,
+      "todo": 0,
+      "failed": []
+    },
+    {
+      "suite": "OLIP 5.0 sealed thread regression",
+      "dir": "SLT-V5",
+      "exit": 0,
+      "duration_ms": 29709,
+      "tests": 99,
+      "pass": 99,
+      "fail": 0,
+      "skipped": 0,
+      "todo": 0,
+      "failed": []
+    },
+    {
+      "suite": "OLIP 6.0 confidential tasks regression",
+      "dir": "CTE-V6",
+      "exit": 0,
+      "duration_ms": 27555,
+      "tests": 77,
+      "pass": 77,
+      "fail": 0,
+      "skipped": 0,
+      "todo": 0,
+      "failed": []
+    },
+    {
+      "suite": "OLIP 7.0 payments regression",
+      "dir": "PAY-V7",
+      "exit": 0,
+      "duration_ms": 30393,
+      "tests": 86,
+      "pass": 85,
+      "fail": 0,
+      "skipped": 1,
+      "todo": 0,
+      "failed": []
+    }
+  ],
+  "statement": "Results of automated tests run by the sponsor's build agent. Not an independent review, audit or certification."
+}

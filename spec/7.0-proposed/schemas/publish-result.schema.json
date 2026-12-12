@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/7.0-proposed/schemas/publish-result.schema.json",
+  "title": "publish-result",
+  "type": "object",
+  "properties": {
+    "payment_request_id": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/id"
+    },
+    "request_digest": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/digest"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "state": {
+      "const": "available_for_review"
+    }
+  },
+  "required": [
+    "payment_request_id",
+    "request_digest",
+    "revision",
+    "state"
+  ],
+  "additionalProperties": false
+}

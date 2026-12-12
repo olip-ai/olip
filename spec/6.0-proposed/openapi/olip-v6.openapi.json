@@ -1,0 +1,1761 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "OLIP 6.0 Confidential Task Execution (proposed reference)",
+  "version": "6.0.0-proposed.1",
+  "description": "PROPOSED, test-only, fictional data. Generated from the reference router (scripts/gen-openapi.ts). Not deployed, not a ratified OLIP standard. No route returns document plaintext; secure routes need a device-bound session plus a per-request device signature (x-olip-cte-proof)."
+ },
+ "servers": [
+  {
+   "url": "https://cte.fictional.test",
+   "description": "Illustrative only, NOT a working endpoint"
+  }
+ ],
+ "paths": {
+  "/olip/v6/capabilities": {
+   "get": {
+    "operationId": "getCapabilities",
+    "summary": "Metadata plane (safe for MCP/A2A adapters; returns no plaintext)",
+    "security": [],
+    "parameters": [],
+    "x-olip-auth": "none",
+    "x-olip-rate-per-minute": 120,
+    "x-olip-max-body-bytes": 8192,
+    "responses": {
+     "200": {
+      "description": "OK (Cache-Control: no-store)",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/safeError"
+     }
+    }
+   }
+  },
+  "/olip/v6/matters/{matter_handle}/task-capabilities": {
+   "get": {
+    "operationId": "getMattersByTaskCapabilities",
+    "summary": "Metadata plane (safe for MCP/A2A adapters; returns no plaintext)",
+    "security": [
+     {
+      "cteSession": []
+     },
+     {
+      "assistantToken": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "matter_handle",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{5,100}$"
+      }
+     }
+    ],
+    "x-olip-auth": "plugin_or_secure",
+    "x-olip-rate-per-minute": 120,
+    "x-olip-max-body-bytes": 8192,
+    "responses": {
+     "200": {
+      "description": "OK (Cache-Control: no-store)",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/safeError"
+     }
+    }
+   }
+  },
+  "/olip/v6/matters/{matter_handle}/workflow-summary": {
+   "get": {
+    "operationId": "getMattersByWorkflowSummary",
+    "summary": "Metadata plane (safe for MCP/A2A adapters; returns no plaintext)",
+    "security": [
+     {
+      "cteSession": []
+     },
+     {
+      "assistantToken": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "matter_handle",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{5,100}$"
+      }
+     }
+    ],
+    "x-olip-auth": "plugin_or_secure",
+    "x-olip-rate-per-minute": 120,
+    "x-olip-max-body-bytes": 8192,
+    "responses": {
+     "200": {
+      "description": "OK (Cache-Control: no-store)",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/safeError"
+     }
+    }
+   }
+  },
+  "/olip/v6/tasks/proposals": {
+   "post": {
+    "operationId": "postTasksProposals",
+    "summary": "Metadata plane (safe for MCP/A2A adapters; returns no plaintext)",
+    "security": [
+     {
+      "cteSession": []
+     },
+     {
+      "assistantToken": []
+     }
+    ],
+    "parameters": [
+     {
+      "$ref": "#/components/parameters/idempotencyKey"
+     }
+    ],
+    "x-olip-auth": "plugin_or_secure",
+    "x-olip-rate-per-minute": 20,
+    "x-olip-max-body-bytes": 8192,
+    "responses": {
+     "201": {
+      "description": "OK (Cache-Control: no-store)",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/safeError"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "matter_handle": {},
+         "operation": {},
+         "requested_execution_mode": {},
+         "safe_purpose_label": {},
+         "input_handles": {}
+        },
+        "description": "Fields of urn:olip:spec:6.0-proposed:schema:task-proposal that the caller may set"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/olip/v6/tasks/{task_id}/status": {
+   "get": {
+    "operationId": "getTasksByStatus",
+    "summary": "Metadata plane (safe for MCP/A2A adapters; returns no plaintext)",
+    "security": [
+     {
+      "cteSession": []
+     },
+     {
+      "assistantToken": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "task_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{5,100}$"
+      }
+     }
+    ],
+    "x-olip-auth": "plugin_or_secure",
+    "x-olip-rate-per-minute": 120,
+    "x-olip-max-body-bytes": 8192,
+    "responses": {
+     "200": {
+      "description": "OK (Cache-Control: no-store)",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "urn:olip:spec:6.0-proposed:schema:task-status"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/safeError"
+     }
+    }
+   }
+  },
+  "/olip/v6/tasks/{task_id}/review-handoff": {
+   "get": {
+    "operationId": "getTasksByReviewHandoff",
+    "summary": "Metadata plane (safe for MCP/A2A adapters; returns no plaintext)",
+    "security": [
+     {
+      "cteSession": []
+     },
+     {
+      "assistantToken": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "task_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{5,100}$"
+      }
+     }
+    ],
+    "x-olip-auth": "plugin_or_secure",
+    "x-olip-rate-per-minute": 20,
+    "x-olip-max-body-bytes": 8192,
+    "responses": {
+     "200": {
+      "description": "OK (Cache-Control: no-store)",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/safeError"
+     }
+    }
+   }
+  },
+  "/olip/v6/tasks/{task_id}/events": {
+   "get": {
+    "operationId": "getTasksByEvents",
+    "summary": "Metadata plane (safe for MCP/A2A adapters; returns no plaintext)",
+    "security": [
+     {
+      "cteSession": []
+     },
+     {
+      "assistantToken": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "task_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{5,100}$"
+      }
+     }
+    ],
+    "x-olip-auth": "plugin_or_secure",
+    "x-olip-rate-per-minute": 120,
+    "x-olip-max-body-bytes": 8192,
+    "responses": {
+     "200": {
+      "description": "OK (Cache-Control: no-store)",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/safeError"
+     }
+    }
+   }
+  },
+  "/olip/v6/secure/session/challenge": {
+   "post": {
+    "operationId": "postSecureSessionChallenge",
+    "summary": "Device sign-in",
+    "security": [],
+    "parameters": [],
+    "x-olip-auth": "session",
+    "x-olip-rate-per-minute": 30,
+    "x-olip-max-body-bytes": 8192,
+    "responses": {
+     "200": {
+      "description": "OK (Cache-Control: no-store)",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/safeError"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "device_id": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/olip/v6/secure/session": {
+   "post": {
+    "operationId": "postSecureSession",
+    "summary": "Device sign-in",
+    "security": [],
+    "parameters": [],
+    "x-olip-auth": "session",
+    "x-olip-rate-per-minute": 30,
+    "x-olip-max-body-bytes": 8192,
+    "responses": {
+     "200": {
+      "description": "OK (Cache-Control: no-store)",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/safeError"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "device_id": {},
+         "challenge": {},
+         "signature_b64u": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/olip/v6/secure/assistant-link": {
+   "post": {
+    "operationId": "postSecureAssistantLink",
+    "summary": "Secure-client only (device-bound session + request proof). Never reachable with an assistant token.",
+    "security": [
+     {
+      "cteSession": []
+     }
+    ],
+    "parameters": [
+     {
+      "$ref": "#/components/parameters/idempotencyKey"
+     }
+    ],
+    "x-olip-auth": "secure",
+    "x-olip-rate-per-minute": 120,
+    "x-olip-max-body-bytes": 8192,
+    "responses": {
+     "200": {
+      "description": "OK (Cache-Control: no-store)",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/safeError"
+     }
+    },
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/olip/v6/secure/matters": {
+   "post": {
+    "operationId": "postSecureMatters",
+    "summary": "Secure-client only (device-bound session + request proof). Never reachable with an assistant token.",
+    "security": [
+     {
+      "cteSession": []
+     }
+    ],
+    "parameters": [
+     {
+      "$ref": "#/components/parameters/idempotencyKey"
+     }
+    ],
+    "x-olip-auth": "secure",
+    "x-olip-rate-per-minute": 120,
+    "x-olip-max-body-bytes": 8192,
+    "responses": {
+     "201": {
+      "description": "OK (Cache-Control: no-store)",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/safeError"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "thread_ref": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/olip/v6/secure/matters/{matter_id}/firm-policy": {
+   "post": {
+    "operationId": "postSecureMattersByFirmPolicy",
+    "summary": "Secure-client only (device-bound session + request proof). Never reachable with an assistant token.",
+    "security": [
+     {
+      "cteSession": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "matter_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{5,100}$"
+      }
+     },
+     {
+      "$ref": "#/components/parameters/idempotencyKey"
+     }
+    ],
+    "x-olip-auth": "secure",
+    "x-olip-rate-per-minute": 120,
+    "x-olip-max-body-bytes": 8192,
+    "responses": {
+     "200": {
+      "description": "OK (Cache-Control: no-store)",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/safeError"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "allowed_operations": {},
+         "allowed_modes": {},
+         "allowed_external_ai_providers": {},
+         "legal_hold": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/olip/v6/secure/matters/{matter_id}/documents": {
+   "post": {
+    "operationId": "postSecureMattersByDocuments",
+    "summary": "Secure-client only (device-bound session + request proof). Never reachable with an assistant token.",
+    "security": [
+     {
+      "cteSession": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "matter_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{5,100}$"
+      }
+     },
+     {
+      "$ref": "#/components/parameters/idempotencyKey"
+     }
+    ],
+    "x-olip-auth": "secure",
+    "x-olip-rate-per-minute": 120,
+    "x-olip-max-body-bytes": 8192,
+    "responses": {
+     "200": {
+      "description": "OK (Cache-Control: no-store)",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/safeError"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "resource_ref": {},
+         "owner": {},
+         "sensitivity": {},
+         "content_commitment": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/olip/v6/secure/matters/{matter_id}/audit-export": {
+   "get": {
+    "operationId": "getSecureMattersByAuditExport",
+    "summary": "Secure-client only (device-bound session + request proof). Never reachable with an assistant token.",
+    "security": [
+     {
+      "cteSession": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "matter_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{5,100}$"
+      }
+     }
+    ],
+    "x-olip-auth": "secure",
+    "x-olip-rate-per-minute": 120,
+    "x-olip-max-body-bytes": 8192,
+    "responses": {
+     "200": {
+      "description": "OK (Cache-Control: no-store)",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/safeError"
+     }
+    }
+   }
+  },
+  "/olip/v6/secure/handoffs/{handoff_id}/redeem": {
+   "post": {
+    "operationId": "postSecureHandoffsByRedeem",
+    "summary": "Secure-client only (device-bound session + request proof). Never reachable with an assistant token.",
+    "security": [
+     {
+      "cteSession": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "handoff_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{5,100}$"
+      }
+     },
+     {
+      "$ref": "#/components/parameters/idempotencyKey"
+     }
+    ],
+    "x-olip-auth": "secure",
+    "x-olip-rate-per-minute": 120,
+    "x-olip-max-body-bytes": 8192,
+    "responses": {
+     "200": {
+      "description": "OK (Cache-Control: no-store)",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/safeError"
+     }
+    },
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/olip/v6/secure/tasks/{task_id}/proposal": {
+   "get": {
+    "operationId": "getSecureTasksByProposal",
+    "summary": "Secure-client only (device-bound session + request proof). Never reachable with an assistant token.",
+    "security": [
+     {
+      "cteSession": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "task_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{5,100}$"
+      }
+     }
+    ],
+    "x-olip-auth": "secure",
+    "x-olip-rate-per-minute": 120,
+    "x-olip-max-body-bytes": 8192,
+    "responses": {
+     "200": {
+      "description": "OK (Cache-Control: no-store)",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/safeError"
+     }
+    }
+   }
+  },
+  "/olip/v6/secure/tasks/{task_id}/approve": {
+   "post": {
+    "operationId": "postSecureTasksByApprove",
+    "summary": "Secure-client only (device-bound session + request proof). Never reachable with an assistant token.",
+    "security": [
+     {
+      "cteSession": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "task_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{5,100}$"
+      }
+     },
+     {
+      "$ref": "#/components/parameters/idempotencyKey"
+     }
+    ],
+    "x-olip-auth": "secure",
+    "x-olip-rate-per-minute": 120,
+    "x-olip-max-body-bytes": 65536,
+    "responses": {
+     "200": {
+      "description": "OK (Cache-Control: no-store)",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/safeError"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "manifest": {},
+         "manifest_sha256": {},
+         "approval_signature_b64u": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/olip/v6/secure/tasks/{task_id}/run": {
+   "post": {
+    "operationId": "postSecureTasksByRun",
+    "summary": "Secure-client only (device-bound session + request proof). Never reachable with an assistant token.",
+    "security": [
+     {
+      "cteSession": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "task_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{5,100}$"
+      }
+     },
+     {
+      "$ref": "#/components/parameters/idempotencyKey"
+     }
+    ],
+    "x-olip-auth": "secure",
+    "x-olip-rate-per-minute": 120,
+    "x-olip-max-body-bytes": 8192,
+    "responses": {
+     "200": {
+      "description": "OK (Cache-Control: no-store)",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/safeError"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "grant_id": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/olip/v6/secure/tasks/{task_id}/checkpoint": {
+   "post": {
+    "operationId": "postSecureTasksByCheckpoint",
+    "summary": "Secure-client only (device-bound session + request proof). Never reachable with an assistant token.",
+    "security": [
+     {
+      "cteSession": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "task_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{5,100}$"
+      }
+     },
+     {
+      "$ref": "#/components/parameters/idempotencyKey"
+     }
+    ],
+    "x-olip-auth": "secure",
+    "x-olip-rate-per-minute": 600,
+    "x-olip-max-body-bytes": 8192,
+    "responses": {
+     "200": {
+      "description": "OK (Cache-Control: no-store)",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/safeError"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "attempt_id": {},
+         "fencing_token": {},
+         "resource_ref": {},
+         "version": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/olip/v6/secure/tasks/{task_id}/pause": {
+   "post": {
+    "operationId": "postSecureTasksByPause",
+    "summary": "Secure-client only (device-bound session + request proof). Never reachable with an assistant token.",
+    "security": [
+     {
+      "cteSession": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "task_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{5,100}$"
+      }
+     },
+     {
+      "$ref": "#/components/parameters/idempotencyKey"
+     }
+    ],
+    "x-olip-auth": "secure",
+    "x-olip-rate-per-minute": 120,
+    "x-olip-max-body-bytes": 8192,
+    "responses": {
+     "200": {
+      "description": "OK (Cache-Control: no-store)",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/safeError"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "attempt_id": {},
+         "fencing_token": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/olip/v6/secure/tasks/{task_id}/complete": {
+   "post": {
+    "operationId": "postSecureTasksByComplete",
+    "summary": "Secure-client only (device-bound session + request proof). Never reachable with an assistant token.",
+    "security": [
+     {
+      "cteSession": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "task_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{5,100}$"
+      }
+     },
+     {
+      "$ref": "#/components/parameters/idempotencyKey"
+     }
+    ],
+    "x-olip-auth": "secure",
+    "x-olip-rate-per-minute": 120,
+    "x-olip-max-body-bytes": 32768,
+    "responses": {
+     "200": {
+      "description": "OK (Cache-Control: no-store)",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/safeError"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "attempt_id": {},
+         "fencing_token": {},
+         "output_commitment": {},
+         "work_product_receipt": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/olip/v6/secure/tasks/{task_id}/cancel": {
+   "post": {
+    "operationId": "postSecureTasksByCancel",
+    "summary": "Secure-client only (device-bound session + request proof). Never reachable with an assistant token.",
+    "security": [
+     {
+      "cteSession": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "task_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{5,100}$"
+      }
+     },
+     {
+      "$ref": "#/components/parameters/idempotencyKey"
+     }
+    ],
+    "x-olip-auth": "secure",
+    "x-olip-rate-per-minute": 120,
+    "x-olip-max-body-bytes": 8192,
+    "responses": {
+     "200": {
+      "description": "OK (Cache-Control: no-store)",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/safeError"
+     }
+    },
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/olip/v6/secure/tasks/{task_id}/revoke": {
+   "post": {
+    "operationId": "postSecureTasksByRevoke",
+    "summary": "Secure-client only (device-bound session + request proof). Never reachable with an assistant token.",
+    "security": [
+     {
+      "cteSession": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "task_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{5,100}$"
+      }
+     },
+     {
+      "$ref": "#/components/parameters/idempotencyKey"
+     }
+    ],
+    "x-olip-auth": "secure",
+    "x-olip-rate-per-minute": 120,
+    "x-olip-max-body-bytes": 8192,
+    "responses": {
+     "200": {
+      "description": "OK (Cache-Control: no-store)",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/safeError"
+     }
+    },
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/olip/v6/secure/tasks/{task_id}/review-complete": {
+   "post": {
+    "operationId": "postSecureTasksByReviewComplete",
+    "summary": "Secure-client only (device-bound session + request proof). Never reachable with an assistant token.",
+    "security": [
+     {
+      "cteSession": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "task_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{5,100}$"
+      }
+     },
+     {
+      "$ref": "#/components/parameters/idempotencyKey"
+     }
+    ],
+    "x-olip-auth": "secure",
+    "x-olip-rate-per-minute": 120,
+    "x-olip-max-body-bytes": 8192,
+    "responses": {
+     "200": {
+      "description": "OK (Cache-Control: no-store)",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/safeError"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "output_commitment": {},
+         "review_signature_b64u": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/olip/v6/secure/tasks/{task_id}/result": {
+   "get": {
+    "operationId": "getSecureTasksByResult",
+    "summary": "Secure-client only (device-bound session + request proof). Never reachable with an assistant token.",
+    "security": [
+     {
+      "cteSession": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "task_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{5,100}$"
+      }
+     }
+    ],
+    "x-olip-auth": "secure",
+    "x-olip-rate-per-minute": 120,
+    "x-olip-max-body-bytes": 8192,
+    "responses": {
+     "200": {
+      "description": "OK (Cache-Control: no-store)",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/safeError"
+     }
+    }
+   }
+  },
+  "/olip/v6/secure/tasks/{task_id}/receipts": {
+   "get": {
+    "operationId": "getSecureTasksByReceipts",
+    "summary": "Secure-client only (device-bound session + request proof). Never reachable with an assistant token.",
+    "security": [
+     {
+      "cteSession": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "task_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{5,100}$"
+      }
+     }
+    ],
+    "x-olip-auth": "secure",
+    "x-olip-rate-per-minute": 120,
+    "x-olip-max-body-bytes": 8192,
+    "responses": {
+     "200": {
+      "description": "OK (Cache-Control: no-store)",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/safeError"
+     }
+    }
+   }
+  },
+  "/olip/v6/secure/tasks/{task_id}/purge": {
+   "post": {
+    "operationId": "postSecureTasksByPurge",
+    "summary": "Secure-client only (device-bound session + request proof). Never reachable with an assistant token.",
+    "security": [
+     {
+      "cteSession": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "task_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{5,100}$"
+      }
+     },
+     {
+      "$ref": "#/components/parameters/idempotencyKey"
+     }
+    ],
+    "x-olip-auth": "secure",
+    "x-olip-rate-per-minute": 120,
+    "x-olip-max-body-bytes": 8192,
+    "responses": {
+     "200": {
+      "description": "OK (Cache-Control: no-store)",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/safeError"
+     }
+    },
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/olip/v6/secure/tasks/{task_id}/disclosure-intents": {
+   "post": {
+    "operationId": "postSecureTasksByDisclosureIntents",
+    "summary": "Secure-client only (device-bound session + request proof). Never reachable with an assistant token.",
+    "security": [
+     {
+      "cteSession": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "task_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{5,100}$"
+      }
+     },
+     {
+      "$ref": "#/components/parameters/idempotencyKey"
+     }
+    ],
+    "x-olip-auth": "secure",
+    "x-olip-rate-per-minute": 120,
+    "x-olip-max-body-bytes": 8192,
+    "responses": {
+     "201": {
+      "description": "OK (Cache-Control: no-store)",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/safeError"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "payload_commitment": {},
+         "attachment_commitments": {},
+         "recipient_actor_id": {},
+         "recipient_firm_id": {},
+         "destination_mode": {},
+         "purpose": {},
+         "provider_id": {},
+         "recipient_binding_digest": {},
+         "acknowledged_leaves_e2ee_boundary": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/olip/v6/secure/tasks/{task_id}/disclosures/{intent_id}/approve": {
+   "post": {
+    "operationId": "postSecureTasksByDisclosuresByApprove",
+    "summary": "Secure-client only (device-bound session + request proof). Never reachable with an assistant token.",
+    "security": [
+     {
+      "cteSession": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "task_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{5,100}$"
+      }
+     },
+     {
+      "name": "intent_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{5,100}$"
+      }
+     },
+     {
+      "$ref": "#/components/parameters/idempotencyKey"
+     }
+    ],
+    "x-olip-auth": "secure",
+    "x-olip-rate-per-minute": 120,
+    "x-olip-max-body-bytes": 8192,
+    "responses": {
+     "200": {
+      "description": "OK (Cache-Control: no-store)",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/safeError"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "intent_digest": {},
+         "approval_signature_b64u": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/olip/v6/secure/tasks/{task_id}/disclosures/{intent_id}/release": {
+   "post": {
+    "operationId": "postSecureTasksByDisclosuresByRelease",
+    "summary": "Secure-client only (device-bound session + request proof). Never reachable with an assistant token.",
+    "security": [
+     {
+      "cteSession": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "task_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{5,100}$"
+      }
+     },
+     {
+      "name": "intent_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{5,100}$"
+      }
+     },
+     {
+      "$ref": "#/components/parameters/idempotencyKey"
+     }
+    ],
+    "x-olip-auth": "secure",
+    "x-olip-rate-per-minute": 120,
+    "x-olip-max-body-bytes": 8192,
+    "responses": {
+     "200": {
+      "description": "OK (Cache-Control: no-store)",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/safeError"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "intent_digest": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/olip/v6/secure/tasks/{task_id}/disclosures/{intent_id}/submitted": {
+   "post": {
+    "operationId": "postSecureTasksByDisclosuresBySubmitted",
+    "summary": "Secure-client only (device-bound session + request proof). Never reachable with an assistant token.",
+    "security": [
+     {
+      "cteSession": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "task_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{5,100}$"
+      }
+     },
+     {
+      "name": "intent_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{5,100}$"
+      }
+     },
+     {
+      "$ref": "#/components/parameters/idempotencyKey"
+     }
+    ],
+    "x-olip-auth": "secure",
+    "x-olip-rate-per-minute": 120,
+    "x-olip-max-body-bytes": 8192,
+    "responses": {
+     "200": {
+      "description": "OK (Cache-Control: no-store)",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/safeError"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "release_id": {},
+         "v5_event_ids": {},
+         "external_receipt_digest": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/olip/v6/secure/tasks/{task_id}/disclosures/{intent_id}/firm-ack": {
+   "post": {
+    "operationId": "postSecureTasksByDisclosuresByFirmAck",
+    "summary": "Secure-client only (device-bound session + request proof). Never reachable with an assistant token.",
+    "security": [
+     {
+      "cteSession": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "task_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{5,100}$"
+      }
+     },
+     {
+      "name": "intent_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{5,100}$"
+      }
+     },
+     {
+      "$ref": "#/components/parameters/idempotencyKey"
+     }
+    ],
+    "x-olip-auth": "secure",
+    "x-olip-rate-per-minute": 120,
+    "x-olip-max-body-bytes": 262144,
+    "responses": {
+     "200": {
+      "description": "OK (Cache-Control: no-store)",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/safeError"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "receipts": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "securitySchemes": {
+   "cteSession": {
+    "type": "apiKey",
+    "in": "header",
+    "name": "authorization",
+    "description": "'CTE-Session <token>' from a device-signed login, PLUS header x-olip-cte-proof: a fresh device signature over method, path, body digest, nonce and time (single use, 60 s)."
+   },
+   "assistantToken": {
+    "type": "http",
+    "scheme": "bearer",
+    "description": "Short-lived token the person creates in the secure client for their assistant. Scopes: cte:capabilities, cte:propose, cte:status, cte:handoff. Refused on every /secure route."
+   }
+  },
+  "parameters": {
+   "idempotencyKey": {
+    "name": "idempotency-key",
+    "in": "header",
+    "required": true,
+    "schema": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9_-]{8,80}$"
+    }
+   }
+  },
+  "responses": {
+   "safeError": {
+    "description": "Fixed, safe error taxonomy; uniform 404 for missing and not visible",
+    "content": {
+     "application/json": {
+      "schema": {
+       "type": "object",
+       "properties": {
+        "error": {
+         "type": "object",
+         "properties": {
+          "code": {
+           "enum": [
+            "unauthenticated",
+            "forbidden_scope",
+            "not_found_or_not_visible",
+            "state_conflict",
+            "source_version_changed",
+            "approval_mismatch",
+            "policy_changed",
+            "idempotency_conflict",
+            "grant_expired",
+            "grant_revoked",
+            "security_blocked",
+            "unsupported_operation",
+            "unsupported_execution_mode",
+            "unsupported_crypto",
+            "invalid_request",
+            "idempotency_key_required",
+            "payload_too_large",
+            "csrf_rejected",
+            "proof_invalid",
+            "disclosure_not_authorized",
+            "rate_limited",
+            "crypto_unavailable",
+            "trusted_client_unavailable",
+            "parser_rejected",
+            "output_rejected",
+            "egress_blocked"
+           ]
+          },
+          "reason": {
+           "type": "string"
+          },
+          "safe_message": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "code",
+          "safe_message"
+         ]
+        },
+        "correlation_id": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

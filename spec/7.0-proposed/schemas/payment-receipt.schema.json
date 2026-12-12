@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/7.0-proposed/schemas/payment-receipt.schema.json",
+  "title": "payment-receipt",
+  "type": "object",
+  "properties": {
+    "olip_version": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/olip_version"
+    },
+    "schema": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "receipt_id": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "request_digest": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/digest"
+    },
+    "payment_request_id": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/id"
+    },
+    "attempt_id": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/id"
+    },
+    "firm_id": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/id"
+    },
+    "currency": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/currency"
+    },
+    "amount_minor": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/positive_minor"
+    },
+    "refunded_minor": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/minor"
+    },
+    "provider": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/provider"
+    },
+    "provider_ref_masked": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 12
+    },
+    "provider_status": {
+      "const": "succeeded"
+    },
+    "financial_status": {
+      "enum": [
+        "payment_succeeded",
+        "settlement_pending",
+        "settled",
+        "partial_refund",
+        "fully_refunded",
+        "disputed",
+        "reversed"
+      ]
+    },
+    "facets": {
+      "type": "object",
+      "properties": {
+        "dispute": {
+          "enum": [
+            "none",
+            "open",
+            "won",
+            "lost",
+            "warning_closed"
+          ]
+        },
+        "settlement": {
+          "enum": [
+            "pending",
+            "funds_available_at_provider"
+          ]
+        }
+      },
+      "required": [
+        "dispute",
+        "settlement"
+      ],
+      "additionalProperties": false
+    },
+    "evidence_refs": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/digest"
+      }
+    },
+    "issued_at": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/time"
+    },
+    "signer_role": {
+      "const": "olip_relay_evidence"
+    },
+    "protection": {
+      "enum": [
+        "server_protected_not_e2ee",
+        "v5_e2ee_envelope"
+      ]
+    },
+    "statement": {
+      "type": "string",
+      "maxLength": 240
+    },
+    "fictional": {
+      "type": "boolean"
+    },
+    "signature": {
+      "$ref": "https://olip.ai/spec/7.0-proposed/schemas/common.schema.json#/$defs/signature"
+    }
+  },
+  "required": [
+    "olip_version",
+    "schema",
+    "receipt_id",
+    "revision",
+    "request_digest",
+    "payment_request_id",
+    "attempt_id",
+    "firm_id",
+    "currency",
+    "amount_minor",
+    "refunded_minor",
+    "provider",
+    "provider_ref_masked",
+    "provider_status",
+    "financial_status",
+    "facets",
+    "evidence_refs",
+    "issued_at",
+    "signer_role",
+    "protection",
+    "statement",
+    "fictional",
+    "signature"
+  ],
+  "additionalProperties": false
+}

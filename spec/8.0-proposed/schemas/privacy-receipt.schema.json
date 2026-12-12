@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olip.ai/spec/8.0-proposed/schemas/privacy-receipt.schema.json",
+  "title": "privacy-receipt",
+  "description": "Signed privacy receipt. Contains no case content, contact detail or secret.",
+  "type": "object",
+  "properties": {
+    "olip_version": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/olip_version"
+    },
+    "profile": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/profile"
+    },
+    "domain": {
+      "const": "olip.ldpp/1.0.0/privacy-receipt",
+      "description": "Signature domain separation: the signed body names its own type, so a privacy receipt can never verify as another OLIP object."
+    },
+    "receipt_id": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/receipt_id"
+    },
+    "receipt_type": {
+      "enum": [
+        "privacy_policy_activated",
+        "processing_allowed",
+        "processing_denied",
+        "disclosure_completed",
+        "policy_revoked",
+        "retention_action_completed"
+      ]
+    },
+    "issuer": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/party_id"
+    },
+    "audience": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/party_id"
+    },
+    "session_ref": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/session_ref"
+    },
+    "matter_ref": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/matter_ref"
+    },
+    "policy": {
+      "type": "object",
+      "properties": {
+        "policy_id": {
+          "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/policy_id"
+        },
+        "policy_version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "policy_hash": {
+          "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/digest"
+        }
+      },
+      "required": [
+        "policy_id",
+        "policy_version",
+        "policy_hash"
+      ],
+      "additionalProperties": false
+    },
+    "action": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/action"
+    },
+    "outcome": {
+      "enum": [
+        "allowed",
+        "denied",
+        "completed",
+        "revoked",
+        "destroyed",
+        "archived",
+        "activated"
+      ]
+    },
+    "error_code": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/error_code"
+    },
+    "evidence_ref": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/evidence_id"
+    },
+    "processor_id": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/party_id"
+    },
+    "recipient_id": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/party_id"
+    },
+    "content_commitment": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/commitment"
+    },
+    "issued_at": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/time"
+    },
+    "expires_at": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/time"
+    },
+    "nonce": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/nonce"
+    },
+    "key_id": {
+      "type": "string",
+      "maxLength": 80,
+      "pattern": "^[A-Za-z0-9_.:-]{3,80}$"
+    },
+    "statement": {
+      "const": "This receipt records the issuer's own policy decision and the state it observed. It is not proof of what any other party, including an AI provider, does with data."
+    },
+    "signature": {
+      "$ref": "https://olip.ai/spec/8.0-proposed/schemas/common.schema.json#/$defs/signature"
+    }
+  },
+  "required": [
+    "olip_version",
+    "profile",
+    "domain",
+    "receipt_id",
+    "receipt_type",
+    "issuer",
+    "audience",
+    "session_ref",
+    "policy",
+    "action",
+    "outcome",
+    "issued_at",
+    "nonce",
+    "key_id",
+    "statement",
+    "signature"
+  ],
+  "additionalProperties": false
+}
