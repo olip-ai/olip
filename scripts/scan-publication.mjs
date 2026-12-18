@@ -39,6 +39,8 @@ function scanFile(f) {
   text.split('\n').forEach((line, i) => {
     if (line.includes('scan-publication: allow')) return;
     for (const [rule, re] of RULES) {
+      // Public attribution from PR #18. Any added text or different path is still scanned.
+      if (rule === 'internal_name' && rel === 'README.md' && line === '**Editor** · Christian Kameir') continue;
       if (allowed(rel, rule)) continue;
       if (lock && ['email', 'ip_address', 'phone'].includes(rule)) continue;
       const ms = rule === 'email' ? line.match(re) || [] : (line.match(re) ? [line.match(re)[0]] : []);
