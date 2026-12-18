@@ -18,3 +18,11 @@
 3f876c273d3a54783c033612fbb4d3b5156ce8c8:protocol/v3-draft/examples/valid/events-page.json:generic-api-key:651
 3f876c273d3a54783c033612fbb4d3b5156ce8c8:protocol/v3-draft/examples/valid/events-page.json:generic-api-key:683
 3f876c273d3a54783c033612fbb4d3b5156ce8c8:protocol/v3-draft/tests/capsule.test.mjs:generic-api-key:46
+# Historical fictional vectors in the December 12 site import, commit d51d979 only.
+# 5.0: two credential IDs and a throwaway test key. 6.0: public signing key.
+# 7.0: payment idempotency key. Each entry matches one finding in that commit only.
+d51d979befea9c9d902994fe2183f3b6eda833f9:spec/5.0-proposed/vectors/slt-5.0-vectors.json:generic-api-key:105
+d51d979befea9c9d902994fe2183f3b6eda833f9:spec/5.0-proposed/vectors/slt-5.0-vectors.json:generic-api-key:164
+d51d979befea9c9d902994fe2183f3b6eda833f9:spec/5.0-proposed/vectors/slt-5.0-vectors.json:generic-api-key:81
+d51d979befea9c9d902994fe2183f3b6eda833f9:spec/6.0-proposed/vectors/cte-6.0-vectors.json:generic-api-key:68
+d51d979befea9c9d902994fe2183f3b6eda833f9:spec/7.0-proposed/vectors/golden-vectors.json:generic-api-key:417
