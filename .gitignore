@@ -7,5 +7,7 @@ build/
 static/downloads/
 static/spec/
 static/schemas/
-src/data/validators-0.1.js
 __pycache__/
+sdk/validator/generated.cjs
+sdk/validator/dist/
+static/sdk/
