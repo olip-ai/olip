@@ -68,21 +68,23 @@ The underlying request and response bodies are the [fictional examples](/spec/do
 
 ## 4. Validate your own payloads (5 minutes)
 
-Paste any OLIP object into the in-browser [schema validator](/validator/), which runs entirely in your browser against the published schemas. Or validate in code:
+Use the [browser validator](/validator/) with fictional data. Choose the payload type and paste the object inside the example's `example` field. The tool checks 15 core and five optional payload schemas in OLIP 1.0.0. A [digest comparison](/validator/#consent-digest) is available separately for handoff previews. Neither check verifies signatures, consent or delivery.
 
-```js
-import Ajv2020 from "ajv/dist/2020.js";
-import addFormats from "ajv-formats";
-const ajv = new Ajv2020({ allErrors: true, strict: false });
-addFormats(ajv);
-for (const name of ["common", "casebrief"]) {
-  ajv.addSchema(await (await fetch(`https://olip.ai/spec/0.1/schemas/${name}.json`)).json());
-}
-const validate = ajv.getSchema("https://olip.ai/spec/0.1/schemas/casebrief.json");
-console.log(validate(myCaseBrief) ? "valid" : validate.errors);
+For local use, download the [offline SDK](pathname:///sdk/olip-validator-1.0.0.zip) and its [SHA-256 checksum](pathname:///sdk/olip-validator-1.0.0.zip.sha256). Extract the archive and run the included example with Node.js 20 or later.
+
+```sh
+node cli.mjs --list
+node cli.mjs 0.1/casebrief casebrief.json
 ```
 
-Some schemas reference others (for example `handoff.json` references `common.json` and `status-event.json`); load the whole set from [`olip-0.1-schemas.zip`](pathname:///downloads/olip-0.1-schemas.zip) to be safe.
+To use the same checks in JavaScript, save this code as `check.mjs` beside the extracted files and run `node check.mjs`.
+
+```js
+import { readFileSync } from 'node:fs';
+import { validateJson } from './olip-validator.mjs';
+const report = validateJson('0.1/casebrief', readFileSync('casebrief.json', 'utf8'));
+console.log(report.valid, report.issues);
+```
 
 ## 5. Run the conformance suite against your own endpoint (10 minutes)
 
