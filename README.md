@@ -17,6 +17,10 @@ The [sponsor's status page](https://olip.ai/spec/status/) lists **5.2.1** as cur
 
 **Fictional data only.** No account is required. OLIP has no standards-body adoption or certification. The examples provide technical information and do not give legal advice.
 
+## Validate a fictional handoff
+
+The [validator SDK](sdk/validator/) powers the browser and the offline command-line tool. It checks 20 payload schemas in the frozen 1.0.0 release and offers a separate consent digest comparison. It does not verify signatures or establish consent.
+
 ## Verify the frozen handoff
 
 From the repository root with Node.js 20 or later, run the offline check. No installation is needed.

@@ -170,6 +170,9 @@ try {
     vp.on('console', (m) => { if (m.type() === 'error') verr.push(m.text()); });
     await vp.goto(BASE + '/validator/', {waitUntil: 'networkidle'});
     await vp.waitForTimeout(800);
+    const network = [];
+    vp.on('request', r => network.push(r.resourceType()));
+    vp.on('pageerror', e => verr.push(e.message));
     await vp.selectOption('#exampleSel', '07-casebrief.json');
     await vp.getByRole('button', {name: 'Validate', exact: true}).click();
     const vtext = (await vp.textContent('main')) || '';
@@ -177,13 +180,40 @@ try {
     await vp.fill('#payload', '{"olip_version": "0.1"}');
     await vp.getByRole('button', {name: 'Validate', exact: true}).click();
     check('validator reports errors for a broken payload', ((await vp.textContent('main')) || '').includes('Not valid against casebrief.json'));
-    results.validator = {consoleErrors: verr.slice(0, 3).map((e) => e.slice(0, 200))};
+    const samples = await vp.locator('#exampleSel option').evaluateAll(els =>
+      els.map(e => e.value).filter(v => v && v !== 'casebrief-invalid'));
+    const ids = new Set();
+    for (const sample of samples) {
+      await vp.selectOption('#exampleSel', sample);
+      ids.add(await vp.inputValue('#schemaSel'));
+      check('validator example ' + sample, await vp.getByText('Schema valid', {exact:true}).isVisible());
+    }
+    check('validator covers every payload type', ids.size === 20, String(ids.size));
+    await vp.fill('#payload', '{"fictionalMarker":"local-only-sample"}');
+    await vp.getByRole('button', {name:'Validate', exact:true}).click();
+    const download = vp.waitForEvent('download');
+    await vp.getByRole('button', {name:'Download report'}).click();
+    const report = fs.readFileSync(await (await download).path(), 'utf8');
+    check('validator report excludes input', !JSON.parse(report).valid && !/fictionalMarker|local-only-sample/.test(report));
+    await vp.locator('#consent-digest').click();
+    await vp.getByRole('button', {name:'Compute digest'}).click();
+    await vp.getByText('Digest matches', {exact:true}).waitFor({timeout:5000});
+    const preview = JSON.parse(await vp.inputValue('#preview'));
+    preview.shared_fields[0].value = 'local-only-sample';
+    await vp.fill('#preview', JSON.stringify(preview));
+    check('editing invalidates the previous digest', !await vp.getByText('Digest matches', {exact:true}).isVisible());
+    await vp.getByRole('button', {name:'Compute digest'}).click();
+    await vp.getByText('Digest mismatch', {exact:true}).waitFor({timeout:5000});
+    const stored = await vp.evaluate(() => JSON.stringify([localStorage,sessionStorage,document.cookie]));
+    check('validator keeps inputs local and out of browser storage', network.length === 0 && !stored.includes('local-only-sample'), network.join(','));
+    check('validator has no browser errors', verr.length === 0, verr[0]?.slice(0,150));
+    results.validator = {schemaCount:ids.size, requestsDuringUse:network.length, consoleErrors: verr.slice(0, 3).map((e) => e.slice(0, 200))};
     await vctx.close();
 
     // 5. Accessibility (axe-core, WCAG 2.x A and AA rules) on key pages, light and dark.
     for (const scheme of ['light', 'dark']) {
       const actx = await browser.newContext({colorScheme: scheme}); const ap = await actx.newPage();
-      for (const pg of ['/', '/try/', '/docs/paths/', '/spec/status/', '/conformance/', '/community/', '/spec/versions/', '/docs/quickstart/']) {
+      for (const pg of ['/', '/try/', '/docs/paths/', '/spec/status/', '/conformance/', '/community/', '/spec/versions/', '/docs/quickstart/', '/validator/']) {
         await ap.goto(BASE + pg, {waitUntil: 'networkidle'});
         await ap.addScriptTag({content: axeSource});
         const r = await ap.evaluate(async () => (await window.axe.run(document, {runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']})).violations.map((v) => ({id: v.id, impact: v.impact, n: v.nodes.length})));

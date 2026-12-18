@@ -4,6 +4,9 @@
   "private": true,
   "description": "Source of https://olip.ai, the documentation site for OLIP (Open Legal Intake Protocol): OLIP 0.1 draft plus the optional 0.2 additions.",
   "scripts": {
+    "build:validator": "node scripts/build-validator.mjs",
+    "build:validator-page": "node scripts/build-validator-page.mjs",
+    "pretest": "npm run build:validator",
     "sync-spec": "node scripts/sync-spec.mjs",
     "start": "npm run sync-spec && docusaurus start",
     "build": "npm run sync-spec && docusaurus build && node scripts/postbuild.mjs",
