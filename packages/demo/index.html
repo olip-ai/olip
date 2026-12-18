@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-__HASH__'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>OLIP · SDK Playground</title>
+<style>__CSS__</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol viewBox="0 0 24 24" id="braces"><path d="M9 3H7Q5 3 5 5v5l-3 2 3 2v5q0 2 2 2h2M15 3h2q2 0 2 2v5l3 2-3 2v5q0 2-2 2h-2"/></symbol>
+<symbol viewBox="0 0 24 24" id="shield"><path d="m12 2 9 4v5q0 7-9 11-9-4-9-11V6Z M8 12l3 3 5-6"/></symbol>
+<symbol viewBox="0 0 24 24" id="down"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+<symbol viewBox="0 0 24 24" id="reset"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></symbol>
+<symbol viewBox="0 0 24 24" id="check"><path d="M5 12l4 4L19 6"/></symbol>
+<symbol viewBox="0 0 24 24" id="swap"><path d="M3 7h17l-4-4m5 14H4l4 4"/></symbol>
+<symbol viewBox="0 0 24 24" id="copy"><path d="M8 8h13v13H8zM4 16H3V3h13v1"/></symbol>
+<symbol viewBox="0 0 24 24" id="lock"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+<symbol viewBox="0 0 24 24" id="code"><path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></symbol>
+<symbol viewBox="0 0 24 24" id="alert"><path d="M12 6v7m0 4v.5"/></symbol>
+<symbol viewBox="0 0 24 24" id="play"><path d="M7 4l13 8-13 8Z"/></symbol>
+<symbol viewBox="0 0 24 24" id="expand"><path d="M5 9l7 7 7-7"/></symbol>
+</svg>
+<header><div class="wrap row">
+  <div class="identity"><span class="brand"><svg><use href="#braces"/></svg></span>OLIP<span class="divider"></span><span class="sub">SDK Playground</span></div>
+  <div class="row meta"><span class="private"><svg><use href="#lock"/></svg>Local only</span><span class="release">v0.1.0-rc.1</span></div>
+</div></header>
+<main class="wrap">
+<div class="hero">
+  <div><div class="eyebrow"><span></span>Developer quickstart</div>
+  <h1>Verify a handoff</h1>
+  <p>Change the recipient in a fictional legal intake and see what the SDK catches.</p></div>
+  <button id="resetBtn"><svg><use href="#reset"/></svg>Reset demo</button>
+</div>
+<noscript>Enable JavaScript to run the local SDK.</noscript>
+<div class="bench">
+  <section class="scenario">
+    <div class="row"><h2>Handoff preview</h2><span class="badge">Fictional data</span></div>
+    <div class="scene">
+      <div class="map">
+        <div class="node">
+          <div class="document">
+            <svg width="88" height="88" viewBox="0 0 88 88" fill="none" aria-hidden="true">
+              <g transform="rotate(-11 44 44)"><rect x="17" y="13" width="51" height="64" rx="7" fill="#267f90" stroke="#69b6bd"/></g>
+              <path d="M26 7h29l16 16v49q0 7-7 7H26q-7 0-7-7V14q0-7 7-7" fill="#e6fbf8" stroke="#c0fbf1"/>
+              <path d="M54 7v10q0 7 7 7h10" fill="#98d6ce"/>
+              <g stroke-linecap="round" stroke-width="4"><path d="M30 25h12" stroke="#078376"/><path d="M30 37h29m-29 9h27m-27 9h18m-18 9h23" stroke="#83b1b9"/></g>
+            </svg>
+          </div>
+          <strong>CaseBrief</strong><span>Revision 1</span>
+        </div>
+        <div class="bridge" aria-hidden="true"><i></i><div><svg><use id="bridgeIcon" href="#shield"/></svg></div><i></i></div>
+        <div class="node">
+          <div class="portrait"><div id="initials">DA</div></div>
+          <strong id="recipient">Dana Alvarez</strong><span id="who">Original recipient</span>
+        </div>
+      </div>
+      <div class="field"><span>Recipient ID</span><code id="recipientId">prf_test_alvarez</code></div>
+    </div>
+    <div class="actions">
+      <button class="primary" id="change"><svg><use href="#swap"/></svg><span>Change recipient</span></button>
+      <button class="outline" id="rerun"><svg><use href="#play"/></svg>Run again</button>
+    </div>
+  </section>
+  <section class="results">
+    <div class="row"><h2>Check results</h2><button id="report"><svg><use href="#down"/></svg>Report</button></div>
+    <div aria-live="polite" aria-atomic="true">
+      <div class="notice">
+        <span class="round"><svg><use id="signal" href="#check"/></svg></span>
+        <div><strong id="status">Checking the example…</strong><p id="reason">The SDK runs on this device.</p></div>
+      </div>
+      <dl>
+        <div><dt>Payload structure <small>OLIP 1.0</small></dt><dd id="shape">Checking</dd></div>
+        <div><dt>Consent digest <small>SHA-256</small></dt><dd id="digest">Checking</dd></div>
+        <div><dt>Signature verification</dt><dd>Not checked</dd></div>
+      </dl>
+    </div>
+    <details id="detail"><summary><svg><use href="#braces"/></svg><span id="detailsLabel">View digest comparison</span><svg><use href="#expand"/></svg></summary>
+      <div id="explain"></div>
+      <small>Stored in the example</small><code id="stored"></code>
+      <small>Computed by the SDK</small><code id="computed"></code>
+    </details>
+    <div class="note"><svg><use href="#lock"/></svg><p><b>Nothing sent.</b> A match does not prove consent or delivery.</p></div>
+  </section>
+</div>
+<section class="lab">
+  <div class="row"><h2><svg><use href="#code"/></svg>Run it locally</h2>
+    <div id="languages" role="group" aria-label="Language example">
+      <button aria-pressed="true">JavaScript</button><button aria-pressed="false">TypeScript</button><button aria-pressed="false">Python</button>
+    </div>
+  </div>
+  <p id="how"></p>
+  <code id="install"></code>
+  <div class="snippet">
+    <div class="row"><span id="filename">example.mjs</span><button id="copyBtn"><svg><use href="#copy"/></svg><span>Copy code</span></button></div>
+    <pre><code id="example"></code></pre>
+  </div>
+  <p id="command"></p>
+</section>
+<footer><span>Open Legal Intake Protocol · 1.0.0</span><span>Fictional example 08 · Wire version 0.1</span></footer>
+</main>
+<script>__JS__</script>
+<!--__LICENSES__-->
+</body></html>

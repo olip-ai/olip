@@ -11,3 +11,4 @@ __pycache__/
 sdk/validator/generated.cjs
 sdk/validator/dist/
 static/sdk/
+packages/out/

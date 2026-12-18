@@ -1,0 +1,16 @@
+{
+  "name": "@olip-ai/sdk",
+  "version": "0.1.0-rc.1",
+  "description": "Check fictional OLIP 1.0 handoff payloads and compare preview digests offline",
+  "license": "Apache-2.0 AND CC-BY-4.0 AND CC0-1.0",
+  "type": "module",
+  "engines": {"node": ">=20"},
+  "exports": {
+    ".": {"types": "./index.d.ts", "browser": "./index.js", "node": "./index.js", "default": "./index.js"}
+  },
+  "types": "./index.d.ts",
+  "files": ["index.js", "index.d.ts", "catalog.js", "catalog.d.ts", "olip-validator.mjs", "cli.mjs", "licenses", "examples", "NOTICE"],
+  "bin": {"olip-check": "./cli.mjs"},
+  "sideEffects": false,
+  "repository": {"type": "git", "url": "git+https://github.com/olip-ai/olip.git", "directory": "packages/sdk"}
+}

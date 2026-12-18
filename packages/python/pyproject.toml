@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools==84.2.1", "wheel==0.48.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "olip-sdk"
+version = "0.1.0rc1"
+requires-python = ">=3.10"
+readme = "README.md"
+description = "Local OLIP 1.0 handoff validation and preview digest comparison"
+license = "Apache-2.0 AND CC-BY-4.0 AND CC0-1.0"
+license-files = ["licenses/*", "NOTICE"]
+dependencies = ["jsonschema==4.26.0", "referencing==0.37.0"]
+
+[project.scripts]
+olip-check-py = "olip_sdk.__main__:main"
+
+[tool.setuptools]
+packages = ["olip_sdk"]
+
+[tool.setuptools.package-data]
+olip_sdk = ["*.json", "py.typed"]
