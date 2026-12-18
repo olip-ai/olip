@@ -47,7 +47,7 @@ examples[broken]={schema:defaultId,example:{...validSample,revision:0,created_at
 const pretty=x=>JSON.stringify(x,null,2);
 const sampleText=name=>pretty(examples[name].example);
 const title=name=>name==='casebrief'?'CaseBrief':name.replace(/-/g,' ').replace(/^./,c=>c.toUpperCase());
-const exampleLabel=name=>name===demo?'CaseBrief · valid':name===broken?'CaseBrief · two errors':title(name.slice(3,-5));
+const exampleLabel=name=>name==='06-intake-policy.json'?'Intake policy response':name===demo?'CaseBrief · valid':name===broken?'CaseBrief · two errors':title(name.slice(3,-5));
 const sdkUrl='/sdk/olip-validator-1.0.0.zip';
 const snippet=`import { validateJson } from './olip-validator.mjs';
 import { readFileSync } from 'node:fs';
@@ -218,7 +218,7 @@ function Workspace({digestMode}) {
           <option value="" disabled>Load example…</option>
           <optgroup label="Quick checks">{[demo,broken].map(k=><option value={k} key={k}>{exampleLabel(k)}</option>)}</optgroup>
           {['0.1','0.2'].map(v=><optgroup label={'OLIP '+v} key={v}>{Object.keys(examples).filter(k=>k.endsWith('.json')&&examples[k].schema.startsWith(v+'/')).sort().map(k=><option key={k} value={k}>{exampleLabel(k)}</option>)}</optgroup>)}
-          <optgroup label="Extracted components">{Object.keys(examples).filter(k=>k.startsWith('part/')).map(k=><option value={k} key={k}>{title(k.split('/')[2])}</option>)}</optgroup>
+          <optgroup label="Extracted components">{Object.keys(examples).filter(k=>k.startsWith('part/')).map(k=><option value={k} key={k}>{k==='part/0.1/intake-policy'?'Intake policy only':title(k.split('/')[2])}</option>)}</optgroup>
         </Select>
       </div>:<div className="ov-digest-intro">Compare a preview’s shared fields with its consent digest. <button onClick={()=>choose(preview)}>Load fictional preview</button></div>}
       <Editor source={source} id={digestMode?'preview':'payload'} onChange={s=>edit(s)}/>
