@@ -1,6 +1,6 @@
 # OLIP 2.0: the legal-client lifecycle
 
-> OLIP 2.0 is the current release of the Open Legal Intake Protocol, published by its sponsor. It adds the legal-client lifecycle after the handoff: conflict-aware intake, consultation, firm-confirmed engagement, ongoing communications and matter closure. OLIP 1.0 remains available, unchanged.
+> OLIP 2.0.0 adds conflict-aware intake, consultation, firm-confirmed engagement, ongoing communications and matter closure. It uses wire version `2.0` and leaves the 1.0 handoff unchanged. See the [release status](https://olip.ai/spec/status/) for later profiles.
 
 The examples and fixtures in this folder are **fictional test data**, and the reference host runs in **mock mode**. Nothing here sends real mail, calendar invites, payments or messages.
 

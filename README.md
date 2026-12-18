@@ -1,22 +1,50 @@
-# OLIP: Open Legal Intake Protocol
+# OLIP · Open Legal Intake Protocol
 
-**A common language for AI-to-lawyer connections.** OLIP is a proposed open protocol for authorized, interoperable legal intake of client and case data between AI agents and legal-professional systems, approved by the person for each recipient.
+OLIP lets a person review exactly what an AI assistant proposes to share with one legal professional. The person approves the disclosure. The receiving system can sign a receipt. A receipt alone does not mean that a lawyer read the message or accepted the matter.
 
-> **Status: DRAFT.** OLIP 0.2 (optional additions) on top of OLIP 0.1 (base). Not adopted by any standards body, bar or regulator. Not legal advice. All data in this repository is fictional. Current status: https://olip.ai/spec/status/
+[Try a fictional handoff](https://olip.ai/try/) · [Validate a sample](https://olip.ai/validator/) · [Read the release index](releases/1.0.0/index.json)
 
-This repository is the source of https://olip.ai: the specification, JSON Schemas, OpenAPI document, fictional examples, two reference mock endpoints (Node.js and Python), an MCP adapter, the public conformance suite, a browser-only simulation and the documentation website.
+## Which version do I need?
 
-## Try it
+| Release | Wire version | Where to start |
+|---|---|---|
+| **1.0.0** · Frozen handoff | `0.1` core and `0.2` optional additions | [Core](protocol/spec/OLIP-0.1-DRAFT.md) and [additions](protocol/spec/OLIP-0.2-DRAFT.md) for consent, delivery and status |
+| **2.0.0** · Lifecycle | `2.0` | [Lifecycle kit](protocol/v2/) for intake screening, consultation, engagement, messages and closure |
+| **3.0 draft** · Proposal | Experimental | [Agent compatibility proposal](protocol/v3-draft/) for evaluation only |
+| **5.2.1** · Sealed thread | `5.0` | [Published specification](https://olip.ai/spec/5.0/) and reference materials on the website |
 
-- In a browser, nothing to install: https://olip.ai/try/ (fictional simulation, no network requests).
-- Locally, in about 5 minutes (Node.js 20+):
+The [sponsor's status page](https://olip.ai/spec/status/) lists **5.2.1** as current as of 2026-12-17. This repository includes earlier reference kits and a historical website snapshot. The root site and handoff kit retain the private package version `0.2.0-draft`. Use the wire versions in the table when exchanging messages.
 
-```bash
+**Fictional data only.** No account is required. OLIP has no standards-body adoption or certification. The examples provide technical information and do not give legal advice.
+
+## Verify the frozen handoff
+
+From the repository root with Node.js 20 or later, run the offline check. No installation is needed.
+
+```sh
+node tools/verify-freeze.mjs
+```
+
+Expected result — **45/45 files verified** against the [published manifest](https://olip.ai/spec/1.0/OLIP-1.0-SHA256SUMS.txt). The release includes 21 schema documents, 19 examples, one OpenAPI document and four specification files. The original filenames containing `DRAFT` remain unchanged to preserve the published paths. The check establishes file integrity only.
+
+[How to reproduce the archive and run regression tests](releases/1.0.0/README.md)
+
+## Run a fictional exchange
+
+In the first terminal, start the local mock with Node.js 20 or later.
+
+```sh
 cd protocol
 npm ci
-npm start                 # fictional endpoint on http://127.0.0.1:8787
-npm run walkthrough       # in a second terminal: full fictional handoff, every response schema-checked
-npm run conformance -- --base http://127.0.0.1:8787   # 35 pass, 0 fail, 0 skip
+npm start
+```
+
+In a second terminal, start at the repository root. The walkthrough demonstrates success, refusal and withdrawal. The conformance command tests the local mock.
+
+```sh
+cd protocol
+npm run walkthrough
+npm run conformance -- --base http://127.0.0.1:8787
 ```
 
 ## Repository layout
@@ -30,7 +58,7 @@ npm run conformance -- --base http://127.0.0.1:8787   # 35 pass, 0 fail, 0 skip
 
 See [LICENSE.md](LICENSE.md) for the exact mapping. The name "OLIP" is not licensed by any of these licenses.
 
-## Build and test everything
+## Test the handoff and build the historical website
 
 ```bash
 npm ci && (cd protocol && npm ci)
@@ -48,4 +76,6 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md). Every normative change ships with a sch
 
 ## Sponsorship and governance
 
-OLIP was initiated and is initially sponsored by Digital Crossings Inc. Editor: Christian Kameir. Anyone may implement OLIP and run the conformance suite without paying the sponsor, using its products or holding any account. There is no certification and no paid ranking. See [GOVERNANCE.md](GOVERNANCE.md).
+**Editor** · Christian Kameir
+
+Digital Crossings Inc. is the initial sponsor. Anyone may implement OLIP and run the conformance suite without paying the sponsor, using its products or holding any account. There is no certification and no paid ranking. See [GOVERNANCE.md](GOVERNANCE.md).
