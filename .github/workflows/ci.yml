@@ -105,6 +105,8 @@ jobs:
         run: |
           node tools/verify-freeze.mjs
           python3 tools/test_freeze.py -v
+      - name: Audit locked website dependencies before running build scripts
+        run: npm audit --include=dev --audit-level=high
       - run: npm ci && (cd protocol && npm ci)
       - run: (cd protocol && npm test)
       - name: Release facts, browser simulation, content drift
@@ -115,8 +117,6 @@ jobs:
         run: npm install --no-save playwright@1.56.1 && npx playwright install --with-deps chromium && npm run check:built
       - name: Secret and personal-data scan of the source and the built site
         run: npm run scan && node scripts/scan-publication.mjs build
-      - name: Dependency audit (production dependencies)
-        run: npm audit --omit=dev --audit-level=high || echo "::warning::npm audit reported issues"
   secrets:
     name: Secret scan (gitleaks, full history)
     runs-on: ubuntu-latest
