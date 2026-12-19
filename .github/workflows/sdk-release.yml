@@ -1,0 +1,126 @@
+name: OLIP SDK release candidate
+on:
+  workflow_dispatch:
+    inputs:
+      destination:
+        description: Rehearse or publish one approved registry
+        type: choice
+        options: [rehearse, npm, pypi]
+        default: rehearse
+        required: true
+      reviewed_sha:
+        description: Exact approved main commit for publication
+        type: string
+        required: false
+
+permissions:
+  contents: read
+concurrency:
+  group: olip-sdk-release
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: github.repository == 'olip-ai/olip' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 27b2d0f8c42c141af9eb3243e99a9e26bc8eb03f
+          path: pages-snapshot
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '22.24.0'
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Prepare build tools
+        run: |
+          npm install -g npm@11.21.3 typescript@5.9.3
+          npm ci
+          (cd protocol && npm ci)
+          npm install --prefix "$RUNNER_TEMP/browser" playwright@1.56.1
+          "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install --with-deps chromium
+          echo "NODE_PATH=$RUNNER_TEMP/browser/node_modules" >> "$GITHUB_ENV"
+          python -m pip install build==1.6.1 setuptools==84.2.1 wheel==0.48.0 twine==7.0.0
+          python -m pip download --only-binary=:all: -d "$RUNNER_TEMP/wheels" jsonschema==4.26.0 referencing==0.37.0 setuptools==84.2.1 wheel==0.48.0
+          echo "PIP_FIND_LINKS=$RUNNER_TEMP/wheels" >> "$GITHUB_ENV"
+      - name: Rebuild, rehearse and verify the three packages
+        run: |
+          node tools/verify-freeze.mjs
+          python packages/build.py
+          bash packages/tests/verify.sh
+          (cd packages/out && sha256sum -c ../release/SHA256SUMS.txt)
+          python -m twine check --strict packages/out/*.whl packages/out/*.tar.gz
+          python packages/tests/registry.py
+          python packages/tests/public_gate.py
+          node scripts/stage-sdk.mjs pages-snapshot
+          node packages/tests/site.cjs pages-snapshot
+          node scripts/scan-publication.mjs packages/out/site
+          mkdir -p registry/npm registry/pypi
+          cp packages/out/*.tgz registry/npm/
+          cp packages/out/*.whl packages/out/*.tar.gz registry/pypi/
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: checked-sdk
+          path: registry/
+          if-no-files-found: error
+          retention-days: 3
+  publish:
+    needs: prepare
+    if: >-
+      (inputs.destination == 'npm' || inputs.destination == 'pypi') &&
+      inputs.reviewed_sha == github.sha && vars.OLIP_SDK_APPROVED_SHA == github.sha
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: ${{ inputs.destination == 'pypi' && 'olip-pypi' || 'olip-npm' }}
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: checked-sdk
+          path: registry
+      - name: Check the exact upload allowlist
+        run: |
+          test "$(find registry ! -type d | wc -l)" -eq 3
+          sha256sum -c <<'EOF'
+          97e72b0840e0f4eabc8a300f54ac37dd386d7072f7dbe6e18e193d101a43312b  registry/npm/olip-ai-sdk-0.1.0-rc.1.tgz
+          e1d9786c68b8f64e4d33544de3f8d4cd1a501fb2597c45a336a926cc346967fc  registry/pypi/olip_sdk-0.1.0rc1-py3-none-any.whl
+          8ce11f2a74acc4dd56ec2243b3f9a79c2488b2887214f58b6440c53b2cf17862  registry/pypi/olip_sdk-0.1.0rc1.tar.gz
+          EOF
+      - if: inputs.destination == 'npm'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+      - if: inputs.destination == 'npm'
+        run: |
+          npm --version
+          npm publish registry/npm/olip-ai-sdk-0.1.0-rc.1.tgz --ignore-scripts --access public --tag next --provenance --registry=https://registry.npmjs.org/
+      - if: inputs.destination == 'pypi'
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
+        with:
+          packages-dir: registry/pypi/
+          attestations: true
+  confirm:
+    needs: publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - env:
+          DESTINATION: ${{ inputs.destination }}
+        run: |
+          for attempt in 1 2 3 4; do
+            if python3 packages/release/verify_public.py "$DESTINATION"; then exit 0; fi
+            sleep 15
+          done
+          exit 1
