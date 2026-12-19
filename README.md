@@ -19,6 +19,8 @@ The [sponsor's status page](https://olip.ai/spec/status/) lists **5.2.1** as cur
 
 ## Validate a fictional handoff
 
+[Open the SDK playground](https://olip.ai/sdk/) or [run a five-minute example](packages/QUICKSTART.md) in JavaScript, TypeScript or Python. The SDK candidate targets the frozen 1.0 payloads.
+
 The [validator SDK](sdk/validator/) powers the browser and the offline command-line tool. It checks 20 payload schemas in the frozen 1.0.0 release and offers a separate consent digest comparison. It does not verify signatures or establish consent.
 
 ## Verify the frozen handoff
