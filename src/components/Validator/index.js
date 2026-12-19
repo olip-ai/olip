@@ -90,14 +90,15 @@ function Editor({source,onChange,id}) {
   </div>;
 }
 
-function Sdk({href}) {
+function Sdk({href, playground}) {
   const [notice,setNotice]=useState('');
   return <section className="ov-card ov-sdk">
     <div><div className="ov-kicker">JavaScript &amp; TypeScript</div><h2>Run the same checks offline</h2>
     <p>Download the module, type declarations, command-line tool and fictional CaseBrief. Unzip the folder and run this command with Node.js 20 or newer.</p>
     <code>node cli.mjs 0.1/casebrief casebrief.json</code>
     <p>Run <code>node cli.mjs --list</code> to see all 20 schema IDs. The SDK needs no API key or package installation.</p>
-    <a className="ov-primary" href={href} download="olip-validator-1.0.0.zip"><Icon name="down"/>Download SDK</a></div>
+    <a className="ov-primary" href={href} download="olip-validator-1.0.0.zip"><Icon name="down"/>Download SDK</a>
+    {playground && <p><a href={playground}>Get the JavaScript, TypeScript and Python SDKs <Icon name="arrow" size={14}/></a></p>}</div>
     <div><div className="ov-row"><strong>JavaScript example</strong><button onClick={async()=>{
       try{await navigator.clipboard.writeText(snippet);setNotice('Copied');}catch{setNotice('Select the text to copy.');}
     }}><Icon name="copy"/>Copy</button></div>
@@ -233,7 +234,7 @@ function Workspace({digestMode}) {
   </section>;
 }
 
-export default function Validator({download=sdkUrl, base=''}) {
+export default function Validator({download=sdkUrl, base='', playground}) {
   const [tab,setTab]=useState('validate');
   useEffect(()=>{
     const change=()=>setTab(['#consent-digest','#sdk'].includes(location.hash)?location.hash.slice(1):'validate');
@@ -269,8 +270,9 @@ export default function Validator({download=sdkUrl, base=''}) {
       </nav><div><Icon name="lock" size={15}/>Runs in your browser</div></div>
       <div hidden={tab!=='validate'}><Workspace digestMode={false}/></div>
       <div hidden={tab!=='consent-digest'}><Workspace digestMode={true}/></div>
-      <div hidden={tab!=='sdk'}><Sdk href={download}/></div>
+      <div hidden={tab!=='sdk'}><Sdk href={download} playground={playground}/></div>
       <footer><span><Icon name="lock" size={15}/>Your input stays on this device. Nothing is sent or saved by this tool.</span>
+      {playground && <a href={playground}>SDK Playground <Icon name="arrow" size={13}/></a>}
       <a href={base+'/docs/quickstart/'}>Developer guide <Icon name="arrow" size={13}/></a></footer>
     </main>
   </div>;
