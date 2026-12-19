@@ -1,5 +1,12 @@
-<div class="kit">
-  <div class="candidate"><b>SDK 0.1.0-rc.1</b> · Release candidate for OLIP 1.0</div>
+<div class="method">
+  <div role="group" aria-label="Installation method">
+    <button id="registryMode" aria-pressed="true">npm</button>
+    <button id="archiveMode" aria-pressed="false">Local archive</button>
+  </div>
+  <span class="candidate">Release candidate · 0.1.0-rc.1</span>
+</div>
+<div class="kit" id="kit" hidden>
+
   <div class="package">
     <span class="file-mark" id="kind" aria-hidden="true">JS</span>
     <div class="package-meta">
@@ -23,3 +30,11 @@
     </details>
   </div>
 </div>
+<p id="planned" role="status" hidden>Preview only. Use the local archive until publication.</p>
+<p id="how" hidden></p>
+<code id="install" hidden></code>
+<div class="terminal">
+  <code id="installLine"></code>
+  <button id="copyInstall" aria-label="Copy install command"><svg aria-hidden="true"><use href="#copy"/></svg><span>Copy</span></button>
+</div>
+<p id="setupHint"></p>

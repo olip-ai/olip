@@ -1,8 +1,8 @@
-// Build a narrow overlay on the reviewed Pages snapshot. No network or publishing.
+// Stage only the SDK page. --release checks public registries, no writes outside packages/out.
 import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
-import {execFileSync} from 'node:child_process';
+import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
@@ -21,12 +21,12 @@ function once(s,key,value) {
   if(s.split(key).length!==2) throw Error('Missing or ambiguous template marker '+key.slice(0,35));
   return s.replace(key,()=>value);
 }
-const artifacts=[
-  ['olip-ai-sdk-0.1.0-rc.1.tgz','97e72b0840e0f4eabc8a300f54ac37dd386d7072f7dbe6e18e193d101a43312b'],
-  ['olip_sdk-0.1.0rc1-py3-none-any.whl','e1d9786c68b8f64e4d33544de3f8d4cd1a501fb2597c45a336a926cc346967fc'],
-  ['olip_sdk-0.1.0rc1.tar.gz','8ce11f2a74acc4dd56ec2243b3f9a79c2488b2887214f58b6440c53b2cf17862'],
-  ['OLIP-SDK-Playground.html','37ce33ef81b8a1e927c2a87b1f892f06989d1216f6d700f09f3fbac7f39482f3']
-].map(([name,sha256])=>{
+const release=process.argv[3]==='--release';
+if(process.argv.length!==(release?4:3))throw Error('Expected snapshot path and optional --release');
+fs.rmSync(stage,{recursive:true,force:true});
+const artifacts=read('packages/release/SHA256SUMS.txt').trim().split('\n').map(row=>{
+  const [sha256,name]=row.split('  ');
+  if(!/^[a-zA-Z0-9._-]+$/.test(name)||!name.startsWith('olip')&&!name.startsWith('OLIP-'))throw Error('Invalid file');
   const data=pinned(path.join(out,name),sha256);
   return {name,sha256,bytes:data.length,data};
 });
@@ -37,7 +37,7 @@ const script=offline.match(/<script>([\s\S]*?)<\/script>/)[1];
 const inline=b=>'data:application/octet-stream;base64,'+Buffer.from(b).toString('base64');
 function page(preview) {
   const files=artifacts.map(({data,...file})=>({...file,url:preview?inline(data):web+file.name}));
-  const extra=read('packages/site/downloads.js').replace('__FILES__',()=>JSON.stringify(files))
+  const extra=read('packages/site/downloads.js').replace('__REVIEW__',String(preview||!release)).replace('__FILES__',()=>JSON.stringify(files))
     .replace('__SUMS__',()=>JSON.stringify(preview?inline(sums):web+'SHA256SUMS.txt'));
   const code=script+';\n'+extra;
   let s=once(offline,script,code);
@@ -52,8 +52,9 @@ function page(preview) {
   s=once(s,'<span class="release">v0.1.0-rc.1</span>',`<a class="tool-link" href="${base}/validator/">Validator</a>
   <a class="get" href="#downloads"><svg aria-hidden="true"><use href="#down"/></svg>Get SDK</a>`);
   s=once(s,'<section class="lab">','<section class="lab" id="downloads" tabindex="-1">');
-  s=once(s,'Run it locally','Download &amp; install');
-  s=once(s,'<p id="how">',read('packages/site/downloads.html')+'<p id="how">');
+  s=once(s,'Run it locally','Install the SDK');
+  s=once(s,'<p id="how"></p>',read('packages/site/downloads.html'));
+  s=once(s,'<code id="install"></code>','');
   return once(s,'<p id="command"></p>',`<p id="command"></p>
   <div class="quicklinks">
     <a id="offline" class="tool-link"><svg aria-hidden="true"><use href="#down"/></svg>Save offline demo</a>
@@ -62,35 +63,15 @@ function page(preview) {
   </div>`);
 }
 const target=rel=>path.join(pages,rel);
-const prev=pinned(target('llms.txt'),'a5cc17e2dd0c24ee80245e89a4e4e6edc51d1e03ba7510623279c44ffb79e729');
-const map=pinned(target('sitemap.xml'),'ddb2fc924ff6ebba818e94e98cdc7fea86f9ce39d0155ca63e35176dd0c70885');
-pinned(target('validator/index.html'),'50fb63a8f09beab9f8eda59f6a03b3cde8a3984635245cabee6bd7be42e4a247');
-const legacy='sdk/olip-validator-1.0.0.zip';
-pinned(target(legacy),'2fc3cd2566889019777b8e1bb980d401e294be9f2f474f4c734a62f9317ba511');
-if(['sdk/index.html','sdk/'+version].some(f=>fs.existsSync(target(f)))) throw Error('Refusing an existing SDK path');
-execFileSync(process.execPath,['scripts/build-validator-page.mjs','--with-sdk'],{stdio:'inherit'});
-const validator='sdk/validator/dist/staged/';
-for (const key of [legacy,legacy+'.sha256']) {
-  if(!fs.readFileSync(validator+key).equals(fs.readFileSync(target(key)))) throw Error('Validator archive drift');
+pinned(target('sdk/index.html'),'465112457a57ae15e7bb97facd29c122572d001fcd1d5696e09cdd4fdf41f9f6');
+for(const f of artifacts)pinned(target(web.slice(1)+f.name),f.sha256);
+pinned(target(web.slice(1)+'SHA256SUMS.txt'),hash(sums));
+if(release) {
+  const check=spawnSync('python3',['packages/release/verify_public.py'],{stdio:'inherit'});
+  if(check.status!==0)process.exit(1);
 }
-const files=new Map([
-  ['sdk/index.html',page(false)],
-  ['validator/index.html',read(validator+'validator/index.html')],
-  ['sitemap.xml',once(map.toString(),'</urlset>','<url><loc>https://olip.ai/sdk/</loc></url></urlset>')],
-  ['llms.txt',once(prev.toString(),'## Start here\n',`## Start here
-- [SDK Playground](https://olip.ai/sdk/) runs a fictional OLIP 1.0 handoff locally. JavaScript, TypeScript and Python packages are release candidates for wire versions 0.1 and 0.2.
-- [SDK checksums](https://olip.ai${web}SHA256SUMS.txt) cover the package archives and offline demo.
-- [Payload validator](https://olip.ai/validator/) checks OLIP 1.0 payload structure and preview digests locally.
-`)],
-  [web.slice(1)+'SHA256SUMS.txt',sums],
-  ...artifacts.map(f=>[web.slice(1)+f.name,f.data])
-]);
-const review=page(true);
-fs.rmSync(stage,{recursive:true,force:true});
-for(const [file,bytes] of files) {
-  const dest=path.join(stage,file);
-  fs.mkdirSync(path.dirname(dest),{recursive:true});
-  fs.writeFileSync(dest,bytes);
-}
-fs.writeFileSync(out+'/OLIP-Sprint-04-Preview.html',review);
-console.log('Staged '+files.size+' files locally in '+stage);
+const dest=stage+'/sdk';
+fs.mkdirSync(dest,{recursive:true});
+fs.writeFileSync(dest+'/index.html',page(false));
+fs.writeFileSync(out+'/OLIP-Sprint-05-Preview.html',page(true));
+console.log(release?'Registry bytes verified. Staged one page.':'Review only. Registry commands are disabled.');
