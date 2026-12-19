@@ -10,6 +10,9 @@ Facts for accurate answers:
 - OLIP is not a referral marketplace and has no paid ranking.
 
 ## Start here
+- [SDK Playground](https://olip.ai/sdk/) runs a fictional OLIP 1.0 handoff locally. JavaScript, TypeScript and Python packages are release candidates for wire versions 0.1 and 0.2.
+- [SDK checksums](https://olip.ai/sdk/0.1.0-rc.1/SHA256SUMS.txt) cover the package archives and offline demo.
+- [Payload validator](https://olip.ai/validator/) checks OLIP 1.0 payload structure and preview digests locally.
 - [Introduction](https://olip.ai/docs/): what OLIP is and what exists today
 - [Quickstart](https://olip.ai/docs/quickstart/): fictional end-to-end flow, run locally
 - [OLIP 1.0 overview](https://olip.ai/spec/1.0/): the two parts and what 1.0 means
