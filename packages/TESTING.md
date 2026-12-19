@@ -17,30 +17,29 @@ The standalone demo uses the extracted npm tarball. Open packages/out/OLIP-SDK-P
 
 Before a release, repeat the existing protocol and site verification, compare the frozen hashes, verify name ownership and permissions, and review the exact artifacts for the proposed destination. Nothing in these scripts publishes a package or a site.
 
-## SDK website preview
+## Registry rehearsal
 
-Use the package build and tests above first. Supply an extracted copy of the public
-`olip-ai/olip` Pages snapshot at `9ed7d5a67f5ed181732b66cee121792a14ba6df7` as the
-directory argument. The staging command reads this snapshot without changing it.
+Use npm 11.21.3 and the tools above with Twine 7.0.0. Keep PIP_FIND_LINKS set to the wheel directory. Use an extracted olip-ai/olip gh-pages snapshot at 27b2d0f8c42c141af9eb3243e99a9e26bc8eb03f as ../pages. Run after the build and archive checks above.
 
 ```sh
+(cd packages/out && sha256sum -c ../release/SHA256SUMS.txt)
+python -m twine check --strict packages/out/*.whl packages/out/*.tar.gz
+python packages/tests/registry.py
+python packages/tests/public_gate.py
 npm run stage:sdk -- ../pages
 node packages/tests/site.cjs ../pages
-npm run scan
 node scripts/scan-publication.mjs packages/out/site
+npm run scan
 ```
 
-The staging script checks the three packages and offline HTML against their reviewed
-SHA-256 values before generating the SDK page. It rejects changes to the target
-metadata, validator or legacy ZIP, and refuses an occupied SDK route. A failed
-build must never be published. The downloaded SHA-256 list compares bytes and
-does not establish publisher identity. The verifier never opens an archive.
+The local indexes serve the actual npm archive and Python wheel. The test clears the npm cache between the dry run and installation, preloads Python dependencies from the wheel directory, requires an actual request for each package and runs six examples. The interface tests cover both the preview and an in-memory simulation of enabled registry commands. The standalone preview embeds the original downloads. The normal staging command produces a review page with registry copying disabled.
 
-The website preview at `packages/out/OLIP-Sprint-04-Preview.html` embeds all four
-downloads. Only the nine files under `packages/out/site/` are the proposed Pages
-overlay. The full historical documentation build must stay off the live branch.
-For an approved release, compare the source and Pages heads again, publish the
-versioned downloads first, verify their bytes, then add the playground, validator
-and discovery updates. Verify the deployed files, both directions of navigation,
-and the previous validator ZIP. To roll back, revert just the overlay commits in
-reverse order, retaining unrelated changes. No registry publication is involved.
+## Publication procedure
+
+1. Confirm rights to @olip-ai on npm and olip-sdk on PyPI. A public 404 does not establish ownership. Verify the expected repository, maintainer identity, package names and account access before publishing. Review all three archive hashes against the signed-off commit and existing OLIP.ai downloads.
+2. Check the DCO sign-offs, required CI checks and explicit release approval for the exact main commit. Run the manual sdk-release.yml workflow with the default rehearse choice. It has no registry write step in this mode. Check that preparation passed.
+3. For approved publication, configure the olip-npm and olip-pypi GitHub environments for main only, require reviewer approval and bind each registry’s trusted publisher to olip-ai/olip, sdk-release.yml and the matching environment. See [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) and [PyPI pending publishers](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/). Pending PyPI configuration does not reserve a name. If initial npm publication needs a maintainer session, stop for that step. Use only the reviewed tarball with public access and the next tag. Never request credentials in chat.
+4. Set the repository variable OLIP_SDK_APPROVED_SHA to the reviewed full SHA only after approval. Dispatch each destination separately on that same main SHA with the identical reviewed_sha input. Check that the publication job actually ran and the independent confirmation job passed. A skipped job is not a release. Clear the release variable after use. No tag, account setup or website change is automatic.
+5. After both registries serve the expected bytes, repeat the quickstart from fresh public installs, check provenance and confirm the Pages head and current SDK file are unchanged. Run `npm run stage:sdk -- ../pages --release`. It reads both public indexes and rehashes the downloads, rejecting a missing archive, changed file, wrong tag or withdrawn PyPI file. Review the resulting packages/out/site/sdk/index.html. Publish only sdk/index.html after website approval. Test the real page, clipboard, validator links and all downloads after deployment.
+
+If only one registry succeeds, keep the existing archive page. Inspect the exact public version and files before any retry. Do not overwrite or reuse an uploaded version. For a faulty release, revert only the SDK page, coordinate deprecation or withdrawal with maintainers, and prepare a new reviewed candidate. Never deploy the historical documentation build.
