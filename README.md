@@ -1,8 +1,20 @@
-# OLIP · Open Legal Intake Protocol
+# Open Legal Intake Protocol (OLIP)
 
-OLIP lets a person review exactly what an AI assistant proposes to share with one legal professional. The person approves the disclosure. The receiving system can sign a receipt. A receipt alone does not mean that a lawyer read the message or accepted the matter.
+When an AI assistant helps someone contact a lawyer, the person needs to see who will receive the message and exactly what will be shared. OLIP defines the steps for review, approval and a receipt from the receiving system.
 
-[Try a fictional handoff](https://olip.ai/try/) · [Validate a sample](https://olip.ai/validator/) · [Read the release index](releases/1.0.0/index.json)
+[Try a fictional request](https://olip.ai/try/) · [Change the recipient](https://olip.ai/sdk/) · [Inspect a sample](https://olip.ai/validator/)
+
+## A form can be valid and still name the wrong lawyer
+
+In the OLIP 1.0 example, switch Dana Alvarez to Mina Chen. Both names fit the form. Only the original recipient matches the saved preview. Restore Dana to see the comparison pass again.
+
+| Observation | What it tells you |
+| --- | --- |
+| The form passes | The required information has the expected shape. |
+| The preview matches | The compared details are unchanged. Separate evidence of approval is still needed. |
+| The receiving system signs a receipt | The system acknowledged receipt. Whether a person read it or accepted the matter remains a separate question. |
+
+[Run the example locally](packages/QUICKSTART.md) · [Review the design decisions](protocol/governance/DECISION-LOG.md) · [Test the boundaries](REVIEW-EXAMPLE.md)
 
 ## Which version do I need?
 
