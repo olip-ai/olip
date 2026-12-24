@@ -2,7 +2,7 @@
 
 When an AI assistant helps someone contact a lawyer, the person needs to see who will receive the message and exactly what will be shared. OLIP defines the steps for review, approval and a receipt from the receiving system.
 
-[Try a fictional request](https://olip.ai/try/) · [Change the recipient](https://olip.ai/sdk/) · [Inspect a sample](https://olip.ai/validator/)
+[Try a fictional request](https://olip.ai/try/) · [Change the recipient](https://olip.ai/sdk/) · [Inspect a sample](https://olip.ai/validator/) · [Read the release index](releases/1.0.0/index.json)
 
 ## A form can be valid and still name the wrong lawyer
 
