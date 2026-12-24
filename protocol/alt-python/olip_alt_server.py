@@ -11,6 +11,7 @@ MOCK MODE ONLY. Fictional data. Run: python3 alt-python/olip_alt_server.py  (POR
 import base64, hashlib, hmac, json, os, re, secrets, threading
 from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from socketserver import TCPServer
 from urllib.parse import urlparse, parse_qs
 import html as htmlmod
 import sys
@@ -701,7 +702,17 @@ class H(BaseHTTPRequestHandler):
     do_GET = do_POST = do_PUT = do_DELETE = _go
 
 
+class LoopbackServer(ThreadingHTTPServer):
+    """This fictional endpoint only uses a numeric loopback address."""
+
+    def server_bind(self):
+        # HTTPServer normally looks up the hostname. No DNS is needed here.
+        TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address[:2]
+
+
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", "8788"))
-    print(f"OLIP alt mock server (Python, fictional data) on http://127.0.0.1:{port}", flush=True)
-    ThreadingHTTPServer(("127.0.0.1", port), H).serve_forever()
+    with LoopbackServer(("127.0.0.1", port), H) as server:
+        print(f"OLIP alt mock server (Python, fictional data) on http://127.0.0.1:{server.server_port}", flush=True)
+        server.serve_forever()

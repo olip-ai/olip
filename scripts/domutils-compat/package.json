@@ -1,0 +1,10 @@
+{
+  "name": "olip-domutils-compat",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.cjs",
+  "dependencies": {
+    "domhandler": "6.0.1",
+    "domutils-current": "npm:domutils@4.1.2"
+  }
+}
