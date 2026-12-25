@@ -1,0 +1,67 @@
+name: OLIP website release checks
+on:
+  workflow_dispatch:
+  deployment_status:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/olip-release-checks.yml']
+permissions:
+  contents: read
+concurrency:
+  group: olip-website-verification
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.repository == 'olip-ai/olip' &&
+      (github.event_name != 'deployment_status' ||
+       (github.event.deployment.environment == 'github-pages' &&
+        github.event.deployment_status.state == 'success'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Audit the website and protocol packages without installing them
+        run: |
+          npm audit --include=dev --audit-level=low
+          (cd protocol && npm audit --include=dev --audit-level=low)
+          node tools/verify-freeze.mjs
+      - name: Verify the release and compare every public file with olip.ai
+        run: |
+          set -euo pipefail
+          # Update this pin only after an independent preflight for the next release.
+          git fetch --no-tags --depth=1 https://github.com/olip-ai/olip.git refs/heads/gh-pages
+          test "$(git rev-parse FETCH_HEAD^{tree})" = da0aa83c048dcedb5e35a2d429ee054cc3b0ab85
+          mkdir "$RUNNER_TEMP/olip-pages"
+          git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/olip-pages"
+          cd "$RUNNER_TEMP/olip-pages"
+          python3 - <<'PY'
+          import concurrent.futures, pathlib, time, urllib.request
+          from xml.etree import ElementTree
+          root = pathlib.Path('.')
+          files = [p for p in root.rglob('*') if p.is_file() and p.name not in {'.nojekyll', '.htaccess', 'CNAME'}]
+          assert len(files) == 470 and sum(p.suffix == '.html' for p in files) == 71
+          assert (root / 'CNAME').read_text().strip() == 'olip.ai'
+          locs = ElementTree.parse('sitemap.xml').findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')
+          assert len(set(n.text for n in locs)) == 68
+          def verify(p):
+              path = p.as_posix()
+              url = 'https://olip.ai/' + (path.removesuffix('index.html') if p.name == 'index.html' else path)
+              expected = p.read_bytes()
+              for wait in (0.3, 3, 10, 20):
+                  time.sleep(wait)
+                  try:
+                      req = urllib.request.Request(url, headers={'Cache-Control':'no-cache', 'Accept-Encoding':'identity'})
+                      with urllib.request.urlopen(req, timeout=20) as res:
+                          if res.status == 200 and res.url == url and res.read(len(expected)+1) == expected:
+                              return
+                  except OSError:
+                      pass
+              raise RuntimeError('Published file mismatch at ' + url)
+          with concurrent.futures.ThreadPoolExecutor(3) as pool:
+              list(pool.map(verify, files))
+          print('Verified 470 public files including 71 pages and 68 sitemap entries.')
+          PY
