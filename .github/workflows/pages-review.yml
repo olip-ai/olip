@@ -1,0 +1,22 @@
+name: Verify website before publication
+on:
+  pull_request:
+    branches: [gh-pages]
+permissions:
+  contents: read
+jobs:
+  review:
+    name: Verify OLIP Pages tree
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Match the proposed merge to the independently reviewed website
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 https://github.com/olip-ai/olip.git refs/heads/main
+          expected=$(git show FETCH_HEAD:review/pages-tree.txt)
+          [[ "$expected" =~ ^[a-f0-9]{40}$ ]]
+          test "$(git rev-parse HEAD^{tree})" = "$expected"
