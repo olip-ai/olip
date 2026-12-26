@@ -1,0 +1,64 @@
+name: Public evidence
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    name: Verify olip before publication
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Reproduce the public example and inspect the tracked files
+        run: |
+          set -euo pipefail
+          python3 review/check.py
+          node review/example.mjs
+      - name: Check dependencies and test the protocol versions
+        run: |
+          set -euo pipefail
+          for d in . protocol protocol/v2 protocol/v3-draft; do
+            (cd "$d" && npm audit --include=dev --audit-level=low)
+          done
+          node tools/verify-freeze.mjs
+          python3 tools/test_freeze.py
+          for d in protocol protocol/v2 protocol/v3-draft; do
+            (cd "$d" && npm ci --ignore-scripts --no-audit && npm test)
+          done
+          (cd protocol/v2 && npm run conformance)
+          (cd protocol/v3-draft && npm run conformance)
+      - name: Rebuild and test the maintenance kit
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 60 --retry 2 https://olip.ai/downloads/olip-1.0-kit.zip -o "$RUNNER_TEMP/old.zip"
+          python3 developer-kits/build_kit.py "$RUNNER_TEMP/old.zip" "$RUNNER_TEMP/out"
+          (cd developer-kits && sha256sum -c olip-1.0-kit-r1.zip.sha256)
+          cmp "$RUNNER_TEMP/out/olip-1.0-kit-r1.zip" developer-kits/olip-1.0-kit-r1.zip
+          cd "$RUNNER_TEMP/out"
+          unzip -q olip-1.0-kit-r1.zip
+          cd olip-1.0-kit-r1
+          npm audit --include=dev --audit-level=low
+          npm ci --ignore-scripts --no-audit
+          npm test
+      - name: Build and scan the site
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts --no-audit
+          npm test
+          npm run build
+          npm run scan
+          node scripts/scan-publication.mjs build
