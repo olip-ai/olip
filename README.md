@@ -4,6 +4,14 @@ When an AI assistant helps someone contact a lawyer, the person needs to see who
 
 [Try a fictional request](https://olip.ai/try/) · [Change the recipient](https://olip.ai/sdk/) · [Inspect a sample](https://olip.ai/validator/) · [Read the release index](releases/1.0.0/index.json)
 
+## Change the lawyer without changing the question
+
+`node review/example.mjs`
+
+The original preview matches. A different recipient, message or revision fails the comparison. Restoring the original values restores the match.
+
+[Developer kit revision 1](developer-kits/README.md) · [Reproduce the checks](review/RESULTS.md) · [GitHub runs](https://github.com/olip-ai/olip/actions)
+
 ## A form can be valid and still name the wrong lawyer
 
 In the OLIP 1.0 example, switch Dana Alvarez to Mina Chen. Both names fit the form. Only the original recipient matches the saved preview. Restore Dana to see the comparison pass again.

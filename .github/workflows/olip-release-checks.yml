@@ -28,22 +28,34 @@ jobs:
         run: |
           npm audit --include=dev --audit-level=low
           (cd protocol && npm audit --include=dev --audit-level=low)
+          (cd protocol/v2 && npm audit --include=dev --audit-level=low)
+          (cd protocol/v3-draft && npm audit --include=dev --audit-level=low)
           node tools/verify-freeze.mjs
       - name: Verify the release and compare every public file with olip.ai
         run: |
           set -euo pipefail
           # Update this pin only after an independent preflight for the next release.
           git fetch --no-tags --depth=1 https://github.com/olip-ai/olip.git refs/heads/gh-pages
-          test "$(git rev-parse FETCH_HEAD^{tree})" = da0aa83c048dcedb5e35a2d429ee054cc3b0ab85
+          actual=$(git rev-parse FETCH_HEAD^{tree})
+          approved=$(cat review/pages-tree.txt)
+          [[ "$approved" =~ ^[a-f0-9]{40}$ ]]
+          if [[ "$actual" = "$approved" ]]; then
+            export EXPECTED_FILES=472
+          elif [[ "$actual" = da0aa83c048dcedb5e35a2d429ee054cc3b0ab85 && "$GITHUB_EVENT_NAME" = push ]]; then
+            # The initial main change precedes the Pages pull request.
+            export EXPECTED_FILES=470
+          else
+            exit 1
+          fi
           mkdir "$RUNNER_TEMP/olip-pages"
           git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/olip-pages"
           cd "$RUNNER_TEMP/olip-pages"
           python3 - <<'PY'
-          import concurrent.futures, pathlib, time, urllib.request
+          import os, concurrent.futures, pathlib, time, urllib.request
           from xml.etree import ElementTree
           root = pathlib.Path('.')
-          files = [p for p in root.rglob('*') if p.is_file() and p.name not in {'.nojekyll', '.htaccess', 'CNAME'}]
-          assert len(files) == 470 and sum(p.suffix == '.html' for p in files) == 71
+          files = [p for p in root.rglob('*') if p.is_file() and '.github' not in p.parts and p.name not in {'.nojekyll', '.htaccess', 'CNAME'}]
+          assert len(files) == int(os.environ['EXPECTED_FILES']) and sum(p.suffix == '.html' for p in files) == 71
           assert (root / 'CNAME').read_text().strip() == 'olip.ai'
           locs = ElementTree.parse('sitemap.xml').findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')
           assert len(set(n.text for n in locs)) == 68
@@ -63,5 +75,5 @@ jobs:
               raise RuntimeError('Published file mismatch at ' + url)
           with concurrent.futures.ThreadPoolExecutor(3) as pool:
               list(pool.map(verify, files))
-          print('Verified 470 public files including 71 pages and 68 sitemap entries.')
+          print(f'Verified {len(files)} public files including 71 pages and 68 sitemap entries.')
           PY
